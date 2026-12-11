@@ -4,6 +4,23 @@ Chronological record of milestones for **Who's Gonna Be the Next? — City of Ec
 
 ---
 
+## Phase 3A — Physical Interaction, Investigation & Evidence Foundation (11 December 2026)
+
+- **Features Added:**
+  - Reusable raycast world interaction system (`interaction_controller.gd`, `interactable.gd`) supporting NPCs (layer 4) and physical interactables (layer 8) while world geometry (layer 1) blocks rays through walls.
+  - NPC Conversation UI (`conversation_ui.gd`) with speaker role, free-text question input (`LineEdit`), temporary mock replies, and clean movement/mouse restoration on close.
+  - Physical Object & Document Inspection UI (`inspection_ui.gd`) supporting document examination and in-world inspection with duplicate-safe evidence collection.
+  - Municipal Investigation Journal (`journal_ui.gd`, `investigation_journal_state.gd`) toggled via `J` or `Tab`, displaying Current Objective, Collected Evidence (with details & visual cards), Known Characters, and Investigation Notes.
+  - 5 configurable evidence objects (`evidence_catalog.gd`) and 1996 document visuals (`game/assets/phase3a/docs/*.png`): `community_drainage_complaint`, `blocked_drain_rubble`, `construction_material_sample`, `municipal_drainage_blueprint`, and `historical_approval_record`.
+  - Backend integration contract (`backend_adapter.gd`, `docs/BACKEND_INTEGRATION_CONTRACT.md`) and replaceable local mock (`mock_backend_adapter.gd`) with objective updates.
+- **Testing Results:**
+  - `game/tests/phase3a_validate.gd` exited `0` in Forward+ (Radeon RX 6700S): verified wall-blocked raycast (`false`), Fatima Sheikh conversation + `npc_interaction_requested`/`ended` signals, blocked drain inspection, duplicate prevention, objective update, 2-item journal display, mouse/control restoration, and Phase 1 → Old Market transition. 4 screenshots captured in `docs/phase_3a/`.
+- **Known Limitations:**
+  - Uses `mock_backend_adapter.gd` temporary scripted responses; full mission progression rules and Python/OpenVINO AI inference remain planned for Phases 3B–4.
+- **Next Direction:** Phase 3B — Interconnected investigation missions and contractor confrontation.
+
+---
+
 ## Phase 2B — Living City & Environment Polish (11 December 2026)
 
 - **Features Added:**

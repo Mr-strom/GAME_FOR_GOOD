@@ -77,3 +77,10 @@ No external scan, professional voice, clean authorized Gemini export or new stoc
 | `game/assets/old_market/signs/*.png` (7 signboards) | Project-authored Devanagari/English 1996 boards (`Nirmala UI` via DirectWrite) | Shopfronts, market, noticeboard, Municipal Office |
 | `game/assets/old_market/audio/*.wav` (5 loops) | Original synthesized WAVs (`generate_phase2b_audio.py`) | Localized 3D spatial street & vehicle audio |
 | `docs/phase_2b/*.png` (9 captures) | Actual Forward+ gameplay captures | Phase 2B living-city validation |
+
+## Phase 3A — Investigation document & evidence visuals
+
+| Asset | Source and terms | Usage and status |
+| --- | --- | --- |
+| `game/assets/phase3a/docs/*.png` (5 cards) | Project-authored 1996 municipal documents/records (`generate_phase3a_docs.ps1`) | Document examination & Investigation Journal thumbnails |
+| `docs/phase_3a/*.png` (4 captures) | Actual Forward+ gameplay captures | Phase 3A interaction, inspection & journal validation |

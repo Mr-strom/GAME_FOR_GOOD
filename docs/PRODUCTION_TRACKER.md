@@ -100,3 +100,11 @@ Transformed Old Market into a populated, animated 1996 Chandrapur street:
 - **Traffic & Environmental Life**: 3 moving autorickshaws with seated `Driving` drivers following left-hand lanes (`old_market_traffic.gd`), tea-stall steam, rotating shop ceiling fans, swaying trees/bunting, scrolling drain water, circling birds (`old_market_env_anim.gd`), and `ReflectionProbe`.
 - **Spatial Audio**: 5 original synthesized loops (`tea_stall.wav`, `market_crowd.wav`, `construction.wav`, `drain_water.wav`, `rickshaw_engine.wav`).
 - **QA**: `game/tests/phase2b_validate.gd` passed on Radeon RX 6700S (Forward+, 1280×720 High preset): 20/20 NPCs animating, `ped_01` moved 2.05 m, `rickshaw_0` moved 6.17 m, 97.3 avg FPS, `npc_interaction_requested` verified, Phase 1 transition verified. Captures in `docs/phase_2b/`.
+
+## Phase 3A — Physical interaction, investigation & evidence foundation
+
+Implemented reusable investigation mechanics on branch `feature/phase-3a-investigation`:
+- Raycast interaction (`interaction_controller.gd`, `interactable.gd`) supporting NPCs and physical interactables with wall occlusion.
+- Conversation UI (`conversation_ui.gd`) with free-text input, Inspection UI (`inspection_ui.gd`), and Investigation Journal (`journal_ui.gd`, `J`/`Tab`).
+- 5 inspectable 1996 evidence items (`evidence_catalog.gd`, `game/assets/phase3a/docs/*.png`) and replaceable `mock_backend_adapter.gd` (`docs/BACKEND_INTEGRATION_CONTRACT.md`).
+- **QA**: `game/tests/phase3a_validate.gd` passed (`exit 0`) in Forward+ with 4 captures in `docs/phase_3a/`.

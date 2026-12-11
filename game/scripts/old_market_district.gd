@@ -4,6 +4,7 @@ extends Node3D
 ## upgrades surfaces with Poly Haven CC0 PBR materials, and creates collision & mission markers.
 
 const MAT_LIB := preload("res://scripts/old_market_materials.gd")
+const INTERACTABLE := preload("res://scripts/investigation/interactable.gd")
 
 const SIGN_TEA := preload("res://assets/old_market/signs/sign_tea_stall.png")
 const SIGN_KIRANA := preload("res://assets/old_market/signs/sign_kirana.png")
@@ -108,6 +109,7 @@ func _ready() -> void:
 	_build_signboards()
 	_build_spatial_audio()
 	_build_reflection_probe()
+	_build_inspectables()
 	_build_mission_markers()
 	_build_integration_points()
 
@@ -527,6 +529,97 @@ func _build_reflection_probe() -> void:
 	probe.size = Vector3(45.0, 24.0, 110.0)
 	probe.intensity = 0.55
 	add_child(probe)
+
+func _add_interactable(pos: Vector3, config: Dictionary) -> StaticBody3D:
+	var item := StaticBody3D.new()
+	item.set_script(INTERACTABLE)
+	item.position = pos
+	item.setup(config)
+	add_child(item)
+	return item
+
+func _build_inspectables() -> void:
+	# 1. Community Noticeboard (Sabzi Mandi corner)
+	_add_interactable(Vector3(6.05, 1.65, -2.5), {
+		"interactable_id": "inspect_community_noticeboard",
+		"prompt_action": "Examine",
+		"display_title": "municipal notice",
+		"interaction_type": "document",
+		"inspection_mode": "document",
+		"interaction_distance": 2.5,
+		"evidence_id": "community_drainage_complaint",
+		"collider_size": Vector3(0.35, 0.85, 1.75),
+	})
+
+	# 2. Blocked Drain (West roadside drainage channel)
+	_add_interactable(Vector3(-4.50, 0.35, 10.6), {
+		"interactable_id": "inspect_blocked_drain",
+		"prompt_action": "Inspect",
+		"display_title": "drainage channel",
+		"interaction_type": "infrastructure",
+		"inspection_mode": "in_world",
+		"interaction_distance": 2.6,
+		"evidence_id": "blocked_drain_rubble",
+		"collider_size": Vector3(0.95, 0.75, 1.9),
+	})
+
+	# 3. Construction Materials (accessible inside Construction Site entrance)
+	var pipe_mat := StandardMaterial3D.new()
+	pipe_mat.albedo_color = Color(0.56, 0.54, 0.50)
+	pipe_mat.roughness = 0.88
+	for off_y in [0.42, 0.66]:
+		var pipe := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = 0.13
+		cm.bottom_radius = 0.13
+		cm.height = 1.6
+		cm.material = pipe_mat
+		pipe.mesh = cm
+		pipe.position = Vector3(-7.4, off_y, 22.8)
+		pipe.rotation_degrees.x = 90.0
+		add_child(pipe)
+	_add_interactable(Vector3(-7.4, 0.55, 22.8), {
+		"interactable_id": "inspect_construction_materials",
+		"prompt_action": "Examine",
+		"display_title": "construction materials",
+		"interaction_type": "evidence",
+		"inspection_mode": "in_world",
+		"interaction_distance": 2.6,
+		"evidence_id": "construction_material_sample",
+		"collider_size": Vector3(0.9, 0.8, 1.7),
+	})
+
+	# 4. Municipal Engineering Blueprint (Municipal Office records desk)
+	var bp_mat := StandardMaterial3D.new()
+	bp_mat.albedo_color = Color(0.14, 0.30, 0.46)
+	bp_mat.roughness = 0.75
+	_box_prop(Vector3(-0.35, 1.09, 43.2), Vector3(0.48, 0.02, 0.34), bp_mat)
+	_add_interactable(Vector3(-0.35, 1.12, 43.2), {
+		"interactable_id": "inspect_municipal_blueprint",
+		"prompt_action": "Read",
+		"display_title": "engineering blueprint",
+		"interaction_type": "document",
+		"inspection_mode": "document",
+		"interaction_distance": 2.5,
+		"evidence_id": "municipal_drainage_blueprint",
+		"collider_size": Vector3(0.52, 0.25, 0.42),
+	})
+
+	# 5. Municipal Approval Record (Municipal Office records desk)
+	var rec_mat := StandardMaterial3D.new()
+	rec_mat.albedo_color = Color(0.76, 0.68, 0.50)
+	rec_mat.roughness = 0.82
+	_box_prop(Vector3(0.35, 1.09, 43.2), Vector3(0.36, 0.03, 0.28), rec_mat)
+	_add_interactable(Vector3(0.35, 1.12, 43.2), {
+		"interactable_id": "inspect_historical_record",
+		"prompt_action": "Examine",
+		"display_title": "municipal approval file",
+		"interaction_type": "document",
+		"inspection_mode": "document",
+		"interaction_distance": 2.5,
+		"evidence_id": "historical_approval_record",
+		"collider_size": Vector3(0.42, 0.25, 0.36),
+	})
 
 func _box_prop(pos: Vector3, size: Vector3, mat: Material) -> void:
 	var m := BoxMesh.new()

@@ -1,26 +1,40 @@
 extends Node3D
 
-## Playable Phase 2B Old Market (1996 Chandrapur) entry controller.
-## Orchestrates district, NPCs, traffic, environmental animations, and interaction prompts.
+## Playable Phase 3A Old Market (1996 Chandrapur) entry controller.
+## Orchestrates district, NPCs, traffic, environmental animations, raycast interaction,
+## NPC conversation UI, physical inspection UI, investigation journal, and mock backend adapter.
 
 const NPC_MANAGER := preload("res://scripts/npc_manager.gd")
 const TRAFFIC_MANAGER := preload("res://scripts/old_market_traffic.gd")
 const ENV_ANIM := preload("res://scripts/old_market_env_anim.gd")
+const MOCK_BACKEND := preload("res://scripts/investigation/mock_backend_adapter.gd")
+const JOURNAL_STATE := preload("res://scripts/investigation/investigation_journal_state.gd")
+const INTERACTION_CTRL := preload("res://scripts/investigation/interaction_controller.gd")
+const CONVERSATION_UI := preload("res://scripts/investigation/conversation_ui.gd")
+const INSPECTION_UI := preload("res://scripts/investigation/inspection_ui.gd")
+const JOURNAL_UI := preload("res://scripts/investigation/journal_ui.gd")
 
 @onready var player = $Player
 @onready var district = $District
+@onready var hud: CanvasLayer = $HUD
 @onready var fade: ColorRect = $HUD/Fade
 @onready var title_label: Label = $HUD/Title
+@onready var objective_label: Label = $HUD/Objective
 @onready var controls_label: Label = $HUD/Controls
 @onready var interact_prompt: Label = $HUD/InteractPrompt
-@onready var dialogue_label: Label = $HUD/Dialogue
 
 var npc_manager: Node3D
 var traffic_manager: Node3D
 var env_anim: Node3D
+var backend_adapter: Node
+var journal_state
+var interaction_ctrl: Node
 
-var _nearby_npc: CharacterBody3D = null
-var _dialogue_timer := 0.0
+var conversation_ui: Control
+var inspection_ui: Control
+var journal_ui: Control
+var toast_label: Label
+var _toast_tween: Tween
 
 func _ready() -> void:
 	var quality := Node3D.new()
@@ -45,6 +59,27 @@ func _ready() -> void:
 	add_child(env_anim)
 	env_anim.setup_animations(district, district.mats.drain_water_mat)
 
+	backend_adapter = Node.new()
+	backend_adapter.name = "BackendAdapter"
+	backend_adapter.set_script(MOCK_BACKEND)
+	add_child(backend_adapter)
+
+	journal_state = JOURNAL_STATE.new()
+	journal_state.set_objective(backend_adapter.get_current_objective())
+	backend_adapter.objective_updated.connect(_on_objective_updated)
+
+	interaction_ctrl = Node.new()
+	interaction_ctrl.name = "InteractionController"
+	interaction_ctrl.set_script(INTERACTION_CTRL)
+	add_child(interaction_ctrl)
+	interaction_ctrl.setup(player, interact_prompt)
+	interaction_ctrl.npc_triggered.connect(_on_npc_triggered)
+	interaction_ctrl.interactable_triggered.connect(_on_interactable_triggered)
+
+	_build_investigation_uis()
+	_refresh_objective_hud()
+
+	controls_label.text = "WASD Move   •   Mouse Look   •   E Interact   •   J / Tab Journal   •   Esc Cursor   •   F8 Quality"
 	player.set_controls(true)
 	fade.color.a = 1.0
 	var fade_in := create_tween()
@@ -55,45 +90,117 @@ func _ready() -> void:
 	title_fade.tween_interval(3.2)
 	title_fade.tween_property(title_label, "modulate:a", 0.0, 1.0)
 
-	await get_tree().create_timer(5.5).timeout
+	await get_tree().create_timer(6.0).timeout
 	controls_label.hide()
 
-func _physics_process(delta: float) -> void:
-	if _dialogue_timer > 0.0:
-		_dialogue_timer -= delta
-		if _dialogue_timer <= 0.0:
-			dialogue_label.hide()
-			npc_manager.end_interaction()
+func _build_investigation_uis() -> void:
+	conversation_ui = CONVERSATION_UI.new()
+	conversation_ui.name = "ConversationUI"
+	conversation_ui.question_submitted.connect(_on_question_submitted)
+	conversation_ui.conversation_closed.connect(_on_conversation_closed)
+	hud.add_child(conversation_ui)
 
-	_nearby_npc = _find_nearby_npc()
-	if _nearby_npc and _dialogue_timer <= 0.0:
-		interact_prompt.text = "[E] Talk to %s" % _nearby_npc.display_name
-		interact_prompt.show()
-	else:
-		interact_prompt.hide()
+	inspection_ui = INSPECTION_UI.new()
+	inspection_ui.name = "InspectionUI"
+	inspection_ui.collect_requested.connect(_on_collect_evidence)
+	inspection_ui.inspection_closed.connect(_on_modal_closed)
+	hud.add_child(inspection_ui)
 
-func _find_nearby_npc() -> CharacterBody3D:
-	if not player.controls_enabled:
-		return null
-	var cam := player.get_node("Camera") as Camera3D
-	var cam_fwd := -cam.global_basis.z.normalized()
-	var best: CharacterBody3D = null
-	var best_dist := 2.7
-	for npc: CharacterBody3D in npc_manager.get_all_npcs():
-		if npc.greeting_line == "":
-			continue
-		var to_npc := npc.global_position + Vector3(0, 1.3, 0) - cam.global_position
-		var d := to_npc.length()
-		if d < best_dist and cam_fwd.dot(to_npc.normalized()) > 0.68:
-			best_dist = d
-			best = npc
-	return best
+	journal_ui = JOURNAL_UI.new()
+	journal_ui.name = "JournalUI"
+	journal_ui.bind_state(journal_state)
+	journal_ui.journal_closed.connect(_on_modal_closed)
+	hud.add_child(journal_ui)
+
+	toast_label = Label.new()
+	toast_label.name = "Toast"
+	toast_label.visible = false
+	toast_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	toast_label.position += Vector2(-360, 24)
+	toast_label.custom_minimum_size = Vector2(330, 32)
+	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	toast_label.add_theme_font_size_override("font_size", 15)
+	toast_label.add_theme_color_override("font_color", Color(0.65, 0.90, 0.80))
+	toast_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+	hud.add_child(toast_label)
+
+func _on_npc_triggered(npc: CharacterBody3D) -> void:
+	_enter_modal()
+	npc_manager.request_interaction(npc.npc_id, player)
+	var resp: Dictionary = backend_adapter.request_npc_interaction(npc.npc_id)
+	var speaker := String(resp.get("display_name", npc.display_name))
+	var role_lbl := String(resp.get("role", npc.role))
+	var text := String(resp.get("text", npc.greeting_line))
+	journal_state.register_character(npc.npc_id, speaker, role_lbl, String(resp.get("summary", "")))
+	conversation_ui.open_conversation(npc.npc_id, speaker, role_lbl, text)
+
+func _on_question_submitted(npc_id: String, text: String) -> void:
+	var resp: Dictionary = backend_adapter.submit_player_dialogue(npc_id, text)
+	var npc: CharacterBody3D = npc_manager.get_npc(npc_id)
+	var speaker: String = npc.display_name if npc else npc_id
+	conversation_ui.append_reply(speaker, String(resp.get("text", "")))
+
+func _on_conversation_closed(npc_id: String) -> void:
+	if npc_id != "":
+		npc_manager.end_interaction(npc_id)
+		backend_adapter.end_npc_interaction(npc_id)
+	_on_modal_closed()
+
+func _on_interactable_triggered(item: StaticBody3D) -> void:
+	var eid := String(item.evidence_id)
+	var entry: Dictionary = backend_adapter.request_evidence_inspection(eid)
+	if entry.is_empty():
+		return
+	_enter_modal()
+	inspection_ui.open_inspection(entry, item.inspection_mode, journal_state.has_evidence(eid))
+
+func _on_collect_evidence(evidence_id: String) -> void:
+	if journal_state.has_evidence(evidence_id):
+		return
+	var entry: Dictionary = backend_adapter.request_evidence_inspection(evidence_id)
+	if entry.is_empty():
+		return
+	if backend_adapter.report_evidence_discovered(evidence_id, entry):
+		journal_state.add_evidence(entry)
+		_show_toast("Evidence Collected: %s" % String(entry.get("title", evidence_id)))
+
+func _on_objective_updated(text: String) -> void:
+	journal_state.set_objective(text)
+	_refresh_objective_hud()
+	_show_toast("Objective Updated")
+
+func _refresh_objective_hud() -> void:
+	objective_label.text = "OBJECTIVE: %s   [J] Journal" % journal_state.current_objective
+
+func _show_toast(msg: String) -> void:
+	toast_label.text = msg
+	toast_label.modulate.a = 1.0
+	toast_label.show()
+	if _toast_tween and _toast_tween.is_valid():
+		_toast_tween.kill()
+	_toast_tween = create_tween()
+	_toast_tween.tween_interval(2.6)
+	_toast_tween.tween_property(toast_label, "modulate:a", 0.0, 0.8)
+
+func _enter_modal() -> void:
+	player.set_controls(false)
+	interaction_ctrl.set_locked(true)
+
+func _on_modal_closed() -> void:
+	interaction_ctrl.set_locked(false)
+	player.set_controls(true)
+
+func _any_modal_open() -> bool:
+	return conversation_ui.visible or inspection_ui.visible or journal_ui.visible
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and not event.is_echo() and _nearby_npc:
-		var line: String = npc_manager.request_interaction(_nearby_npc.npc_id, player)
-		if line != "":
-			dialogue_label.text = line
-			dialogue_label.show()
-			_dialogue_timer = 4.5
+	if event is InputEventKey and event.pressed and not event.echo():
+		if event.physical_keycode == KEY_J or event.physical_keycode == KEY_TAB:
+			if conversation_ui.visible or inspection_ui.visible:
+				return
 			get_viewport().set_input_as_handled()
+			if journal_ui.visible:
+				journal_ui.close()
+			else:
+				_enter_modal()
+				journal_ui.open()

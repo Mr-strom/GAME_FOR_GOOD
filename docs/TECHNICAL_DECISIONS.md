@@ -54,3 +54,8 @@ The WASD and E bindings accept any keyboard device. The editor-generated device-
 - **Backend integration contract**: `npc_manager.gd` exposes `npc_interaction_requested(npc_id)`, `npc_interaction_ended(npc_id)`, and `apply_npc_action(npc_id, action, player_node)` supporting explicit actions (`idle`, `face_player`, `talk`, `walk_to`, `work`, `return_idle`) for future Phase 4 Python/OpenVINO integration.
 - **Traffic (`old_market_traffic.gd`)**: 3 enclosed autorickshaws with seated drivers cruising left-hand Indian lanes with wheel rotation, player/vehicle yield checks, and positional engine audio.
 - **Performance (Radeon RX 6700S, 1280×720 High preset: 4× MSAA, SSIL, SSAO)**: `phase2b_validate.gd` measured 97.3 avg FPS (`[106.0, 106.0, 93.0, 93.0, 93.0, 93.0]`) while walking through the populated district. Intel demonstration hardware validation remains pending.
+
+## Phase 3A — Investigation & backend contract
+
+- **Raycast occlusion**: `InteractionController` configures `InteractionRay` in Old Market to `collision_mask = 1 | 4 | 8` (`2.75 m` range) so world geometry (layer 1) blocks interactions through walls while NPCs (layer 4) and `Interactable` nodes (layer 8) share one prompt pipeline. Phase 1's `1.95 m` door raycast remains untouched.
+- **Decoupled backend contract**: `backend_adapter.gd` defines JSON-compatible methods/signals (`docs/BACKEND_INTEGRATION_CONTRACT.md`); `mock_backend_adapter.gd` provides standalone testing without Python/OpenVINO.

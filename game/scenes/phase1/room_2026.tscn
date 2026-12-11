@@ -1,36 +1,34 @@
 [gd_scene format=3 uid="uid://6aipp61w3xbq"]
 
+[ext_resource type="Script" uid="uid://dj8mjfq5pmpfd" path="res://scripts/room_atmosphere.gd" id="ambience"]
+[ext_resource type="PackedScene" uid="uid://s0ex2cltemeq" path="res://assets/phase1d/room_2026_polished.glb" id="art"]
+[ext_resource type="Texture2D" uid="uid://3hco526fpq12" path="res://assets/phase1b/textures/chandrapur_window.jpg" id="city"]
+[ext_resource type="AudioStream" uid="uid://bg6pbivouome0" path="res://assets/phase1b/crt_hiss.wav" id="crt_hiss"]
 [ext_resource type="PackedScene" path="res://scenes/objects/door.tscn" id="door"]
+[ext_resource type="AudioStream" uid="uid://dgxwbxp5t8hme" path="res://assets/phase1b/door_creak.wav" id="door_creak"]
+[ext_resource type="AudioStream" uid="uid://bog2yd56d48iv" path="res://assets/phase1b/fan_motor.wav" id="fan_motor"]
+[ext_resource type="Texture2D" uid="uid://bek5wvq32pjhl" path="res://assets/phase1d/floor_albedo.jpg" id="floor_albedo"]
+[ext_resource type="Texture2D" uid="uid://di1ih7tya2oql" path="res://assets/phase1d/floor_normal.png" id="floor_normal"]
+[ext_resource type="Texture2D" uid="uid://sbwl1agw46hu" path="res://assets/phase1d/floor_rough.jpg" id="floor_rough"]
+[ext_resource type="AudioStream" uid="uid://cd8q3f2ukdg5x" path="res://assets/phase1b/monsoon.wav" id="monsoon"]
+[ext_resource type="Texture2D" uid="uid://bhgthex1jp0kh" path="res://assets/phase1d/plaster_albedo.jpg" id="plaster_albedo"]
+[ext_resource type="Texture2D" uid="uid://cim07ibvbbr0s" path="res://assets/phase1d/plaster_normal.png" id="plaster_normal"]
+[ext_resource type="Texture2D" uid="uid://daj2koov0om0i" path="res://assets/phase1d/plaster_rough.jpg" id="plaster_rough"]
+[ext_resource type="Shader" uid="uid://dmqjarl2hg1gv" path="res://assets/phase1d/plaster.gdshader" id="plaster_shader"]
 [ext_resource type="PackedScene" path="res://scenes/player/first_person_player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://civ3feaiyuie0" path="res://scripts/room_quality.gd" id="quality"]
 [ext_resource type="Script" uid="uid://brn8i0ud1llwx" path="res://scripts/room_sequence.gd" id="room"]
+[ext_resource type="Texture2D" uid="uid://bvvj6dbadgumf" path="res://assets/phase1d/timber_albedo.jpg" id="timber_albedo"]
+[ext_resource type="Texture2D" uid="uid://b2i4qkrauup1r" path="res://assets/phase1d/timber_normal.png" id="timber_normal"]
+[ext_resource type="Texture2D" uid="uid://jx6auxv685nw" path="res://assets/phase1d/timber_rough.jpg" id="timber_rough"]
 [ext_resource type="Script" uid="uid://j2ujit36w144" path="res://scripts/wake_up_controller.gd" id="wake"]
-
-[ext_resource type="PackedScene" path="res://assets/phase1d/room_2026_polished.glb" id="art"]
-[ext_resource type="Shader" path="res://assets/phase1d/plaster.gdshader" id="plaster_shader"]
-[ext_resource type="Shader" path="res://assets/phase1b/rain_glass.gdshader" id="window_shader"]
-[ext_resource type="Texture2D" path="res://assets/phase1b/textures/chandrapur_window.jpg" id="city"]
-[ext_resource type="Script" path="res://scripts/room_atmosphere.gd" id="ambience"]
-[ext_resource type="Texture2D" path="res://assets/phase1d/plaster_albedo.jpg" id="plaster_albedo"]
-[ext_resource type="Texture2D" path="res://assets/phase1d/plaster_normal.png" id="plaster_normal"]
-[ext_resource type="Texture2D" path="res://assets/phase1d/plaster_rough.jpg" id="plaster_rough"]
-[ext_resource type="Texture2D" path="res://assets/phase1d/floor_albedo.jpg" id="floor_albedo"]
-[ext_resource type="Texture2D" path="res://assets/phase1d/floor_normal.png" id="floor_normal"]
-[ext_resource type="Texture2D" path="res://assets/phase1d/floor_rough.jpg" id="floor_rough"]
-[ext_resource type="Texture2D" path="res://assets/phase1d/timber_albedo.jpg" id="timber_albedo"]
-[ext_resource type="Texture2D" path="res://assets/phase1d/timber_normal.png" id="timber_normal"]
-[ext_resource type="Texture2D" path="res://assets/phase1d/timber_rough.jpg" id="timber_rough"]
-[ext_resource type="AudioStream" path="res://assets/phase1b/monsoon.wav" id="monsoon"]
-[ext_resource type="AudioStream" path="res://assets/phase1b/fan_motor.wav" id="fan_motor"]
-[ext_resource type="AudioStream" path="res://assets/phase1b/crt_hiss.wav" id="crt_hiss"]
-[ext_resource type="AudioStream" path="res://assets/phase1b/door_creak.wav" id="door_creak"]
-
-[ext_resource type="Script" path="res://scripts/room_quality.gd" id="quality"]
+[ext_resource type="Shader" uid="uid://cg0lkpuqb7jkb" path="res://assets/phase1b/rain_glass.gdshader" id="window_shader"]
 
 [sub_resource type="Environment" id="RoomEnvironment"]
 background_mode = 1
 background_color = Color(0.095, 0.134, 0.17, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.78, 0.80, 0.79, 1)
+ambient_light_color = Color(0.78, 0.8, 0.79, 1)
 ambient_light_energy = 0.23
 reflected_light_source = 2
 tonemap_mode = 2
@@ -39,7 +37,6 @@ ssao_radius = 0.72
 ssao_intensity = 1.1
 glow_enabled = true
 glow_intensity = 0.16
-glow_bloom = 0.0
 glow_hdr_threshold = 1.17
 
 [sub_resource type="StandardMaterial3D" id="Grout"]
@@ -65,15 +62,13 @@ size = Vector3(4.55, 0.16, 4.85)
 size = Vector3(4.55, 0.16, 4.85)
 
 [sub_resource type="StandardMaterial3D" id="TileA"]
-albedo_color = Color(1, 1, 1, 1)
 albedo_texture = ExtResource("floor_albedo")
-roughness = 1.0
 roughness_texture = ExtResource("floor_rough")
 normal_enabled = true
-normal_texture = ExtResource("floor_normal")
 normal_scale = 0.46
-uv1_triplanar = true
+normal_texture = ExtResource("floor_normal")
 uv1_scale = Vector3(1.1, 1.1, 1.1)
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="Mesh32"]
 material = SubResource("TileA")
@@ -82,13 +77,12 @@ size = Vector3(0.595, 0.008, 0.5575)
 [sub_resource type="StandardMaterial3D" id="TileC"]
 albedo_color = Color(1.02, 1, 0.96, 1)
 albedo_texture = ExtResource("floor_albedo")
-roughness = 1.0
 roughness_texture = ExtResource("floor_rough")
 normal_enabled = true
-normal_texture = ExtResource("floor_normal")
 normal_scale = 0.46
-uv1_triplanar = true
+normal_texture = ExtResource("floor_normal")
 uv1_scale = Vector3(1.1, 1.1, 1.1)
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="Mesh33"]
 material = SubResource("TileC")
@@ -97,13 +91,12 @@ size = Vector3(0.595, 0.008, 0.5575)
 [sub_resource type="StandardMaterial3D" id="TileB"]
 albedo_color = Color(0.96, 0.98, 1, 1)
 albedo_texture = ExtResource("floor_albedo")
-roughness = 1.0
 roughness_texture = ExtResource("floor_rough")
 normal_enabled = true
-normal_texture = ExtResource("floor_normal")
 normal_scale = 0.46
-uv1_triplanar = true
+normal_texture = ExtResource("floor_normal")
 uv1_scale = Vector3(1.1, 1.1, 1.1)
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="Mesh34"]
 material = SubResource("TileB")
@@ -321,25 +314,14 @@ size = Vector3(0.595, 0.008, 0.5575)
 material = SubResource("TileC")
 size = Vector3(0.595, 0.008, 0.5575)
 
-[sub_resource type="Gradient" id="PlasterTones"]
-colors = PackedColorArray(0.54, 0.53, 0.49, 1, 0.69, 0.68, 0.63, 1)
-
-[sub_resource type="FastNoiseLite" id="PlasterNoise"]
-frequency = 0.025
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="PlasterTexture"]
-width = 256
-height = 256
-noise = SubResource("PlasterNoise")
-color_ramp = SubResource("PlasterTones")
-seamless = true
-
 [sub_resource type="ShaderMaterial" id="AgedPlaster"]
+render_priority = 0
 shader = ExtResource("plaster_shader")
 shader_parameter/base_map = ExtResource("plaster_albedo")
 shader_parameter/normal_map = ExtResource("plaster_normal")
 shader_parameter/rough_map = ExtResource("plaster_rough")
+shader_parameter/weathering = 1.0
+shader_parameter/paint_tint = Color(1, 1, 1, 1)
 
 [sub_resource type="BoxMesh" id="Mesh88"]
 material = SubResource("AgedPlaster")
@@ -421,8 +403,8 @@ albedo_color = Color(0.79, 0.72, 0.65, 1)
 albedo_texture = ExtResource("timber_albedo")
 roughness_texture = ExtResource("timber_rough")
 normal_enabled = true
+normal_scale = 0.4
 normal_texture = ExtResource("timber_normal")
-normal_scale = 0.40
 uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="Mesh108"]
@@ -580,6 +562,15 @@ size = Vector3(0.06, 1.09, 0.045)
 [sub_resource type="BoxMesh" id="Mesh144"]
 material = SubResource("Frame")
 size = Vector3(1.8, 0.024, 0.025)
+
+[sub_resource type="ShaderMaterial" id="RainGlass"]
+render_priority = 0
+shader = ExtResource("window_shader")
+shader_parameter/city = ExtResource("city")
+
+[sub_resource type="QuadMesh" id="WeatherPlane"]
+material = SubResource("RainGlass")
+size = Vector2(1.62, 1.05)
 
 [sub_resource type="BoxMesh" id="Mesh145"]
 material = SubResource("WoodEdge")
@@ -895,22 +886,6 @@ size = Vector3(0.1, 0.09, 0.1)
 material = SubResource("Frame")
 size = Vector3(0.04, 0.19, 0.04)
 
-[sub_resource type="BoxMesh" id="Mesh217"]
-material = SubResource("Frame")
-size = Vector3(0.19, 0.085, 0.19)
-
-[sub_resource type="BoxMesh" id="Mesh218"]
-material = SubResource("Wood")
-size = Vector3(0.56, 0.022, 0.112)
-
-[sub_resource type="BoxMesh" id="Mesh219"]
-material = SubResource("Wood")
-size = Vector3(0.56, 0.022, 0.112)
-
-[sub_resource type="BoxMesh" id="Mesh220"]
-material = SubResource("Wood")
-size = Vector3(0.56, 0.022, 0.112)
-
 [sub_resource type="BoxMesh" id="Mesh221"]
 material = SubResource("Paper")
 size = Vector3(0.13, 0.085, 0.023)
@@ -982,13 +957,21 @@ size = Vector3(1.4, 0.15, 1.1)
 [sub_resource type="BoxShape3D" id="Shape238"]
 size = Vector3(1.4, 0.15, 1.1)
 
-[sub_resource type="ShaderMaterial" id="RainGlass"]
-shader = ExtResource("window_shader")
-shader_parameter/city = ExtResource("city")
+[sub_resource type="BoxMesh" id="Mesh217"]
+material = SubResource("Frame")
+size = Vector3(0.19, 0.085, 0.19)
 
-[sub_resource type="QuadMesh" id="WeatherPlane"]
-size = Vector2(1.62, 1.05)
-material = SubResource("RainGlass")
+[sub_resource type="BoxMesh" id="Mesh218"]
+material = SubResource("Wood")
+size = Vector3(0.56, 0.022, 0.112)
+
+[sub_resource type="BoxMesh" id="Mesh219"]
+material = SubResource("Wood")
+size = Vector3(0.56, 0.022, 0.112)
+
+[sub_resource type="BoxMesh" id="Mesh220"]
+material = SubResource("Wood")
+size = Vector3(0.56, 0.022, 0.112)
 
 [node name="Room2026" type="Node3D" unique_id=1699027318]
 script = ExtResource("room")
@@ -1502,6 +1485,11 @@ shape = SubResource("Shape142")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 2.27, -2.07)
 mesh = SubResource("Mesh144")
 
+[node name="RainyChandrapur" type="MeshInstance3D" parent="Window" unique_id=2100971573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 1.67, -2.35)
+cast_shadow = 0
+mesh = SubResource("WeatherPlane")
+
 [node name="Bed" type="Node3D" parent="." unique_id=1916541474]
 
 [node name="Frame" type="StaticBody3D" parent="Bed" unique_id=2098413685]
@@ -1535,73 +1523,73 @@ mesh = SubResource("Mesh149")
 shape = SubResource("Shape149")
 
 [node name="MattressSeam" type="MeshInstance3D" parent="Bed" unique_id=1763555861]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46, 0.476, -0.62)
+visible = false
 mesh = SubResource("Mesh151")
 
 [node name="Pillow" type="MeshInstance3D" parent="Bed" unique_id=598190738]
-visible = false
 transform = Transform3D(0.9939161, -0.034708314, -0.104528464, 0.034899496, 0.99939084, 0, 0.10446479, -0.0036479908, 0.9945219, -1.48, 0.625, -1.29)
+visible = false
 mesh = SubResource("Mesh152")
 
 [node name="BlanketTop" type="MeshInstance3D" parent="Bed" unique_id=956140099]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46, 0.606, -0.23)
+visible = false
 mesh = SubResource("Mesh153")
 
 [node name="BlanketDrape" type="MeshInstance3D" parent="Bed" unique_id=1493107622]
-visible = false
 transform = Transform3D(0.9975641, -0.06975647, 0, 0.06975647, 0.9975641, 0, 0, 0, 1, -0.982, 0.493, -0.24)
+visible = false
 mesh = SubResource("Mesh154")
 
 [node name="BlanketStripe0" type="MeshInstance3D" parent="Bed" unique_id=597215102]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46, 0.634, 0.22)
+visible = false
 mesh = SubResource("Mesh155")
 
 [node name="BlanketStripe1" type="MeshInstance3D" parent="Bed" unique_id=1651576424]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46, 0.634, 0.173)
+visible = false
 mesh = SubResource("Mesh156")
 
 [node name="BlanketStripe2" type="MeshInstance3D" parent="Bed" unique_id=27909944]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46, 0.634, 0.126)
+visible = false
 mesh = SubResource("Mesh157")
 
 [node name="BlanketStripe3" type="MeshInstance3D" parent="Bed" unique_id=1130086875]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46, 0.634, 0.079)
+visible = false
 mesh = SubResource("Mesh158")
 
 [node name="BlanketStripe4" type="MeshInstance3D" parent="Bed" unique_id=1471931844]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46, 0.634, 0.032)
+visible = false
 mesh = SubResource("Mesh159")
 
 [node name="BlanketStripe5" type="MeshInstance3D" parent="Bed" unique_id=949143668]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46, 0.634, -0.015)
+visible = false
 mesh = SubResource("Mesh160")
 
 [node name="Foot00" type="MeshInstance3D" parent="Bed" unique_id=1339513492]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.89, 0.09, -1.53)
+visible = false
 mesh = SubResource("Mesh161")
 
 [node name="Foot01" type="MeshInstance3D" parent="Bed" unique_id=972477249]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.89, 0.09, 0.28)
+visible = false
 mesh = SubResource("Mesh162")
 
 [node name="Foot10" type="MeshInstance3D" parent="Bed" unique_id=1972803951]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.03, 0.09, -1.53)
+visible = false
 mesh = SubResource("Mesh163")
 
 [node name="Foot11" type="MeshInstance3D" parent="Bed" unique_id=1792572611]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.03, 0.09, 0.28)
+visible = false
 mesh = SubResource("Mesh164")
 
 [node name="Cupboard" type="Node3D" parent="." unique_id=1906059986]
@@ -1617,53 +1605,53 @@ mesh = SubResource("Mesh165")
 shape = SubResource("Shape165")
 
 [node name="Leaf0" type="MeshInstance3D" parent="Cupboard" unique_id=1724313296]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.438, 1.06, 0.53)
+visible = false
 mesh = SubResource("Mesh167")
 
 [node name="Pull0" type="MeshInstance3D" parent="Cupboard" unique_id=675368260]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.403, 1.05, 0.73)
+visible = false
 mesh = SubResource("Mesh168")
 
 [node name="Vent00" type="MeshInstance3D" parent="Cupboard" unique_id=1850362218]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.416, 1.88, 0.53)
+visible = false
 mesh = SubResource("Mesh169")
 
 [node name="Vent01" type="MeshInstance3D" parent="Cupboard" unique_id=1318572694]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.416, 1.835, 0.53)
+visible = false
 mesh = SubResource("Mesh170")
 
 [node name="Vent02" type="MeshInstance3D" parent="Cupboard" unique_id=469114072]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.416, 1.79, 0.53)
+visible = false
 mesh = SubResource("Mesh171")
 
 [node name="Leaf1" type="MeshInstance3D" parent="Cupboard" unique_id=1214968246]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.438, 1.06, 1.04)
+visible = false
 mesh = SubResource("Mesh172")
 
 [node name="Pull1" type="MeshInstance3D" parent="Cupboard" unique_id=858527540]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.403, 1.05, 0.84)
+visible = false
 mesh = SubResource("Mesh173")
 
 [node name="Vent10" type="MeshInstance3D" parent="Cupboard" unique_id=1690892687]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.416, 1.88, 1.04)
+visible = false
 mesh = SubResource("Mesh174")
 
 [node name="Vent11" type="MeshInstance3D" parent="Cupboard" unique_id=984834678]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.416, 1.835, 1.04)
+visible = false
 mesh = SubResource("Mesh175")
 
 [node name="Vent12" type="MeshInstance3D" parent="Cupboard" unique_id=333418723]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.416, 1.79, 1.04)
+visible = false
 mesh = SubResource("Mesh176")
 
 [node name="Television" type="Node3D" parent="." unique_id=750405901]
@@ -1679,58 +1667,58 @@ mesh = SubResource("Mesh177")
 shape = SubResource("Shape177")
 
 [node name="StandCap" type="MeshInstance3D" parent="Television" unique_id=1039626824]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26, 0.666, 1.88)
+visible = false
 mesh = SubResource("Mesh179")
 
 [node name="Cabinet" type="MeshInstance3D" parent="Television" unique_id=1294512699]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26, 0.927, 1.91)
+visible = false
 mesh = SubResource("Mesh180")
 
 [node name="Bezel" type="MeshInstance3D" parent="Television" unique_id=1631760121]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26, 0.927, 1.778)
+visible = false
 mesh = SubResource("Mesh181")
 
 [node name="Screen" type="MeshInstance3D" parent="Television" unique_id=652370194]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.29, 0.941, 1.748)
+visible = false
 mesh = SubResource("Mesh182")
 
 [node name="StandDrawer" type="MeshInstance3D" parent="Television" unique_id=41993348]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26, 0.49, 1.597)
+visible = false
 mesh = SubResource("Mesh183")
 
 [node name="DrawerPull" type="MeshInstance3D" parent="Television" unique_id=1681753365]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26, 0.49, 1.564)
+visible = false
 mesh = SubResource("Mesh184")
 
 [node name="StandLeftPanel" type="MeshInstance3D" parent="Television" unique_id=74155991]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49, 0.217, 1.599)
+visible = false
 mesh = SubResource("Mesh185")
 
 [node name="StandRightPanel" type="MeshInstance3D" parent="Television" unique_id=874674984]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.03, 0.217, 1.599)
+visible = false
 mesh = SubResource("Mesh186")
 
 [node name="StandLeftPull" type="MeshInstance3D" parent="Television" unique_id=1620388894]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.22, 1.572)
+visible = false
 mesh = SubResource("Mesh187")
 
 [node name="StandRightPull" type="MeshInstance3D" parent="Television" unique_id=1345745619]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.17, 0.22, 1.572)
+visible = false
 mesh = SubResource("Mesh188")
 
 [node name="PowerLight" type="MeshInstance3D" parent="Television" unique_id=1521534087]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.935, 0.8, 1.745)
+visible = false
 mesh = SubResource("Mesh189")
 
 [node name="Desk" type="Node3D" parent="." unique_id=251183873]
@@ -1786,18 +1774,18 @@ mesh = SubResource("Mesh198")
 shape = SubResource("Shape198")
 
 [node name="Apron" type="MeshInstance3D" parent="Desk" unique_id=133638951]
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.31, 0.68, -1.51)
+visible = false
 mesh = SubResource("Mesh200")
 
 [node name="Ledger" type="MeshInstance3D" parent="Desk" unique_id=2119532823]
-visible = false
 transform = Transform3D(0.98162717, 0, 0.190809, 0, 1, 0, -0.190809, 0, 0.98162717, 1.39, 0.828, -1.8)
+visible = false
 mesh = SubResource("Mesh201")
 
 [node name="Paper" type="MeshInstance3D" parent="Desk" unique_id=368708945]
-visible = false
 transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 1.27, 0.811, -1.65)
+visible = false
 mesh = SubResource("Mesh202")
 
 [node name="Chair" type="Node3D" parent="." unique_id=1349395050]
@@ -1913,9 +1901,8 @@ mesh = SubResource("Mesh229")
 [node name="Lighting" type="Node3D" parent="." unique_id=1942294552]
 
 [node name="WindowKey" type="SpotLight3D" parent="Lighting" unique_id=921031752]
-position = Vector3(0.08, 2.05, -2.18)
-rotation_degrees = Vector3(-26, 171, 0)
-light_color = Color(0.80, 0.87, 0.94, 1)
+transform = Transform3D(-0.98768836, -0.06857635, 0.14060235, 0, 0.89879405, 0.43837115, -0.15643445, 0.43297407, -0.88772845, 0.08, 2.05, -2.18)
+light_color = Color(0.8, 0.87, 0.94, 1)
 light_energy = 2.8
 shadow_enabled = true
 shadow_blur = 1.5
@@ -2029,102 +2016,95 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="RainyChandrapur" type="MeshInstance3D" parent="Window"]
-position = Vector3(0.14, 1.67, -2.35)
-cast_shadow = 0
-mesh = SubResource("WeatherPlane")
-
-[node name="RoomArt" parent="." instance=ExtResource("art")]
-
-[node name="Atmosphere" type="Node3D" parent="."]
-script = ExtResource("ambience")
-
-[node name="Rotor" type="Node3D" parent="Atmosphere"]
-position = Vector3(0, 2.618, -0.2)
-
-[node name="TelevisionLight" type="OmniLight3D" parent="Atmosphere"]
-position = Vector3(-1.26, 0.99, 1.62)
-light_color = Color(0.48, 0.70, 0.82, 1)
-light_energy = 0.24
-omni_range = 2.45
-omni_attenuation = 0.78
-
-[node name="DeskPractical" type="SpotLight3D" parent="Atmosphere"]
-position = Vector3(0.98, 1.176, -1.93)
-rotation_degrees = Vector3(-61, 153, 0)
-light_color = Color(1, 0.71, 0.43, 1)
-light_energy = 0.91
-spot_range = 2.7
-spot_angle = 54.0
-spot_attenuation = 0.65
-shadow_enabled = true
-shadow_blur = 1.3
-
-[node name="Rain" type="AudioStreamPlayer3D" parent="Atmosphere"]
-stream = ExtResource("monsoon")
-position = Vector3(0.14, 1.64, -2.16)
-volume_db = -14.0
-unit_size = 3.6
-max_distance = 16.0
-
-[node name="FanMotor" type="AudioStreamPlayer3D" parent="Atmosphere"]
-stream = ExtResource("fan_motor")
-position = Vector3(0, 2.54, -0.2)
-volume_db = -28.0
-unit_size = 2.6
-
-[node name="TelevisionHiss" type="AudioStreamPlayer3D" parent="Atmosphere"]
-stream = ExtResource("crt_hiss")
-position = Vector3(-1.26, 1, 1.66)
-volume_db = -23.0
-unit_size = 1.6
-
-[node name="DoorCreak" type="AudioStreamPlayer3D" parent="Atmosphere"]
-stream = ExtResource("door_creak")
-position = Vector3(0.52, 1.07, 2.29)
-volume_db = -10.0
-unit_size = 2.8
-
-[node name="Motor" type="MeshInstance3D" parent="Atmosphere/Rotor" unique_id=501527148]
+[node name="Year" type="Label" parent="HUD" unique_id=2018927098]
 visible = false
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1,0.0,-0.005,0.0)
-mesh = SubResource("Mesh217")
-
-[node name="Blade0" type="MeshInstance3D" parent="Atmosphere/Rotor" unique_id=2146413994]
-visible = false
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1,0.34,0.0,0.0)
-mesh = SubResource("Mesh218")
-
-[node name="Blade1" type="MeshInstance3D" parent="Atmosphere/Rotor" unique_id=1151285361]
-visible = false
-transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006,-0.17,0.0,-0.2944486)
-mesh = SubResource("Mesh219")
-
-[node name="Blade2" type="MeshInstance3D" parent="Atmosphere/Rotor" unique_id=1823744441]
-visible = false
-transform = Transform3D(-0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.4999999,-0.17,0.0,0.2944486)
-mesh = SubResource("Mesh220")
-
-
-[node name="Year" type="Label" parent="HUD"]
-visible = false
-anchor_right = 1.0
+anchors_preset = -1
 anchor_top = 0.23
+anchor_right = 1.0
 anchor_bottom = 0.23
-mouse_filter = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
 theme_override_font_sizes/font_size = 36
-text = "CHANDRAPUR\n1996"
+text = "CHANDRAPUR
+1996"
 horizontal_alignment = 1
 
-[node name="Objective" type="Label" parent="HUD"]
+[node name="Objective" type="Label" parent="HUD" unique_id=880836310]
 visible = false
 offset_left = 32.0
 offset_top = 24.0
-mouse_filter = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.82)
 theme_override_font_sizes/font_size = 18
 text = "Explore Old Market"
 
-[node name="Quality" type="Node3D" parent="."]
+[node name="RoomArt" parent="." unique_id=872861430 instance=ExtResource("art")]
+
+[node name="Atmosphere" type="Node3D" parent="." unique_id=1047902943]
+script = ExtResource("ambience")
+
+[node name="Rotor" type="Node3D" parent="Atmosphere" unique_id=729057815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.618, -0.2)
+
+[node name="Motor" type="MeshInstance3D" parent="Atmosphere/Rotor" unique_id=501527148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.005, 0)
+visible = false
+mesh = SubResource("Mesh217")
+
+[node name="Blade0" type="MeshInstance3D" parent="Atmosphere/Rotor" unique_id=2146413994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0, 0)
+visible = false
+mesh = SubResource("Mesh218")
+
+[node name="Blade1" type="MeshInstance3D" parent="Atmosphere/Rotor" unique_id=1151285361]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -0.17, 0, -0.2944486)
+visible = false
+mesh = SubResource("Mesh219")
+
+[node name="Blade2" type="MeshInstance3D" parent="Atmosphere/Rotor" unique_id=1823744441]
+transform = Transform3D(-0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.4999999, -0.17, 0, 0.2944486)
+visible = false
+mesh = SubResource("Mesh220")
+
+[node name="TelevisionLight" type="OmniLight3D" parent="Atmosphere" unique_id=1002852822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26, 0.99, 1.62)
+light_color = Color(0.48, 0.7, 0.82, 1)
+light_energy = 0.24
+omni_range = 2.45
+omni_attenuation = 0.78
+
+[node name="DeskPractical" type="SpotLight3D" parent="Atmosphere" unique_id=60182814]
+transform = Transform3D(-0.89100647, -0.39706913, 0.22009899, 0, 0.48480958, 0.8746197, -0.45399058, 0.7792918, -0.43196848, 0.98, 1.176, -1.93)
+light_color = Color(1, 0.71, 0.43, 1)
+light_energy = 0.91
+shadow_enabled = true
+shadow_blur = 1.3
+spot_range = 2.7
+spot_attenuation = 0.65
+spot_angle = 54.0
+
+[node name="Rain" type="AudioStreamPlayer3D" parent="Atmosphere" unique_id=260219738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 1.64, -2.16)
+stream = ExtResource("monsoon")
+volume_db = -14.0
+unit_size = 3.6
+max_distance = 16.0
+
+[node name="FanMotor" type="AudioStreamPlayer3D" parent="Atmosphere" unique_id=1958874326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.54, -0.2)
+stream = ExtResource("fan_motor")
+volume_db = -28.0
+unit_size = 2.6
+
+[node name="TelevisionHiss" type="AudioStreamPlayer3D" parent="Atmosphere" unique_id=1992313589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26, 1, 1.66)
+stream = ExtResource("crt_hiss")
+volume_db = -23.0
+unit_size = 1.6
+
+[node name="DoorCreak" type="AudioStreamPlayer3D" parent="Atmosphere" unique_id=2035660904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 1.07, 2.29)
+stream = ExtResource("door_creak")
+volume_db = -10.0
+unit_size = 2.8
+
+[node name="Quality" type="Node3D" parent="." unique_id=1867340265]
 script = ExtResource("quality")

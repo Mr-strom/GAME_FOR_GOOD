@@ -106,7 +106,12 @@ When someone launches the game today (`phase1.tscn` via **F5**), the playable ex
 - **Supports Game:** Provides the physical stage and markers for all Phase 3–4 missions.
 - **Incomplete at Stage:** Static street with no people, moving traffic, signage, or street audio.
 
-### Phase 2B — Living City & Environment Polish *(Current Milestone)*
+### Phase 3A — Physical Interaction, Investigation & Evidence Foundation *(Current Feature Branch)*
+- **Why:** Turn the populated Old Market street into a playable investigation space with reusable mechanics.
+- **What Changed:** Added raycast world interaction (`interaction_controller.gd`, `interactable.gd`), NPC conversation UI with free-text input (`conversation_ui.gd`), physical/document inspection UI (`inspection_ui.gd`), municipal Investigation Journal (`journal_ui.gd`, `J`/`Tab`), 5 inspectable 1996 evidence items (`evidence_catalog.gd`), objective HUD updates, and a replaceable `mock_backend_adapter.gd` implementing `docs/BACKEND_INTEGRATION_CONTRACT.md`.
+- **Player Experience:** Approach story NPCs for multi-turn mock conversations, inspect notices/drains/construction materials/municipal blueprints, collect evidence without duplicates, and review discoveries and updated objectives in the Journal.
+- **Supports Game:** Decouples Godot presentation from Phase 3B mission rules and Phase 4 Python/OpenVINO AI.
+- **Incomplete:** Full interconnected mission progression, Python/OpenVINO inference, and return to 2026.
 - **Why:** Give Old Market community life, historical 1996 identity, and spatial atmosphere.
 - **What Changed:** Added 20 animated CC0 characters (`UAL1_Standard.glb`), 4 named story NPCs, 6 workers/customers, 10 waypoint pedestrians, 3 moving autorickshaws with seated drivers on left-hand lanes, 7 Devanagari/English 1996 signboards, blocked-drain rubble storytelling, Municipal records porch, tea-stall steam, rotating fans, swaying trees/bunting, circling birds, `ReflectionProbe`, and 5 localized spatial audio loops.
 - **Player Experience:** Stepping into 1996 immediately feels like a functioning Indian neighborhood with daily activity and subtle clues of underlying drainage/construction issues.
@@ -199,8 +204,7 @@ When someone launches the game today (`phase1.tscn` via **F5**), the playable ex
 
 ## K. Upcoming Development Roadmap
 
-1. **Phase 3A — Physical Interactions & Mission Foundations *(Next Milestone)*:** Interactable props, physical drain/construction inspection mechanics, evidence inventory, and mission state hooks.
-2. **Phase 3B — Interconnected Investigation Missions:** Playable *The First Complaint*, *The Blocked Drain*, *Infrastructure Inspection*, and *Contractor Confrontation*.
+1. **Phase 3B — Interconnected Investigation Missions *(Next Milestone)*:** Playable *The First Complaint*, *The Blocked Drain*, *Infrastructure Inspection*, and *Contractor Confrontation*.
 3. **Phase 4A — Local OpenVINO Inference & Contextual Dialogue:** Connect Godot's `npc_interaction_requested` / `apply_npc_action` contract to the Python/OpenVINO backend for CHRONICLE and story NPCs.
 4. **Phase 4B — NPC Memory & Deterministic City Simulation:** Persistent character memory, relationship shifts, and numerical city-state consequences.
 5. **Phase 5 — Return to 2026 & Final Integration:** 2026 outcome sequence, ending states, final visual/audio polish, and Intel-platform validation.
