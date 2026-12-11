@@ -1,0 +1,67 @@
+# Godot 4 cache & local editor state
+game/.godot/
+.godot/
+*.translation
+
+# Godot exports & builds
+game/builds/
+game/exports/
+builds/
+exports/
+*.exe
+*.pck
+*.dmg
+*.app
+*.apk
+*.aab
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Local AI model weights (exclude from Git; download or generate locally)
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.gguf
+*.bin
+
+# Secrets, tokens & local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+*secret*.json
+
+# Large duplicate / raw production media (preserved locally, excluded from Git)
+production/editing_project/phase_1a_checkpoint/
+production/editing_project/phase_1b_checkpoint/
+production/editing_project/phase_1c_checkpoint/
+production/editing_project/phase_1d_checkpoint/
+production/generated_videos/
+production/final_cinematics/*.mp4
+production/final_cinematics/*.ogv
+production/stock_footage/
+
+# Third-party reference clones & raw unsplit downloads
+third_party/
+
+# Logs, temp & OS files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini

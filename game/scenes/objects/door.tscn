@@ -1,0 +1,122 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/door_interaction.gd" id="door"]
+
+[ext_resource type="Texture2D" path="res://assets/phase1b/textures/timber_albedo.jpg" id="door_albedo"]
+[ext_resource type="Texture2D" path="res://assets/phase1b/textures/timber_normal.png" id="door_normal"]
+[ext_resource type="Texture2D" path="res://assets/phase1b/textures/timber_rough.jpg" id="door_rough"]
+
+[sub_resource type="StandardMaterial3D" id="DoorWood"]
+albedo_color = Color(0.91, 0.82, 0.74, 1)
+albedo_texture = ExtResource("door_albedo")
+roughness_texture = ExtResource("door_rough")
+normal_enabled = true
+normal_texture = ExtResource("door_normal")
+normal_scale = 0.46
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="DoorTrim"]
+albedo_color = Color(0.68, 0.63, 0.55, 1)
+albedo_texture = ExtResource("door_albedo")
+roughness_texture = ExtResource("door_rough")
+normal_enabled = true
+normal_texture = ExtResource("door_normal")
+normal_scale = 0.46
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Handle"]
+albedo_color = Color(0.36, 0.31, 0.22, 1)
+roughness = 0.32
+metallic = 0.7
+
+[sub_resource type="BoxMesh" id="Mesh3"]
+size = Vector3(0.89, 2.04, 0.055)
+material = SubResource("DoorWood")
+
+[sub_resource type="BoxShape3D" id="LeafCollision"]
+size = Vector3(0.89, 2.04, 0.055)
+
+[sub_resource type="BoxMesh" id="Mesh5"]
+size = Vector3(0.73, 0.73, 0.027)
+material = SubResource("DoorTrim")
+
+[sub_resource type="BoxMesh" id="Mesh6"]
+size = Vector3(0.675, 0.675, 0.015)
+material = SubResource("DoorWood")
+
+[sub_resource type="BoxMesh" id="Mesh7"]
+size = Vector3(0.73, 0.73, 0.027)
+material = SubResource("DoorTrim")
+
+[sub_resource type="BoxMesh" id="Mesh8"]
+size = Vector3(0.675, 0.675, 0.015)
+material = SubResource("DoorWood")
+
+[sub_resource type="BoxMesh" id="Mesh9"]
+size = Vector3(0.045, 0.18, 0.023)
+material = SubResource("Handle")
+
+[sub_resource type="BoxMesh" id="Mesh10"]
+size = Vector3(0.16, 0.03, 0.035)
+material = SubResource("Handle")
+
+[sub_resource type="BoxMesh" id="Mesh11"]
+size = Vector3(0.045, 0.095, 0.035)
+material = SubResource("Handle")
+
+[sub_resource type="BoxMesh" id="Mesh12"]
+size = Vector3(0.045, 0.095, 0.035)
+material = SubResource("Handle")
+
+[node name="EntranceDoor" type="AnimatableBody3D"]
+script = ExtResource("door")
+sync_to_physics = false
+
+[node name="Leaf" type="MeshInstance3D" parent="."]
+position = Vector3(0.445, 1.035, 0)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Mesh3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0.445, 1.035, 0)
+shape = SubResource("LeafCollision")
+
+[node name="Panel0" type="MeshInstance3D" parent="."]
+position = Vector3(0.445, 0.56, -0.034)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Mesh5")
+
+[node name="Inset0" type="MeshInstance3D" parent="."]
+position = Vector3(0.445, 0.56, -0.053)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Mesh6")
+
+[node name="Panel1" type="MeshInstance3D" parent="."]
+position = Vector3(0.445, 1.48, -0.034)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Mesh7")
+
+[node name="Inset1" type="MeshInstance3D" parent="."]
+position = Vector3(0.445, 1.48, -0.053)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Mesh8")
+
+[node name="HandlePlate" type="MeshInstance3D" parent="."]
+position = Vector3(0.77, 1.035, -0.043)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Mesh9")
+
+[node name="Lever" type="MeshInstance3D" parent="."]
+position = Vector3(0.71, 1.06, -0.079)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Mesh10")
+
+[node name="UpperHinge" type="MeshInstance3D" parent="."]
+position = Vector3(0.025, 1.77, -0.035)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Mesh11")
+
+[node name="LowerHinge" type="MeshInstance3D" parent="."]
+position = Vector3(0.025, 0.28, -0.035)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Mesh12")

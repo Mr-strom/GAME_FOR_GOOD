@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/phase1/room_2026.tscn" id="shared"]
+
+[node name="Room1996" instance=ExtResource("shared")]
+historical_room = true

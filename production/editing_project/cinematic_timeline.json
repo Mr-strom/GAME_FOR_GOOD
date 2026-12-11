@@ -1,0 +1,229 @@
+{
+  "opening_2026": {
+    "lead": 1,
+    "tail": 2.5,
+    "shots": [
+      {
+        "source": "production/generated_videos/opening_2026/01_chandrapur_establishing.mp4",
+        "inPoint": 1,
+        "duration": 6,
+        "cropY": 86,
+        "gainDb": -3
+      },
+      {
+        "source": "production/generated_videos/opening_2026/02_traffic_congestion.mp4",
+        "inPoint": 1,
+        "duration": 6,
+        "cropY": 85,
+        "gainDb": -6
+      },
+      {
+        "source": "production/generated_videos/opening_2026/03_drainage_failure.mp4",
+        "inPoint": 1,
+        "duration": 6,
+        "cropY": 118,
+        "gainDb": -1
+      },
+      {
+        "source": "production/generated_videos/opening_2026/04_water_and_waste.mp4",
+        "inPoint": 1,
+        "duration": 6,
+        "cropY": 106,
+        "gainDb": -3
+      },
+      {
+        "source": "production/generated_videos/opening_2026/05_public_insecurity.mp4",
+        "inPoint": 1,
+        "duration": 5,
+        "cropY": 99,
+        "gainDb": -2
+      },
+      {
+        "source": "production/generated_videos/opening_2026/06_political_unrest.mp4",
+        "inPoint": 1,
+        "duration": 6,
+        "cropY": 75,
+        "gainDb": -4
+      },
+      {
+        "source": "production/generated_videos/opening_2026/07_historical_records.mp4",
+        "inPoint": 1,
+        "duration": 8,
+        "cropY": 119,
+        "gainDb": 3
+      },
+      {
+        "source": "production/generated_videos/opening_2026/08_chronicle_discovery.mp4",
+        "inPoint": 0,
+        "duration": 10,
+        "cropY": 87,
+        "gainDb": -4
+      }
+    ],
+    "cues": [
+      {
+        "start": 2,
+        "end": 6.7,
+        "text": "This was Chandrapur. A city that once dreamed of a better tomorrow.",
+        "voice": "Protagonist"
+      },
+      {
+        "start": 7.4,
+        "end": 12.5,
+        "text": "But somewhere along the way, progress lost its purpose.",
+        "voice": "Protagonist"
+      },
+      {
+        "start": 13.4,
+        "end": 18.3,
+        "text": "Our roads became congested. Our drains overflowed.",
+        "voice": "Protagonist"
+      },
+      {
+        "start": 19.5,
+        "end": 23.9,
+        "text": "Clean drinking water became a privilege.",
+        "voice": "Protagonist"
+      },
+      {
+        "start": 25.2,
+        "end": 29.8,
+        "text": "Crime grew. People began to lose their sense of security.",
+        "voice": "Protagonist"
+      },
+      {
+        "start": 30.4,
+        "end": 35.4,
+        "text": "Promises replaced action. And ordinary people paid the price.",
+        "voice": "Protagonist"
+      },
+      {
+        "start": 36.35,
+        "end": 40,
+        "text": "As a municipal records archivist, I searched for answers.",
+        "voice": "Protagonist"
+      },
+      {
+        "start": 40.15,
+        "end": 43.65,
+        "text": "What I discovered changed everything.",
+        "voice": "Protagonist"
+      },
+      {
+        "start": 44,
+        "end": 46.5,
+        "text": "This wasn't the result of a single disaster.",
+        "voice": "Protagonist"
+      },
+      {
+        "start": 46.5,
+        "end": 49.55,
+        "text": "It was the consequence of decisions made thirty years ago.",
+        "voice": "Protagonist"
+      },
+      {
+        "start": 49.55,
+        "end": 54.03,
+        "text": "Historical origin identified. Target year: 1996. Historical reconstruction available.",
+        "voice": "CHRONICLE",
+        "asset": "opening_identified.wav",
+        "tempo": 1.6
+      },
+      {
+        "start": 54.1,
+        "end": 56,
+        "text": "What if we had another chance?",
+        "voice": "Protagonist"
+      }
+    ],
+    "graphics": [
+      [
+        1.5,
+        5.5,
+        "Title",
+        "CHANDRAPUR\\N2026"
+      ],
+      [
+        37,
+        39.7,
+        "Label",
+        "MISSING DRAINAGE BLUEPRINTS"
+      ],
+      [
+        40,
+        43.8,
+        "Label",
+        "HISTORICAL RECORDS  /  1996"
+      ],
+      [
+        44.5,
+        49.25,
+        "Label",
+        "CHRONICLE\\NHISTORICAL RECONSTRUCTION SYSTEM\\N1996  /  RECORDS INCOMPLETE"
+      ]
+    ]
+  },
+  "time_travel": {
+    "lead": 0,
+    "tail": 1,
+    "shots": [
+      {
+        "source": "production/generated_videos/time_travel/09_time_distortion.mp4",
+        "inPoint": 1,
+        "duration": 7,
+        "cropY": 98,
+        "gainDb": -10
+      },
+      {
+        "source": "production/generated_videos/time_travel/10_historical_reconstruction.mp4",
+        "inPoint": 1,
+        "duration": 7,
+        "cropY": 91,
+        "gainDb": -12
+      }
+    ],
+    "cues": [
+      {
+        "start": 0.7,
+        "end": 3.5,
+        "text": "Historical reconstruction initiated.",
+        "voice": "CHRONICLE",
+        "asset": "reconstruction_initiated.wav"
+      },
+      {
+        "start": 9,
+        "end": 13.5,
+        "text": "Temporal destination: Chandrapur. Year: 1996.",
+        "voice": "CHRONICLE",
+        "asset": "temporal_destination.wav",
+        "tempo": 1.17
+      }
+    ],
+    "graphics": [
+      [
+        7.15,
+        8.6,
+        "Date",
+        "RECONSTRUCTION  /  2026"
+      ],
+      [
+        8.6,
+        10,
+        "Date",
+        "RECONSTRUCTION  /  2016"
+      ],
+      [
+        10,
+        11.45,
+        "Date",
+        "RECONSTRUCTION  /  2006"
+      ],
+      [
+        11.45,
+        13.9,
+        "Date",
+        "RECONSTRUCTION  /  1996"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+[
+  {
+    "path": "game/assets/phase1d/archive_notice.jpg",
+    "bytes": 104124
+  },
+  {
+    "path": "game/assets/phase1d/bedding_movement.wav",
+    "bytes": 96044
+  },
+  {
+    "path": "game/assets/phase1d/eyes.gdshader",
+    "bytes": 404
+  },
+  {
+    "path": "game/assets/phase1d/file_cover.jpg",
+    "bytes": 82061
+  },
+  {
+    "path": "game/assets/phase1d/floor_albedo.jpg",
+    "bytes": 398469
+  },
+  {
+    "path": "game/assets/phase1d/floor_normal.png",
+    "bytes": 3418476
+  },
+  {
+    "path": "game/assets/phase1d/floor_rough.jpg",
+    "bytes": 80680
+  },
+  {
+    "path": "game/assets/phase1d/metal_albedo.jpg",
+    "bytes": 281871
+  },
+  {
+    "path": "game/assets/phase1d/metal_normal.png",
+    "bytes": 2147129
+  },
+  {
+    "path": "game/assets/phase1d/metal_rough.jpg",
+    "bytes": 435842
+  },
+  {
+    "path": "game/assets/phase1d/newspaper.jpg",
+    "bytes": 162138
+  },
+  {
+    "path": "game/assets/phase1d/plaster.gdshader",
+    "bytes": 2198
+  },
+  {
+    "path": "game/assets/phase1d/plaster_albedo.jpg",
+    "bytes": 309600
+  },
+  {
+    "path": "game/assets/phase1d/plaster_normal.png",
+    "bytes": 3418476
+  },
+  {
+    "path": "game/assets/phase1d/plaster_rough.jpg",
+    "bytes": 408681
+  },
+  {
+    "path": "game/assets/phase1d/room_2026_polished.glb",
+    "bytes": 12381844
+  },
+  {
+    "path": "game/assets/phase1d/room_2026_polished_archive_notice.jpg",
+    "bytes": 104124
+  },
+  {
+    "path": "game/assets/phase1d/room_2026_polished_file_cover.jpg",
+    "bytes": 82061
+  },
+  {
+    "path": "game/assets/phase1d/room_2026_polished_metal_albedo.jpg",
+    "bytes": 281871
+  },
+  {
+    "path": "game/assets/phase1d/room_2026_polished_metal_normal.png",
+    "bytes": 2147129
+  },
+  {
+    "path": "game/assets/phase1d/room_2026_polished_metal_rough.png",
+    "bytes": 2168986
+  },
+  {
+    "path": "game/assets/phase1d/room_2026_polished_newspaper.jpg",
+    "bytes": 162138
+  },
+  {
+    "path": "game/assets/phase1d/room_2026_polished_timber_albedo.jpg",
+    "bytes": 481199
+  },
+  {
+    "path": "game/assets/phase1d/room_2026_polished_timber_normal.png",
+    "bytes": 2646931
+  },
+  {
+    "path": "game/assets/phase1d/room_2026_polished_timber_rough.png",
+    "bytes": 407763
+  },
+  {
+    "path": "game/assets/phase1d/room_2026_polished_ward04_detailed.jpg",
+    "bytes": 490776
+  },
+  {
+    "path": "game/assets/phase1d/room_2026_polished_ward04_plan.jpg",
+    "bytes": 127700
+  },
+  {
+    "path": "game/assets/phase1d/timber_albedo.jpg",
+    "bytes": 481199
+  },
+  {
+    "path": "game/assets/phase1d/timber_normal.png",
+    "bytes": 2646931
+  },
+  {
+    "path": "game/assets/phase1d/timber_rough.jpg",
+    "bytes": 239306
+  },
+  {
+    "path": "game/assets/phase1d/ward04_detailed.jpg",
+    "bytes": 490776
+  }
+]

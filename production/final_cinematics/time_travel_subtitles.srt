@@ -1,0 +1,7 @@
+1
+00:00:00,700 --> 00:00:03,500
+CHRONICLE: Historical reconstruction initiated.
+
+2
+00:00:09,000 --> 00:00:13,500
+CHRONICLE: Temporal destination: Chandrapur. Year: 1996.

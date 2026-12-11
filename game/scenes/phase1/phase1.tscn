@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/phase1_sequence.gd" id="flow"]
+[ext_resource type="AudioStream" path="res://assets/phase1c/terminal.wav" id="hum"]
+
+[sub_resource type="StyleBoxFlat" id="Action"]
+bg_color = Color(0.08, 0.14, 0.135, 1)
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 2
+border_color = Color(0.37, 0.62, 0.58, 1)
+content_margin_left = 45.0
+content_margin_right = 45.0
+content_margin_top = 20.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+bg_color = Color(0.14, 0.23, 0.21, 1)
+border_width_bottom = 2
+border_color = Color(0.62, 0.79, 0.70, 1)
+content_margin_left = 45.0
+content_margin_right = 45.0
+content_margin_top = 20.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.53, 0.48, 0.5)
+
+[node name="Phase1" type="Node"]
+script = ExtResource("flow")
+
+[node name="TerminalAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("hum")
+volume_db = -30.0
+
+[node name="Presentation" type="ColorRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VideoFrame" type="AspectRatioContainer" parent="Presentation"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+ratio = 1.777777778
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Video" type="VideoStreamPlayer" parent="Presentation/VideoFrame"]
+layout_mode = 2
+expand = true
+mouse_filter = 2
+
+[node name="Chronicle" type="CenterContainer" parent="Presentation"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Copy" type="VBoxContainer" parent="Presentation/Chronicle"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Heading" type="Label" parent="Presentation/Chronicle/Copy"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.50, 0.73, 0.69, 1)
+text = "C H R O N I C L E"
+
+[node name="Subtitle" type="Label" parent="Presentation/Chronicle/Copy"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.50, 0.73, 0.69, 1)
+text = "HISTORICAL RECONSTRUCTION SYSTEM"
+
+[node name="Years" type="Label" parent="Presentation/Chronicle/Copy"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.50, 0.73, 0.69, 1)
+text = "CURRENT YEAR: 2026     /     TARGET YEAR: 1996\n\nTEMPORAL DISPLACEMENT: 30 YEARS"
+
+[node name="Question" type="Label" parent="Presentation/Chronicle/Copy"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.87, 0.89, 0.86, 1)
+text = "What if we had another chance?"
+
+[node name="Rebuild" type="Button" parent="Presentation/Chronicle/Copy"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("Action")
+theme_override_styles/hover = SubResource("Hover")
+theme_override_styles/pressed = SubResource("Hover")
+theme_override_styles/focus = SubResource("Focus")
+text = "REBUILD CHANDRAPUR"
+
+[node name="Instruction" type="Label" parent="Presentation/Chronicle/Copy"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.50, 0.73, 0.69, 1)
+text = "Press E to initiate historical reconstruction."
+
+[node name="Boundary" type="CenterContainer" parent="Presentation"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Copy" type="VBoxContainer" parent="Presentation/Boundary"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Presentation/Boundary/Copy"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.50, 0.73, 0.69, 1)
+text = "OLD MARKET"
+
+[node name="Text" type="Label" parent="Presentation/Boundary/Copy"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.87, 0.89, 0.86, 1)
+text = "Phase 1 complete"
+
+[node name="Next" type="Label" parent="Presentation/Boundary/Copy"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.50, 0.73, 0.69, 1)
+text = "The next playable area begins here."

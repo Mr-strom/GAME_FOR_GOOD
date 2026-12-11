@@ -1,0 +1,467 @@
+extends Node3D
+
+## Builds the compact ~96m Old Market (1996 Chandrapur) district from modular CC0 assets,
+## upgrades surfaces with Poly Haven CC0 PBR materials, and creates collision & mission markers.
+
+const MAT_LIB := preload("res://scripts/old_market_materials.gd")
+
+const MODELS := {
+	"road": preload("res://assets/old_market/models/road_module.glb"),
+	"pavement": preload("res://assets/old_market/models/pavement_module.glb"),
+	"drain": preload("res://assets/old_market/models/pavement_drain_module.glb"),
+	"stone_paving": preload("res://assets/old_market/models/stone_paving_module.glb"),
+	"shop_open": preload("res://assets/old_market/models/shopfront_open.glb"),
+	"shop_shutter": preload("res://assets/old_market/models/shopfront_shutter.glb"),
+	"balcony": preload("res://assets/old_market/models/balcony_jali.glb"),
+	"tank": preload("res://assets/old_market/models/rooftop_tank.glb"),
+	"dish": preload("res://assets/old_market/models/satellite_dish.glb"),
+	"wall_cable": preload("res://assets/old_market/models/wall_cable_bundle.glb"),
+	"compound_gate": preload("res://assets/old_market/models/compound_wall_gate.glb"),
+	"staircase": preload("res://assets/old_market/models/external_staircase.glb"),
+	"corner_block": preload("res://assets/old_market/models/corner_building_block.glb"),
+	"doorway": preload("res://assets/old_market/models/stepped_doorway.glb"),
+	"wall_run": preload("res://assets/old_market/models/plaster_wall_run.glb"),
+	"shrine": preload("res://assets/old_market/models/street_shrine.glb"),
+	"porch": preload("res://assets/old_market/models/pillared_porch.glb"),
+	"plants": preload("res://assets/old_market/models/potted_plants.glb"),
+	"bunting": preload("res://assets/old_market/models/bunting_line.glb"),
+	"bin": preload("res://assets/old_market/models/street_bin.glb"),
+	"pots": preload("res://assets/old_market/models/water_pot_set.glb"),
+	"colonnade": preload("res://assets/old_market/models/arched_colonnade_bay.glb"),
+	"pole": preload("res://assets/old_market/models/utility_pole.glb"),
+	"hoarding": preload("res://assets/old_market/models/hoarding_frame.glb"),
+	"charpoy": preload("res://assets/old_market/models/charpoy.glb"),
+	"stool": preload("res://assets/old_market/models/plastic_stool.glb"),
+	"stool_blue": preload("res://assets/old_market/models/plastic_stool_blue.glb"),
+	"sacks": preload("res://assets/old_market/models/jute_sack_stack.glb"),
+	"crates": preload("res://assets/old_market/models/produce_crate_stack.glb"),
+	"awning": preload("res://assets/old_market/models/awning_poles.glb"),
+	"awning_red": preload("res://assets/old_market/models/awning_poles_crimson.glb"),
+	"veg_stall": preload("res://assets/old_market/models/veg_stall.glb"),
+	"spice_stall": preload("res://assets/old_market/models/spice_stall.glb"),
+	"tea_stall": preload("res://assets/old_market/models/tea_stall.glb"),
+	"sweet_counter": preload("res://assets/old_market/models/sweet_counter.glb"),
+	"cloth_stall": preload("res://assets/old_market/models/cloth_stall.glb"),
+	"stool_stack": preload("res://assets/old_market/models/plastic_stool_stack.glb"),
+	"trunks": preload("res://assets/old_market/models/tin_trunk_stack.glb"),
+	"scale": preload("res://assets/old_market/models/weighing_scale.glb"),
+	"barrow": preload("res://assets/old_market/models/vending_barrow.glb"),
+	"cables": preload("res://assets/old_market/models/overhead_cable_span.glb"),
+	"rickshaw": preload("res://assets/old_market/models/auto_rickshaw.glb"),
+	"handcart": preload("res://assets/old_market/models/handcart.glb"),
+	"scooter": preload("res://assets/old_market/models/scooter.glb"),
+	"motorcycle": preload("res://assets/old_market/models/motorcycle.glb"),
+	"bicycle": preload("res://assets/old_market/models/bicycle.glb"),
+	"tap": preload("res://assets/old_market/models/public_tap.glb"),
+}
+
+const PLASTER_PALETTE := [
+	Color(0.95, 0.89, 0.76), # Warm cream
+	Color(0.92, 0.78, 0.54), # Ochre
+	Color(0.84, 0.87, 0.84), # Limewash grey-green
+	Color(0.88, 0.68, 0.56), # Dusty terracotta
+	Color(0.76, 0.85, 0.83), # Faded teal
+]
+
+var mats
+var _colliders: StaticBody3D
+var _markers_root: Node3D
+
+func _ready() -> void:
+	mats = MAT_LIB.new()
+	_colliders = StaticBody3D.new()
+	_colliders.name = "DistrictColliders"
+	_colliders.collision_layer = 1
+	_colliders.collision_mask = 0
+	add_child(_colliders)
+
+	_markers_root = Node3D.new()
+	_markers_root.name = "MissionMarkers"
+	add_child(_markers_root)
+
+	_build_ground_and_street()
+	_build_west_buildings()
+	_build_east_buildings()
+	_build_residence_exterior()
+	_build_tea_stall()
+	_build_general_stores()
+	_build_vegetable_market()
+	_build_drainage_station()
+	_build_construction_site()
+	_build_municipal_office()
+	_build_vehicles()
+	_build_utilities_and_cables()
+	_build_surrounding_city_backdrop()
+	_build_mission_markers()
+	_build_integration_points()
+
+func _spawn(key: String, pos: Vector3, rot_y_deg: float = 0.0, scale_vec: Vector3 = Vector3.ONE,
+		plaster_tint: Color = Color(0.95, 0.89, 0.76), kind: String = "building") -> Node3D:
+	var scene: PackedScene = MODELS[key]
+	var inst := scene.instantiate() as Node3D
+	inst.position = pos
+	inst.rotation_degrees.y = rot_y_deg
+	inst.scale = scale_vec
+	mats.upgrade_module(inst, plaster_tint, kind)
+	add_child(inst)
+	return inst
+
+func _add_box_collider(pos: Vector3, size: Vector3, rot_y_deg: float = 0.0) -> void:
+	var shape := BoxShape3D.new()
+	shape.size = size
+	var cs := CollisionShape3D.new()
+	cs.shape = shape
+	cs.position = pos
+	cs.rotation_degrees.y = rot_y_deg
+	_colliders.add_child(cs)
+
+func _build_ground_and_street() -> void:
+	# Main 96m street from Z = -46 to +46 (step 4m)
+	for z_idx in range(-12, 12):
+		var z := float(z_idx) * 4.0 + 2.0
+		# Two 4m road lanes side-by-side (X = -2, +2)
+		_spawn("road", Vector3(-2.0, 0.0, z), 0.0, Vector3.ONE, Color.WHITE, "road")
+		_spawn("road", Vector3(2.0, 0.0, z), 180.0, Vector3.ONE, Color.WHITE, "road")
+		# West roadside open drainage channel + pavement (X = -5.2)
+		_spawn("drain", Vector3(-5.2, 0.0, z), 0.0, Vector3.ONE, Color.WHITE, "pavement")
+		# East pavement (X = +5.2)
+		_spawn("pavement", Vector3(5.2, 0.0, z), 180.0, Vector3.ONE, Color.WHITE, "pavement")
+
+	# Continuous walkable road & pavement colliders (smooth curb step-up)
+	_add_box_collider(Vector3(0.0, 0.065, 0.0), Vector3(8.4, 0.13, 102.0))
+	_add_box_collider(Vector3(-5.5, 0.135, 0.0), Vector3(2.8, 0.27, 102.0))
+	_add_box_collider(Vector3(5.5, 0.135, 0.0), Vector3(2.8, 0.27, 102.0))
+
+	# Gentle curb step-up strips so CharacterBody3D glides between road and pavement
+	for side_x in [-4.05, 4.05]:
+		_add_box_collider(Vector3(side_x, 0.10, 0.0), Vector3(0.35, 0.18, 98.0))
+
+	# Subtle water ribbon inside the West open roadside drainage channel
+	var drain_mesh := BoxMesh.new()
+	drain_mesh.size = Vector3(0.36, 0.04, 96.0)
+	drain_mesh.material = mats.drain_water_mat
+	var drain_water := MeshInstance3D.new()
+	drain_water.name = "DrainageWaterRibbon"
+	drain_water.mesh = drain_mesh
+	drain_water.position = Vector3(-4.35, 0.12, 0.0)
+	add_child(drain_water)
+
+	# Street boundary barriers (invisible) at Z = -47.5 and Z = +47.5 and side alleys
+	_add_box_collider(Vector3(0.0, 2.0, -47.5), Vector3(24.0, 4.0, 1.0))
+	_add_box_collider(Vector3(0.0, 2.0, 48.5), Vector3(28.0, 4.0, 1.0))
+
+func _build_west_buildings() -> void:
+	# Continuous 2-3 storey Indian street frontage on West side (X = -8.4), facing East (+X)
+	var bays := [
+		{"z": -42.0, "type": "shop_shutter", "floors": 2, "tint": PLASTER_PALETTE[2]},
+		{"z": -38.0, "type": "residence", "floors": 3, "tint": PLASTER_PALETTE[0]},
+		{"z": -34.0, "type": "shop_shutter", "floors": 3, "tint": PLASTER_PALETTE[0]},
+		{"z": -30.0, "type": "shop_open", "floors": 2, "tint": PLASTER_PALETTE[1]},
+		{"z": -26.0, "type": "shop_open", "floors": 3, "tint": PLASTER_PALETTE[3]},
+		{"z": -22.0, "type": "shop_open", "floors": 2, "tint": PLASTER_PALETTE[0]},
+		{"z": -18.0, "type": "shop_open", "floors": 3, "tint": PLASTER_PALETTE[4]},
+		{"z": -14.0, "type": "shop_shutter", "floors": 2, "tint": PLASTER_PALETTE[1]},
+		{"z": -10.0, "type": "shop_open", "floors": 3, "tint": PLASTER_PALETTE[2]},
+		{"z": -6.0, "type": "shop_open", "floors": 2, "tint": PLASTER_PALETTE[0]},
+		{"z": -2.0, "type": "shop_shutter", "floors": 3, "tint": PLASTER_PALETTE[3]},
+		{"z": 2.0, "type": "shop_open", "floors": 2, "tint": PLASTER_PALETTE[1]},
+		{"z": 6.0, "type": "shop_open", "floors": 3, "tint": PLASTER_PALETTE[4]},
+		{"z": 10.0, "type": "shop_shutter", "floors": 2, "tint": PLASTER_PALETTE[0]},
+		{"z": 14.0, "type": "corner_block", "floors": 2, "tint": PLASTER_PALETTE[2]},
+		# Z = 18..28 is the Small Construction Site!
+		{"z": 30.0, "type": "shop_open", "floors": 2, "tint": PLASTER_PALETTE[1]},
+	]
+	for b in bays:
+		var z: float = b["z"]
+		var tint: Color = b["tint"]
+		var t: String = b["type"]
+		if t == "residence":
+			_spawn("doorway", Vector3(-7.4, 0.25, z), 90.0, Vector3.ONE, tint)
+			_spawn("wall_run", Vector3(-8.2, 0.25, z), 90.0, Vector3(1.0, 1.25, 1.0), tint)
+		elif t == "corner_block":
+			_spawn("corner_block", Vector3(-9.2, 0.25, z), 0.0, Vector3.ONE, tint)
+		else:
+			_spawn(t, Vector3(-8.4, 0.25, z), 0.0, Vector3.ONE, tint)
+		if b["floors"] >= 2 and t != "corner_block":
+			_spawn("balcony", Vector3(-8.4, 4.15, z), 0.0, Vector3.ONE, tint)
+		if b["floors"] >= 3 and t != "corner_block":
+			_spawn("balcony", Vector3(-8.4, 7.95, z), 0.0, Vector3.ONE, tint)
+			if int(abs(z)) % 8 == 2:
+				_spawn("tank", Vector3(-8.6, 11.75, z), 0.0, Vector3.ONE, tint)
+		if int(abs(z)) % 12 == 6:
+			_spawn("dish", Vector3(-7.8, 7.95, z), 45.0, Vector3.ONE, tint)
+			_spawn("wall_cable", Vector3(-6.6, 2.2, z + 1.5), 0.0, Vector3.ONE, tint)
+
+	# West building line colliders (leaving gap at Z=16..28 for construction site)
+	_add_box_collider(Vector3(-8.6, 4.0, -15.0), Vector3(3.8, 8.0, 62.0))
+	_add_box_collider(Vector3(-8.6, 4.0, 31.0), Vector3(3.8, 8.0, 4.5))
+
+func _build_east_buildings() -> void:
+	# East side buildings (X = +8.4), facing West (-X), rotated 180 deg
+	var bays := [
+		{"z": -42.0, "type": "shop_shutter", "floors": 2, "tint": PLASTER_PALETTE[1]},
+		{"z": -38.0, "type": "shop_open", "floors": 3, "tint": PLASTER_PALETTE[0]},
+		{"z": -34.0, "type": "shop_open", "floors": 2, "tint": PLASTER_PALETTE[3]},
+		{"z": -30.0, "type": "shop_shutter", "floors": 3, "tint": PLASTER_PALETTE[2]},
+		# Z = -26 is Tea Stall recess
+		{"z": -22.0, "type": "shop_open", "floors": 2, "tint": PLASTER_PALETTE[0]},
+		{"z": -18.0, "type": "shop_open", "floors": 3, "tint": PLASTER_PALETTE[4]},
+		{"z": -14.0, "type": "shop_open", "floors": 2, "tint": PLASTER_PALETTE[1]},
+		{"z": -10.0, "type": "shop_shutter", "floors": 3, "tint": PLASTER_PALETTE[0]},
+		{"z": -6.0, "type": "corner_block", "floors": 2, "tint": PLASTER_PALETTE[3]},
+		# Z = -2..+14 is the Vegetable Market Plaza (open bay recessed to X = +13)
+		{"z": 18.0, "type": "corner_block", "floors": 2, "tint": PLASTER_PALETTE[2]},
+		{"z": 22.0, "type": "shop_open", "floors": 3, "tint": PLASTER_PALETTE[0]},
+		{"z": 26.0, "type": "shop_open", "floors": 2, "tint": PLASTER_PALETTE[1]},
+		{"z": 30.0, "type": "shop_shutter", "floors": 3, "tint": PLASTER_PALETTE[4]},
+	]
+	for b in bays:
+		var z: float = b["z"]
+		var tint: Color = b["tint"]
+		var t: String = b["type"]
+		if t == "corner_block":
+			_spawn("corner_block", Vector3(9.2, 0.25, z), 180.0, Vector3.ONE, tint)
+		else:
+			_spawn(t, Vector3(8.4, 0.25, z), 180.0, Vector3.ONE, tint)
+		if b["floors"] >= 2 and t != "corner_block":
+			_spawn("balcony", Vector3(8.4, 4.15, z), 180.0, Vector3.ONE, tint)
+		if b["floors"] >= 3 and t != "corner_block":
+			_spawn("balcony", Vector3(8.4, 7.95, z), 180.0, Vector3.ONE, tint)
+			if int(abs(z)) % 8 == 2:
+				_spawn("tank", Vector3(8.6, 11.75, z), 180.0, Vector3.ONE, tint)
+		if int(abs(z)) % 12 == 2:
+			_spawn("hoarding", Vector3(6.8, 3.8, z), 180.0, Vector3.ONE, tint)
+
+	# East building line colliders (leaving gap at Z=-3..+15 for Vegetable Market plaza)
+	_add_box_collider(Vector3(8.6, 4.0, -24.5), Vector3(3.8, 8.0, 39.0))
+	_add_box_collider(Vector3(8.6, 4.0, 24.5), Vector3(3.8, 8.0, 15.0))
+
+func _build_residence_exterior() -> void:
+	# Protagonist's residence details at Z = -38, West side
+	_spawn("staircase", Vector3(-6.7, 0.25, -35.5), 0.0, Vector3.ONE, PLASTER_PALETTE[0])
+	_spawn("plants", Vector3(-6.3, 0.27, -39.2), 0.0, Vector3.ONE)
+	_spawn("bicycle", Vector3(-6.0, 0.27, -34.2), 18.0, Vector3.ONE)
+	_add_box_collider(Vector3(-6.7, 1.5, -35.5), Vector3(1.2, 3.0, 2.2))
+
+func _build_tea_stall() -> void:
+	# Tea stall backing shopfront so no sky gap appears behind the stall
+	_spawn("shop_shutter", Vector3(8.6, 0.25, -26.0), 180.0, Vector3.ONE, PLASTER_PALETTE[1])
+	_spawn("balcony", Vector3(8.6, 4.15, -26.0), 180.0, Vector3.ONE, PLASTER_PALETTE[1])
+	# Chai Tapri on East pavement/recess around Z = -26
+	_spawn("tea_stall", Vector3(6.6, 0.27, -26.0), 180.0, Vector3.ONE, PLASTER_PALETTE[1])
+	_spawn("awning_red", Vector3(5.6, 0.27, -26.0), 180.0, Vector3.ONE)
+	_spawn("stool", Vector3(5.3, 0.27, -24.8), 15.0)
+	_spawn("stool_blue", Vector3(5.6, 0.27, -24.3), -20.0)
+	_spawn("stool_stack", Vector3(6.2, 0.27, -27.2), 0.0)
+	_spawn("pots", Vector3(6.1, 0.27, -24.9), 30.0)
+	_spawn("charpoy", Vector3(6.3, 0.27, -28.6), 90.0)
+	_add_box_collider(Vector3(6.6, 1.2, -26.0), Vector3(1.0, 2.4, 2.2))
+	_add_box_collider(Vector3(6.3, 0.4, -28.6), Vector3(1.5, 0.8, 2.1))
+
+func _build_general_stores() -> void:
+	# Props along the General Store stretch (Z = -20 to -10)
+	_spawn("awning", Vector3(-6.1, 0.27, -18.0), 0.0)
+	_spawn("trunks", Vector3(-6.2, 0.27, -16.5), 10.0)
+	_spawn("scale", Vector3(-6.0, 0.27, -19.2), 0.0)
+	_spawn("cloth_stall", Vector3(6.2, 0.27, -18.0), 180.0)
+	_spawn("sweet_counter", Vector3(6.2, 0.27, -14.2), 180.0)
+	_spawn("bunting", Vector3(0.0, 5.2, -16.0), 0.0, Vector3(2.2, 1.0, 1.0))
+	_add_box_collider(Vector3(-6.1, 0.8, -17.5), Vector3(1.0, 1.6, 3.5))
+	_add_box_collider(Vector3(6.2, 1.0, -16.0), Vector3(1.2, 2.0, 5.0))
+
+func _build_vegetable_market() -> void:
+	# Stone-paved Sabzi Mandi plaza on East side (X = 6.5..13.5, Z = -2..+14)
+	for x in [8.0, 12.0]:
+		for z in [0.0, 4.0, 8.0, 12.0]:
+			_spawn("stone_paving", Vector3(x, 0.0, z), 0.0, Vector3.ONE, Color.WHITE, "pavement")
+	_add_box_collider(Vector3(10.0, 0.135, 6.0), Vector3(8.0, 0.27, 16.0))
+	# Back buildings framing the market plaza
+	for z in [0.0, 4.0, 8.0, 12.0]:
+		_spawn("shop_open", Vector3(14.5, 0.25, z), 180.0, Vector3.ONE, PLASTER_PALETTE[0])
+		_spawn("balcony", Vector3(14.5, 4.15, z), 180.0, Vector3.ONE, PLASTER_PALETTE[0])
+	_add_box_collider(Vector3(15.2, 4.0, 6.0), Vector3(3.0, 8.0, 17.0))
+
+	# Market stalls, spice stall, barrows, crates, sacks
+	_spawn("veg_stall", Vector3(8.2, 0.27, 1.0), 180.0)
+	_spawn("veg_stall", Vector3(8.2, 0.27, 5.5), 180.0)
+	_spawn("spice_stall", Vector3(8.4, 0.27, 10.0), 180.0)
+	_spawn("awning_red", Vector3(7.4, 0.27, 3.0), 180.0)
+	_spawn("awning", Vector3(7.4, 0.27, 9.5), 180.0)
+	_spawn("crates", Vector3(6.6, 0.27, 2.5), 25.0)
+	_spawn("sacks", Vector3(6.8, 0.27, 7.6), -15.0)
+	_spawn("barrow", Vector3(10.5, 0.27, 3.5), 140.0)
+	_spawn("handcart", Vector3(10.8, 0.27, 11.2), -25.0)
+	# Neighbourhood corner shrine beside the market
+	_spawn("shrine", Vector3(11.6, 0.27, -2.2), 180.0, Vector3.ONE, PLASTER_PALETTE[1])
+	_add_box_collider(Vector3(8.2, 1.0, 5.5), Vector3(1.6, 2.0, 11.0))
+	_add_box_collider(Vector3(11.6, 2.0, -2.2), Vector3(3.6, 4.0, 3.6))
+
+func _build_drainage_station() -> void:
+	# West roadside public tap & drainage inspection props (Z = +8..+12)
+	_spawn("tap", Vector3(-6.0, 0.27, 9.5), 0.0)
+	_spawn("pots", Vector3(-5.8, 0.27, 11.0), 40.0)
+	_spawn("bin", Vector3(-4.8, 0.27, 7.2), 0.0)
+	_add_box_collider(Vector3(-6.0, 0.8, 9.5), Vector3(1.2, 1.6, 1.5))
+
+func _build_construction_site() -> void:
+	# Small construction site on West side (Z = +18 to +28, X = -6.5 to -13.0)
+	for x in [-8.0, -12.0]:
+		for z in [19.0, 23.0, 27.0]:
+			_spawn("stone_paving", Vector3(x, 0.0, z), 0.0, Vector3.ONE, Color.WHITE, "pavement")
+	_add_box_collider(Vector3(-10.0, 0.135, 23.0), Vector3(8.0, 0.27, 12.0))
+
+	_spawn("compound_gate", Vector3(-6.6, 0.27, 20.0), 0.0, Vector3.ONE, PLASTER_PALETTE[3])
+	_spawn("compound_gate", Vector3(-6.6, 0.27, 26.0), 0.0, Vector3.ONE, PLASTER_PALETTE[3])
+	_spawn("wall_run", Vector3(-11.5, 0.27, 22.0), 0.0, Vector3(1.4, 0.8, 1.0), PLASTER_PALETTE[3])
+	_spawn("sacks", Vector3(-8.5, 0.27, 20.5), 15.0)
+	_spawn("handcart", Vector3(-8.2, 0.27, 24.5), 35.0)
+
+	# Half-built brick pillars, brick pallet & steel/bamboo scaffolding
+	for i in range(3):
+		var pz := 19.5 + float(i) * 3.5
+		_box_prop(Vector3(-10.5, 1.6, pz), Vector3(0.45, 2.8, 0.45), mats.brick_mat)
+	# Scaffolding poles & planks
+	for sx in [-10.0, -11.2]:
+		for sz in [19.0, 23.0, 27.0]:
+			_box_prop(Vector3(sx, 2.2, sz), Vector3(0.08, 4.2, 0.08), mats.metal_dark_mat)
+	_box_prop(Vector3(-10.6, 2.4, 23.0), Vector3(0.7, 0.08, 8.2), mats.wood_mat)
+	# Brick stack & sand mound
+	_box_prop(Vector3(-8.4, 0.72, 18.8), Vector3(1.4, 0.9, 1.1), mats.brick_mat)
+	_box_prop(Vector3(-9.2, 0.55, 26.5), Vector3(2.2, 0.6, 1.8), mats.concrete_mat)
+	_add_box_collider(Vector3(-10.5, 2.0, 23.0), Vector3(2.0, 4.0, 9.0))
+
+func _build_municipal_office() -> void:
+	# Major visual landmark at the North end (Z = +36 to +48), facing South (-Z) down the street!
+	for x in [-6.0, -2.0, 2.0, 6.0]:
+		for z in [36.0, 40.0, 44.0]:
+			_spawn("stone_paving", Vector3(x, 0.0, z), 0.0, Vector3.ONE, Color.WHITE, "pavement")
+	_add_box_collider(Vector3(0.0, 0.135, 40.0), Vector3(16.0, 0.27, 12.0))
+
+	var civic_cream := Color(0.96, 0.92, 0.82)
+	# Solid civic building core behind the colonnade so no sky shows through
+	_box_prop(Vector3(0.0, 5.5, 45.2), Vector3(13.5, 11.0, 3.0), mats.get_plaster_for_tint(civic_cream))
+	# Ground floor arched colonnade & grand porch facing South (+90 deg rotation)
+	for x in [-4.2, 4.2]:
+		_spawn("colonnade", Vector3(x, 0.27, 43.0), 90.0, Vector3.ONE, civic_cream)
+	_spawn("porch", Vector3(0.0, 0.27, 41.2), 90.0, Vector3(1.15, 1.05, 1.15), civic_cream)
+	_spawn("doorway", Vector3(0.0, 0.27, 43.4), 0.0, Vector3(1.1, 1.1, 1.0), civic_cream)
+
+	# 2nd & 3rd floor civic facade facing South (+90 deg rotation)
+	for x in [-4.2, 0.0, 4.2]:
+		_spawn("balcony", Vector3(x, 4.15, 43.2), 90.0, Vector3.ONE, civic_cream)
+		_spawn("balcony", Vector3(x, 7.95, 43.2), 90.0, Vector3.ONE, civic_cream)
+	_spawn("tank", Vector3(-4.0, 11.75, 43.5), 0.0, Vector3.ONE, civic_cream)
+	_spawn("tank", Vector3(4.0, 11.75, 43.5), 0.0, Vector3.ONE, civic_cream)
+
+	# Compound wall & gate flanking the Municipal Plaza
+	_spawn("compound_gate", Vector3(-6.2, 0.27, 36.2), -90.0, Vector3.ONE, civic_cream)
+	_spawn("compound_gate", Vector3(6.2, 0.27, 36.2), -90.0, Vector3.ONE, civic_cream)
+	_spawn("plants", Vector3(-2.4, 0.27, 39.0), 0.0)
+	_spawn("plants", Vector3(2.4, 0.27, 39.0), 0.0)
+
+	# Signboard: CHANDRAPUR MUNICIPAL CORPORATION - WARD 04
+	var sign_board := MeshInstance3D.new()
+	var smesh := BoxMesh.new()
+	smesh.size = Vector3(6.8, 0.95, 0.16)
+	var smat := StandardMaterial3D.new()
+	smat.albedo_color = Color(0.10, 0.24, 0.22)
+	smat.roughness = 0.65
+	smesh.material = smat
+	sign_board.mesh = smesh
+	sign_board.position = Vector3(0.0, 4.45, 40.6)
+	add_child(sign_board)
+
+	var label := Label3D.new()
+	label.text = "CHANDRAPUR MUNICIPAL OFFICE\nWARD 04  •  EST. 1962"
+	label.font_size = 44
+	label.pixel_size = 0.009
+	label.modulate = Color(0.96, 0.88, 0.65)
+	label.position = Vector3(0.0, 4.45, 40.50)
+	label.rotation_degrees.y = 180.0
+	add_child(label)
+
+	_add_box_collider(Vector3(0.0, 4.5, 43.5), Vector3(13.0, 9.0, 4.2))
+	_add_box_collider(Vector3(-6.2, 1.5, 36.2), Vector3(4.5, 3.0, 0.6))
+	_add_box_collider(Vector3(6.2, 1.5, 36.2), Vector3(4.5, 3.0, 0.6))
+
+func _build_vehicles() -> void:
+	# Autorickshaws, vintage scooters, motorcycles, bicycles parked authentically along curbs
+	var vehicles := [
+		{"k": "rickshaw", "p": Vector3(3.1, 0.13, -30.5), "r": 174.0, "c": Vector3(1.8, 2.0, 2.8)},
+		{"k": "rickshaw", "p": Vector3(-3.0, 0.13, -4.0), "r": 5.0, "c": Vector3(1.8, 2.0, 2.8)},
+		{"k": "rickshaw", "p": Vector3(3.0, 0.13, 28.0), "r": -170.0, "c": Vector3(1.8, 2.0, 2.8)},
+		{"k": "scooter", "p": Vector3(-3.5, 0.13, -24.0), "r": 32.0, "c": Vector3(0.8, 1.2, 1.8)},
+		{"k": "scooter", "p": Vector3(3.5, 0.13, -15.5), "r": -38.0, "c": Vector3(0.8, 1.2, 1.8)},
+		{"k": "scooter", "p": Vector3(-3.4, 0.13, 14.0), "r": 20.0, "c": Vector3(0.8, 1.2, 1.8)},
+		{"k": "scooter", "p": Vector3(5.0, 0.27, 34.0), "r": -45.0, "c": Vector3(0.8, 1.2, 1.8)},
+		{"k": "motorcycle", "p": Vector3(3.6, 0.13, -21.0), "r": -28.0, "c": Vector3(0.8, 1.2, 1.8)},
+		{"k": "motorcycle", "p": Vector3(-3.5, 0.13, 3.0), "r": 18.0, "c": Vector3(0.8, 1.2, 1.8)},
+		{"k": "bicycle", "p": Vector3(4.8, 0.27, -23.5), "r": 80.0, "c": Vector3(0.7, 1.1, 1.8)},
+		{"k": "bicycle", "p": Vector3(-5.0, 0.27, 12.2), "r": 95.0, "c": Vector3(0.7, 1.1, 1.8)},
+	]
+	for v in vehicles:
+		_spawn(v["k"], v["p"], v["r"])
+		_add_box_collider(v["p"] + Vector3(0, v["c"].y * 0.5, 0), v["c"], v["r"])
+
+func _build_utilities_and_cables() -> void:
+	for z in [-38.0, -18.0, 2.0, 22.0]:
+		_spawn("pole", Vector3(-4.3, 0.27, z), 0.0)
+		_spawn("pole", Vector3(4.3, 0.27, z + 6.0), 180.0)
+		_add_box_collider(Vector3(-4.3, 2.5, z), Vector3(0.45, 5.0, 0.45))
+		_add_box_collider(Vector3(4.3, 2.5, z + 6.0), Vector3(0.45, 5.0, 0.45))
+	# Overhead cables spanning between poles (hide the embedded pole meshes in overhead_cable_span)
+	for z in [-38.0, -18.0, 2.0, 22.0]:
+		var span := _spawn("cables", Vector3(0.0, 4.35, z), 90.0, Vector3(1.0, 1.0, 1.42))
+		for mi in span.find_children("*", "MeshInstance3D", true, false):
+			var n := String(mi.name).to_lower()
+			if not n.ends_with("charcoal"):
+				mi.hide()
+
+func _build_surrounding_city_backdrop() -> void:
+	# Distant & second-row building blocks so the horizon feels like a wider Chandrapur city
+	for z in [-44.0, -28.0, -12.0, 4.0, 20.0, 36.0]:
+		_spawn("corner_block", Vector3(-18.5, 0.0, z), 0.0, Vector3(1.4, 1.5, 1.4), PLASTER_PALETTE[2])
+		_spawn("corner_block", Vector3(19.5, 0.0, z), 180.0, Vector3(1.4, 1.6, 1.4), PLASTER_PALETTE[0])
+	# South street closure (behind the player's residence)
+	_spawn("corner_block", Vector3(-4.0, 0.0, -52.0), 90.0, Vector3(1.4, 1.3, 1.4), PLASTER_PALETTE[1])
+	_spawn("corner_block", Vector3(4.0, 0.0, -52.0), 90.0, Vector3(1.4, 1.4, 1.4), PLASTER_PALETTE[3])
+	# North skyline behind Municipal Office
+	_spawn("corner_block", Vector3(-11.0, 0.0, 52.0), -90.0, Vector3(1.5, 1.8, 1.5), PLASTER_PALETTE[0])
+	_spawn("corner_block", Vector3(11.0, 0.0, 52.0), -90.0, Vector3(1.5, 1.7, 1.5), PLASTER_PALETTE[4])
+
+func _build_mission_markers() -> void:
+	var markers := [
+		{"name": "ResidenceExit", "pos": Vector3(-5.6, 0.30, -36.0), "cat": "spawn", "label": "1996 Residence"},
+		{"name": "TeaStall", "pos": Vector3(4.8, 0.30, -26.0), "cat": "npc", "label": "Chai Tapri"},
+		{"name": "GeneralStore", "pos": Vector3(-4.8, 0.30, -16.0), "cat": "investigation", "label": "General Stores"},
+		{"name": "VegetableMarket", "pos": Vector3(7.2, 0.30, 5.0), "cat": "npc", "label": "Sabzi Mandi"},
+		{"name": "DrainageChannel", "pos": Vector3(-4.6, 0.30, 10.0), "cat": "infrastructure", "label": "Ward 04 Open Drain"},
+		{"name": "ConstructionSite", "pos": Vector3(-6.2, 0.30, 23.0), "cat": "infrastructure", "label": "Construction Site"},
+		{"name": "MunicipalOffice", "pos": Vector3(0.0, 0.30, 38.0), "cat": "landmark", "label": "Municipal Office"},
+	]
+	for m in markers:
+		var mk := Marker3D.new()
+		mk.name = m["name"]
+		mk.position = m["pos"]
+		mk.set_meta("category", m["cat"])
+		mk.set_meta("display_name", m["label"])
+		mk.add_to_group("mission_markers")
+		_markers_root.add_child(mk)
+
+func _build_integration_points() -> void:
+	var hooks := Node3D.new()
+	hooks.name = "IntegrationPoints"
+	add_child(hooks)
+	for sub in ["NPCSpawnPoints", "TrafficWaypoints", "OpenVINOServiceHook"]:
+		var n := Node3D.new()
+		n.name = sub
+		hooks.add_child(n)
+
+func _box_prop(pos: Vector3, size: Vector3, mat: Material) -> void:
+	var m := BoxMesh.new()
+	m.size = size
+	m.material = mat
+	var mi := MeshInstance3D.new()
+	mi.mesh = m
+	mi.position = pos
+	add_child(mi)

@@ -1,0 +1,35 @@
+{
+  "voice_tempo": 1,
+  "shots": [
+    {
+      "file": "02_traffic_congestion.mp4",
+      "in": 1,
+      "duration": 7,
+      "headline": "MONSOON CRISIS INTENSIFIES"
+    },
+    {
+      "file": "03_drainage_failure.mp4",
+      "in": 1,
+      "duration": 7,
+      "headline": "DRAINAGE SYSTEMS FAIL"
+    },
+    {
+      "file": "04_water_and_waste.mp4",
+      "in": 1,
+      "duration": 7,
+      "headline": "WATER SHORTAGES CONTINUE"
+    },
+    {
+      "file": "05_public_insecurity.mp4",
+      "in": 1,
+      "duration": 6,
+      "headline": "OLD MARKET BREAK-IN INVESTIGATED"
+    },
+    {
+      "file": "06_political_unrest.mp4",
+      "in": 1,
+      "duration": 7,
+      "headline": "CITIZEN COMPLAINTS REMAIN UNRESOLVED"
+    }
+  ]
+}

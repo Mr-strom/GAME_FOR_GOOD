@@ -1,0 +1,18 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 576
+PlayResY: 432
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Brand,Segoe UI,25,&H00F9F4E9,&H00000000,&H00392A1A,&H00392A1A,-1,0,0,0,100,100,1,0,3,7,0,7,22,22,21,1
+Style: Caption,Segoe UI,21,&H00F9F4E9,&H00000000,&H00392A1A,&H00392A1A,-1,0,0,0,100,100,0,0,3,8,0,2,26,26,35,1
+Style: Note,Segoe UI,13,&H00F9F4E9,&H00000000,&H00392A1A,&H00392A1A,0,0,0,0,100,100,0,0,3,4,0,9,21,21,22,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,0:00:07.00,Caption,,0,0,0,,MONSOON CRISIS INTENSIFIES
+Dialogue: 0,0:00:07.00,0:00:14.00,Caption,,0,0,0,,DRAINAGE SYSTEMS FAIL
+Dialogue: 0,0:00:14.00,0:00:21.00,Caption,,0,0,0,,WATER SHORTAGES CONTINUE
+Dialogue: 0,0:00:21.00,0:00:27.00,Caption,,0,0,0,,OLD MARKET BREAK-IN INVESTIGATED
+Dialogue: 0,0:00:27.00,0:00:34.00,Caption,,0,0,0,,CITIZEN COMPLAINTS REMAIN UNRESOLVED
+Dialogue: 0,0:00:00.00,0:00:34.00,Brand,,0,0,0,,CHANDRAPUR NEWS
+Dialogue: 0,0:00:00.00,0:00:34.00,Note,,0,0,0,,FICTIONAL GAME BROADCAST
