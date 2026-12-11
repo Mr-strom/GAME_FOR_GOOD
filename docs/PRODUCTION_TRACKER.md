@@ -121,3 +121,7 @@ Implemented on branch `feature/phase-3b-missions`:
 Stabilized input, raycast collision, and modal focus on `feature/phase-3c-stabilization`:
 - Fixed `event.echo()` → `event.is_echo()` in `old_market_scene.gd`, Municipal porch collider occlusion in `old_market_district.gd`, and first-press `Esc`/`J` modal closing in `conversation_ui.gd`, `inspection_ui.gd`, `journal_ui.gd`, and `decision_ui.gd`.
 - **QA**: `game/tests/phase3c_regression.gd` passed (`exit 0`, zero script errors) via `Input.parse_input_event()` across Phase 1 → Old Market → Missions 1–3 → `halt_and_audit`.
+
+## Stable Foundation V1 (`v0.4.0-stable`)
+
+Integrated Phases 1A–3C onto `main` as the shared baseline for parallel Backend (Python/OpenVINO) and Game Experience development. Added [EXPERIENCE_IMPROVEMENT_ROADMAP.md](EXPERIENCE_IMPROVEMENT_ROADMAP.md) capturing the project owner's playtesting feedback and next-track priorities.

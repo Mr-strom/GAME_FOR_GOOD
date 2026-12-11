@@ -2,11 +2,13 @@
 
 An AAA-inspired first-person 3D cinematic narrative game prototype set in **Chandrapur**, a fictional Indian city. A municipal historical records archivist uses an experimental AI system, **CHRONICLE**, to trace the city's 2026 urban crises back to decisions made in 1996.
 
-> **Project Status:** Playable vertical-slice prototype through **Phase 2B** (approved Phase 1D 2026 → 1996 introduction + living, populated 1996 Old Market district). Physical evidence collection, missions, deterministic city simulation, and local Intel OpenVINO inference are **planned** for Phases 3–5 and are not yet implemented.
+> **Project Status:** **Stable Foundation V1 (`v0.4.0-stable`)** — Playable prototype through **Phase 3C** (approved Phase 1D 2026 → 1996 introduction, living 1996 Old Market district, physical inspection, investigation journal, 3 interconnected missions, and final Ward 04 ruling using a replaceable mock backend). Live Python/Intel OpenVINO AI, voice audio, deterministic 2026 simulation, and experience upgrades are **planned** for the next parallel tracks.
 
 - **[PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)** — Full project vision, storyline, and development journey.
 - **[CHANGELOG.md](CHANGELOG.md)** — Development progress and milestone history.
 - **[docs/PRODUCTION_TRACKER.md](docs/PRODUCTION_TRACKER.md)** — Detailed production status.
+- **[docs/BACKEND_INTEGRATION_CONTRACT.md](docs/BACKEND_INTEGRATION_CONTRACT.md)** — Godot ↔ Python/OpenVINO integration contract.
+- **[docs/EXPERIENCE_IMPROVEMENT_ROADMAP.md](docs/EXPERIENCE_IMPROVEMENT_ROADMAP.md)** — Parallel backend & game-experience roadmap.
 
 ---
 
@@ -105,7 +107,9 @@ godot --path ./game
 | `Mouse` | Look around |
 | `Left Click` | Capture mouse cursor |
 | `Esc` | Release mouse cursor |
-| `E` | Interact (open doors, trigger CHRONICLE reconstruction) |
+| `E` | Interact (open doors, talk to NPCs, inspect evidence, trigger CHRONICLE) |
+| `J` / `Tab` | Open / close Investigation Journal |
+| `F` | Open Final Ward 04 Ruling (once unlocked) |
 | `Hold Space` | Skip opening / time-travel cinematic |
 | `F8` | Toggle High / Balanced graphics preset |
 

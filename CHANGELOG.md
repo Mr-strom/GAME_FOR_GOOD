@@ -4,6 +4,17 @@ Chronological record of milestones for **Who's Gonna Be the Next? — City of Ec
 
 ---
 
+## Stable Foundation V1 (`v0.4.0-stable`) — Integrated Release (11 December 2026)
+
+- **Milestone Summary:**
+  - Integrated Phases 3A, 3B, and 3C onto `main` as a recoverable, validated shared foundation for parallel Backend (Python/OpenVINO) and Game Experience development.
+  - Added `docs/EXPERIENCE_IMPROVEMENT_ROADMAP.md` capturing the project owner's post-playtest feedback and parallel track responsibilities.
+- **Validation:**
+  - `game/tests/phase3c_regression.gd` passed (`exit 0`, zero script errors) confirming Phase 1 → Old Market transition, real `Input.parse_input_event()` controls, all 5 evidence collections, Missions 1–3, and Final Ruling submission.
+  - Godot `--headless --quit` load check passed cleanly.
+
+---
+
 ## Phase 3C — Runtime Debugging, Stabilization & Input Regression (11 December 2026)
 
 - **Root-Cause Fixes:**

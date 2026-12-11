@@ -129,3 +129,10 @@ This document defines the boundary between the **Godot 4.7.2 frontend** and the 
 1. Keep `backend_adapter.gd` as the base interface in `old_market_scene.gd`.
 2. Implement a subclass (e.g. `http_backend_adapter.gd` or `openvino_backend_adapter.gd`) that forwards `request_npc_interaction`, `submit_player_dialogue`, and `report_evidence_discovered` to the local Python service over localhost HTTP/WebSocket and emits the same signals (`dialogue_response_received`, `evidence_state_updated`, `objective_updated`).
 3. Swap `MOCK_BACKEND` in `old_market_scene.gd` without changing `interaction_controller.gd`, `conversation_ui.gd`, `inspection_ui.gd`, or `journal_ui.gd`.
+
+---
+
+## 6. Current Backend Repository Status
+
+- `backend/` currently contains only `backend/README.md` (no Python service code has been committed yet).
+- `game/scripts/investigation/mock_backend_adapter.gd` remains the active local adapter for standalone Godot development and testing until the Python/OpenVINO service is connected.

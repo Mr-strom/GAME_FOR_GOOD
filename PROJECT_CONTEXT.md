@@ -195,11 +195,23 @@ When someone launches the game today (`phase1.tscn` via **F5**), the playable ex
   - Phase 1A–1D playable introduction (approved by project owner)
   - Phase 2A Old Market district geometry, PBR materials, collisions, and 7 mission markers
   - Phase 2B living city: 20 animated NPCs, 4 story characters, 3 moving autorickshaws, 7 Marathi/English 1996 signs, environmental animations, and 5 spatial audio loops
-- **Implemented with Known Limitations:**
-  - Stylized CC0 `UAL1_Standard.glb` character proportions rather than custom photorealistic South Asian character meshes or facial lip-sync
-  - Deterministic waypoint loops for pedestrians rather than dynamic `NavigationAgent3D` crowd avoidance
-  - Temporary scripted `[E] Talk` responses on story NPCs and vendors
-  - Pre-rendered AI cinematics and temporary Microsoft Zira TTS remain unverified for public redistribution
+- **Implemented with Known Limitations (Stable Foundation V1 — Phase 1 through Phase 3C):**
+  - Phase 1A–1D introduction, Phase 2A–2B living Old Market, Phase 3A–3B investigation mechanics & 3 missions, and Phase 3C runtime input stabilization are all implemented and verified.
+  - Mission progression and NPC dialogue currently use temporary local mock logic (`mock_backend_adapter.gd`) rather than live AI; the backend adapter is ready for independent Python/OpenVINO integration, and the permanent Python backend will own authoritative narrative and simulation state.
+  - Stylized CC0 `UAL1_Standard.glb` character proportions rather than bespoke realistic South Asian character meshes or voice audio.
+  - Deterministic waypoint loops for background pedestrians rather than dynamic crowd avoidance.
+  - Pre-rendered AI cinematics and temporary Microsoft Zira TTS remain unverified for public redistribution.
+
+### Project Owner Playtesting Feedback (Future Development Requirements)
+The project owner has approved the current city and environment as **Stable Foundation V1** and recorded the following requirements for the next development track (not yet implemented; detailed in `docs/EXPERIENCE_IMPROVEMENT_ROADMAP.md`):
+1. NPC conversations should feel natural and interactive rather than scripted.
+2. Questions and dialogue presentation should be improved.
+3. Important characters should actually speak using voice audio where feasible.
+4. Ordinary background NPCs should provide meaningful small interactions.
+5. Missions need more engaging physical activities and better narrative pacing.
+6. The city should offer more exploration opportunities and optional side activities.
+7. The map may be selectively expanded.
+8. Graphical fidelity, character realism, and environmental detail should continue improving.
 - **Not Yet Implemented (Planned):**
   - Evidence collection, physical inspection mechanics, and mission progression
   - Python/OpenVINO local AI inference and deterministic city simulation
