@@ -68,3 +68,12 @@ No external scan, professional voice, clean authorized Gemini export or new stoc
 | `game/assets/old_market/textures/*.jpg` (15 1K PBR maps) | Poly Haven (`asphalt_02`, `beige_wall_001`, `blue_plaster_weathered`, `concrete_floor_02`, `brick_wall_001`), CC0 1.0 | Triplanar PBR asphalt, concrete, weathered plaster and brick materials |
 | `third_party/opencity/` | GitHub `webgl-games/opencity`, MIT / CC0 | Reference study for future traffic, pedestrian and city systems (not imported into `game/`) |
 | `docs/phase_2a/*.png` | Actual Forward+ gameplay captures | Phase 2A visual & collision validation |
+
+## Phase 2B — Living city assets
+
+| Asset | Source and terms | Usage and status |
+| --- | --- | --- |
+| `game/assets/characters/UAL1_Standard.glb` | Quaternius Universal Animation Library (via OpenCity), CC0 1.0 | 4 story NPCs, 6 workers, 10 pedestrians, 3 rickshaw drivers |
+| `game/assets/old_market/signs/*.png` (7 signboards) | Project-authored Devanagari/English 1996 boards (`Nirmala UI` via DirectWrite) | Shopfronts, market, noticeboard, Municipal Office |
+| `game/assets/old_market/audio/*.wav` (5 loops) | Original synthesized WAVs (`generate_phase2b_audio.py`) | Localized 3D spatial street & vehicle audio |
+| `docs/phase_2b/*.png` (9 captures) | Actual Forward+ gameplay captures | Phase 2B living-city validation |

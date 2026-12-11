@@ -1,0 +1,230 @@
+# PROJECT CONTEXT — WHO'S GONNA BE THE NEXT? — CITY OF ECHOES
+
+This document is the living source of truth for **City of Echoes**. It is written so that any teammate or future AI coding agent can understand what we are building, why we are building it, what has been achieved through **Phase 2B**, and how to continue development without needing access to prior conversations.
+
+---
+
+## A. Project Identity
+
+- **Project Title:** **WHO'S GONNA BE THE NEXT? — CITY OF ECHOES**
+- **Genre:** First-person cinematic narrative, urban mystery, investigation, and city-development simulation
+- **Setting:** **Chandrapur**, a fictionalized medium-sized Indian city (Maharashtra) across two timelines: **2026** and **1996**
+- **Central Message:**
+  > *"You cannot control everything that happens to a city. But you can influence how prepared it is to face the future."*
+
+---
+
+## B. Original Vision
+
+**City of Echoes** is an AAA-inspired narrative game prototype combining:
+
+- Realistic 3D first-person exploration
+- Environmental storytelling
+- Time travel between 2026 and 1996
+- Historical investigation and physical infrastructure inspection
+- Intelligent, memory-capable NPC interactions
+- Evidence-based decision-making
+- Consequential, deterministic city simulation
+
+Rather than attempting to build a massive, shallow open world, the prototype concentrates on **one detailed, walkable district (Old Market)**. Meaningful physical gameplay, cultural authenticity, and visual quality take priority over map size.
+
+---
+
+## C. Complete Story Context
+
+### The 2026 Crisis
+In **2026**, Chandrapur suffers from severe flooding, traffic congestion, drainage failure, water scarcity, waste accumulation, corruption, crime, and political unrest.
+
+### The Protagonist & CHRONICLE
+The protagonist is a **municipal historical records archivist** in 2026. While reviewing civic archives (including Ward 04 drainage surveys), he discovers that many of Chandrapur's 2026 crises trace back to infrastructure, contracting, and governance decisions made thirty years earlier in **1996**.
+
+Using an experimental AI system called **CHRONICLE**, the protagonist initiates a historical reconstruction and travels back thirty years to **1996**, assuming the temporary identity of a **junior municipal officer**.
+
+### Investigation & Consequence
+In 1996 Chandrapur, the player explores Old Market, speaks with citizens and officials, inspects physical infrastructure (such as blocked roadside drains and active construction sites), gathers evidence, and confronts corrupt or negligent decision-makers. Historical choices feed into a deterministic city simulation that shapes how prepared Chandrapur is when the protagonist eventually returns to **2026**.
+
+### Full Vision vs. Competition Prototype
+- **Full Long-Term Vision:** Multi-role/multi-district progression, deep political and civic branching, multiple endings upon returning to 2026, full voiced dialogue, and rich city-wide simulation.
+- **Focused Competition Prototype:** Concentrates the playable 3D experience on the **2026/1996 bedrooms** and the **~96-metre 1996 Old Market district**, delivering a tight, high-impact vertical slice of investigation, infrastructure inspection, contractor confrontation, local Intel OpenVINO AI, and deterministic consequences.
+
+---
+
+## D. Current Player Experience
+
+When someone launches the game today (`phase1.tscn` via **F5**), the playable experience flows chronologically as follows:
+
+1. The player wakes up inside a dark, rain-soaked **2026 bedroom** through a 6-second first-person wake-up sequence.
+2. A CRT television broadcasts fictional Chandrapur news covering crime, politics, and urban infrastructure failures.
+3. The player gains WASD and mouse-look controls, inspects the room, and walks to the entrance door.
+4. Opening the door triggers the **opening cinematic** (`56.5 s`), showcasing Chandrapur's 2026 crises and the historical records linking them to 1996.
+5. **CHRONICLE** appears, presenting the temporal displacement (`2026 → 1996`) and the interactive **REBUILD CHANDRAPUR** prompt.
+6. Selecting **REBUILD CHANDRAPUR** (click or `E`) triggers the **time-travel cinematic** (`15.0 s`).
+7. The player wakes up in the **same bedroom in 1996** — warmer morning light, clean plaster, 1996 appointment letter and July 1996 calendar, analog clock, and morning birds outside.
+8. Walking to the 1996 door and pressing `E` fades to black and transitions directly into **Old Market (1996)**.
+9. The player steps out onto the pavement in front of the protagonist's 3-storey residential building and sees a **living ~96-metre Indian market street** leading toward the **Chandrapur Municipal Office**.
+10. While exploring, the player sees **20 animated NPCs** (pedestrians walking loops, vendors at the tea stall and vegetable market, construction workers, and named story characters), **3 moving autorickshaws** with seated drivers in left-hand lanes, Marathi/English 1996 shop signboards, rising tea-stall steam, rotating shop fans, swaying trees, circling birds, and localized spatial street audio.
+11. Approaching named characters or vendors shows `[E] Talk to <Name>` and plays **temporary scripted greeting lines** (e.g., Fatima Sheikh pointing out choked Ward 04 drains).
+
+**Where the playable experience currently ends:** The player can freely walk and explore Old Market, inspect all prepared mission locations, and trigger temporary scripted NPC greetings. Actual evidence collection, mission progression, OpenVINO dialogue, and returning to 2026 are not yet implemented.
+
+---
+
+## E. Development Journey
+
+### Phase 1A — 2026 Bedroom & Core Controls
+- **Why:** Establish the first-person perspective, movement feel, and room-exit transition hook.
+- **What Changed:** Built the 2026 bedroom shell, capsule `CharacterBody3D` controller, 6-second wake-up camera handoff, and hinged door emitting `opening_cinematic_requested`.
+- **Player Experience:** Wake up, walk around the 2026 room, and exit through the door.
+- **Supports Game:** Provides the reusable first-person controller and door interaction pattern.
+- **Incomplete at Stage:** Placeholder room art and no cinematics.
+
+### Phase 1B — Bedroom Art, Materials & Atmosphere
+- **Why:** Replace greybox room geometry with grounded realism.
+- **What Changed:** Added Blender-authored furniture (`room_2026_furniture.glb`), 1K PBR materials, rainy window shader, warm desk practical, and spatial audio (rain, fan, CRT hiss, door creak).
+- **Player Experience:** Believable, atmospheric 2026 apartment interior.
+- **Supports Game:** Established the Blender-to-Godot PBR workflow.
+- **Incomplete at Stage:** Cinematics, CRT video playback, and 1996 room.
+
+### Phase 1C — Continuous Introduction & 1996 Bedroom
+- **Why:** Connect the 2026 bedroom, cinematics, CHRONICLE, and 1996 arrival into one continuous sequence.
+- **What Changed:** Added `phase1.tscn` sequence controller, CRT `SubViewport` news broadcast, opening and time-travel OGV playback, interactive CHRONICLE screen, and inherited `room_1996.tscn` emitting `old_market_requested`.
+- **Player Experience:** Complete playable introduction from 2026 wake-up through time travel to 1996.
+- **Supports Game:** Connects Phase 1 narrative directly to Phase 2's entry boundary.
+- **Incomplete at Stage:** 1996 Old Market exterior and cinematic polish.
+
+### Phase 1D — Playable Polish Pass *(Approved by Project Owner)*
+- **Why:** Elevate visual quality, input safety, and presentation consistency to an AAA-inspired standard.
+- **What Changed:** Upgraded to `room_2026_polished.glb` and 2K surfaces, added eyelid/blink wake-up with cloth audio, firmer movement deceleration, survey-themed CHRONICLE UI, guarded hold-`Space` cinematic skip, `F8` High/Balanced presets (4× MSAA + SSIL + 1080p vs. 2× MSAA + 720p), and a framed neighbouring 1996 facade.
+- **Player Experience:** Cohesive, responsive, visually approved introduction.
+- **Supports Game:** Locked in Phase 1 quality so Phase 2 can build forward without revisiting the intro.
+- **Incomplete at Stage:** Playable 1996 city outside the bedroom door.
+
+### Phase 2A — Old Market Environment Foundation
+- **Why:** Replace the `old_market_requested` development boundary with a walkable 3D Indian market district.
+- **What Changed:** Built the ~96 m Old Market street using 47 CC0 modular GLBs (from *Indian Bazaar Street and Temple*) and Poly Haven 1K PBR textures, with residence spawn, 2–3 storey buildings, tea stall, general stores, vegetable market, open drainage channel, construction site, Municipal Office landmark, parked vehicles, colliders, 7 `MissionMarkers`, and `IntegrationPoints`.
+- **Player Experience:** Walk out of 1996 into a structured, sunlit Chandrapur market street.
+- **Supports Game:** Provides the physical stage and markers for all Phase 3–4 missions.
+- **Incomplete at Stage:** Static street with no people, moving traffic, signage, or street audio.
+
+### Phase 2B — Living City & Environment Polish *(Current Milestone)*
+- **Why:** Give Old Market community life, historical 1996 identity, and spatial atmosphere.
+- **What Changed:** Added 20 animated CC0 characters (`UAL1_Standard.glb`), 4 named story NPCs, 6 workers/customers, 10 waypoint pedestrians, 3 moving autorickshaws with seated drivers on left-hand lanes, 7 Devanagari/English 1996 signboards, blocked-drain rubble storytelling, Municipal records porch, tea-stall steam, rotating fans, swaying trees/bunting, circling birds, `ReflectionProbe`, and 5 localized spatial audio loops.
+- **Player Experience:** Stepping into 1996 immediately feels like a functioning Indian neighborhood with daily activity and subtle clues of underlying drainage/construction issues.
+- **Supports Game:** Establishes the NPC interaction contract and mission-ready locations for Phase 3A.
+- **Incomplete:** Physical evidence collection, missions, OpenVINO AI dialogue, and return to 2026.
+
+---
+
+## F. Main Characters
+
+- **The Protagonist (Player):** A 2026 municipal historical records archivist assuming the role of a 1996 junior municipal officer to uncover why Chandrapur's infrastructure failed.
+- **CHRONICLE:** The experimental AI historical reconstruction system bridging 2026 and 1996; currently an interactive terminal in Phase 1, planned for deeper analytical guidance in Phase 4.
+- **Fatima Sheikh (`fatima_sheikh`):** Community representative stationed near the Sabzi Mandi and Ward 04 Noticeboard. Currently implemented visually with `Idle`/`Idle_Talking` animations and a temporary scripted greeting; future role involves voicing residents' drainage complaints and guiding early investigation.
+- **Bhalerao (`bhalerao`):** Construction contractor and key antagonist stationed at the Construction Site. Currently implemented visually; future role involves defending substandard/unauthorized work and facing confrontation with gathered evidence.
+- **Chief Engineer Nair (`chief_engineer_nair`):** Senior municipal engineer stationed at the Chandrapur Municipal Office porch. Currently implemented visually; future role involves technical approvals, blueprints, and institutional accountability.
+- **Arjun Rane (`arjun_rane`):** Political rival stationed near the Municipal Plaza. Currently implemented visually (with Gandhi cap); future role involves public/political pressure and civic consequences.
+
+---
+
+## G. City & Mission Locations
+
+1. **Protagonist's Residence (`ResidenceExit`):** Safe exterior spawn on the west pavement at the south end of the street; frames the first impression of Old Market.
+2. **Tea Stall — महाराष्ट्र चहा दुकान (`TeaStall`):** Social hub with vendor, seated regular, rising steam, and spatial utensil audio; supports gathering neighborhood rumors.
+3. **General Stores — चंद्रपूर किराणा स्टोअर्स / जनता सायकल रिपेअरिंग / STD-PCO (`GeneralStore`):** Commercial heart of the street providing period identity and citizen foot traffic.
+4. **Vegetable Market — गणेश भाजी मंडई (`VegetableMarket`):** Stone-paved east plaza with produce stalls, spice stall, corner shrine, and bustling crowd audio.
+5. **Community Noticeboard (`सूचना फलक — प्रभाग ०४`):** Positioned beside Fatima Sheikh at the market corner; highlights Ward 04 drainage and road notices.
+6. **Open Roadside Drainage Channel (`DrainageChannel`):** West curb drain with flowing water ribbon, public tap, and spilled contractor rubble—physical site for *The Blocked Drain*.
+7. **Small Construction Site (`ConstructionSite`):** West-side fenced yard with scaffolding, brick stacks, mason, and Bhalerao—physical site for *Infrastructure Inspection*.
+8. **Chandrapur Municipal Office (`MunicipalOffice`):** 3-storey civic landmark (`चंद्रपूर नगर परिषद — प्रभाग ०४`) at the north end with arched colonnade and warm lantern-lit records porch—physical site for *Contractor Confrontation*.
+
+---
+
+## H. Core Game Design Principles
+
+- Focus on **one detailed district** (~96 m) rather than a massive empty open world.
+- Only **1996 Old Market** is fully playable in 3D; **2026** is framed through the bedroom and pre-rendered cinematics.
+- **Reuse vetted CC0/MIT assets** and PBR materials rather than modelling every prop from scratch.
+- Aim for **grounded, AAA-inspired realism** rather than low-poly abstraction or exaggerated stereotypes.
+- **First-person physical exploration** and inspection over menu-driven gameplay.
+- **AI intelligence reserved for key characters**; background pedestrians and traffic use lightweight deterministic/waypoint logic.
+- **Deterministic numerical simulation** for city state—an LLM must never invent or mutate numerical simulation metrics directly.
+- **Local, offline AI inference** (Intel OpenVINO) as the target backend architecture.
+- **Preserve working, approved systems** (Phase 1D, Phase 2A/2B) during subsequent iterations.
+
+---
+
+## I. Current Architecture at a High Level
+
+- **Godot 4.7.2 (Frontend / Simulation Presentation)** handles:
+  - 3D rendering (Forward+), lighting, and PBR materials
+  - First-person player movement and collision
+  - NPC visuals, clothing variations, and `AnimationPlayer` state blending
+  - Waypoint pedestrians and left-hand lane autorickshaw traffic
+  - Cinematics, UI prompts, and spatial 3D audio
+- **Future Python / Intel OpenVINO Backend (Not Yet Connected)** will handle:
+  - Contextual NPC dialogue and character memory
+  - Evidence reasoning and relationship tracking
+  - Mission state progression
+  - Deterministic city simulation and 2026 outcome calculation
+
+**Existing NPC Integration Contract (`npc_manager.gd` & `npc_character.gd`):**
+- `npc_interaction_requested(npc_id: String)` — emitted when the player initiates interaction with an NPC.
+- `npc_interaction_ended(npc_id: String)` — emitted when interaction concludes.
+- `apply_npc_action(npc_id: String, action: Dictionary, player_node: Node3D = null)` — executes explicit, safe engine actions (`idle`, `face_player`, `talk`, `walk_to`, `work`, `return_idle`) without allowing arbitrary code execution.
+
+---
+
+## J. Current Project Status
+
+- **Completed:**
+  - Phase 1A–1D playable introduction (approved by project owner)
+  - Phase 2A Old Market district geometry, PBR materials, collisions, and 7 mission markers
+  - Phase 2B living city: 20 animated NPCs, 4 story characters, 3 moving autorickshaws, 7 Marathi/English 1996 signs, environmental animations, and 5 spatial audio loops
+- **Implemented with Known Limitations:**
+  - Stylized CC0 `UAL1_Standard.glb` character proportions rather than custom photorealistic South Asian character meshes or facial lip-sync
+  - Deterministic waypoint loops for pedestrians rather than dynamic `NavigationAgent3D` crowd avoidance
+  - Temporary scripted `[E] Talk` responses on story NPCs and vendors
+  - Pre-rendered AI cinematics and temporary Microsoft Zira TTS remain unverified for public redistribution
+- **Not Yet Implemented (Planned):**
+  - Evidence collection, physical inspection mechanics, and mission progression
+  - Python/OpenVINO local AI inference and deterministic city simulation
+  - Return to 2026 and final endings
+  - Intel-platform hardware validation
+
+**Measured Phase 2B Performance:**
+- Hardware: **AMD Radeon RX 6700S** (Vulkan 1.4.315, Forward+), **1280×720**, **High preset** (4× MSAA, SSIL, SSAO)
+- Result: **97.3 avg FPS** (`[106.0, 106.0, 93.0, 93.0, 93.0, 93.0]`) while walking through the populated Old Market district (`phase2b_validate.gd`).
+
+---
+
+## K. Upcoming Development Roadmap
+
+1. **Phase 3A — Physical Interactions & Mission Foundations *(Next Milestone)*:** Interactable props, physical drain/construction inspection mechanics, evidence inventory, and mission state hooks.
+2. **Phase 3B — Interconnected Investigation Missions:** Playable *The First Complaint*, *The Blocked Drain*, *Infrastructure Inspection*, and *Contractor Confrontation*.
+3. **Phase 4A — Local OpenVINO Inference & Contextual Dialogue:** Connect Godot's `npc_interaction_requested` / `apply_npc_action` contract to the Python/OpenVINO backend for CHRONICLE and story NPCs.
+4. **Phase 4B — NPC Memory & Deterministic City Simulation:** Persistent character memory, relationship shifts, and numerical city-state consequences.
+5. **Phase 5 — Return to 2026 & Final Integration:** 2026 outcome sequence, ending states, final visual/audio polish, and Intel-platform validation.
+
+---
+
+## L. Team Collaboration
+
+- **Game-World Development (Godot / Blender):** Environment art, modular architecture, NPC models and animations, physical interaction mechanics, mission presentation, spatial audio, and Godot integration.
+- **AI & Backend Development (Python / OpenVINO):** Local inference pipeline, contextual NPC intelligence, memory and relationship state, evidence reasoning, mission logic, deterministic city simulation, and maintaining the backend side of the Godot–Python contract.
+
+---
+
+## M. Instructions for Future AI Agents
+
+Any AI coding agent continuing work on **City of Echoes** should:
+
+1. Read `PROJECT_CONTEXT.md` first.
+2. Read `story/PHASE_1_STORY.md` and `docs/PRODUCTION_TRACKER.md`.
+3. Inspect the actual Godot scenes and scripts in `game/`.
+4. Read the latest entry in `CHANGELOG.md`.
+5. Confirm the current milestone target (**Phase 3A** is next).
+6. Preserve previously approved features (especially Phase 1D and Phase 2A/2B) unless a specific bug fix is required.
+7. Use the established `npc_manager.gd` integration contract and `MissionMarkers` / `IntegrationPoints`.
+8. Make focused, modular changes.
+9. Run Godot Forward+ validation and visually inspect rendered screenshots after changes.
+10. Update `PROJECT_CONTEXT.md`, `CHANGELOG.md`, and `docs/` after significant milestones.

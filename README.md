@@ -2,7 +2,11 @@
 
 An AAA-inspired first-person 3D cinematic narrative game prototype set in **Chandrapur**, a fictional Indian city. A municipal historical records archivist uses an experimental AI system, **CHRONICLE**, to trace the city's 2026 urban crises back to decisions made in 1996.
 
-> **Project Status:** Playable vertical-slice prototype through **Phase 2A** (complete 2026 → 1996 introduction and walkable 1996 Old Market district). NPC intelligence, dynamic traffic, missions, deterministic city simulation, and local Intel OpenVINO inference are **planned** for Phases 2B–5 and are not yet implemented.
+> **Project Status:** Playable vertical-slice prototype through **Phase 2B** (approved Phase 1D 2026 → 1996 introduction + living, populated 1996 Old Market district). Physical evidence collection, missions, deterministic city simulation, and local Intel OpenVINO inference are **planned** for Phases 3–5 and are not yet implemented.
+
+- **[PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)** — Full project vision, storyline, and development journey.
+- **[CHANGELOG.md](CHANGELOG.md)** — Development progress and milestone history.
+- **[docs/PRODUCTION_TRACKER.md](docs/PRODUCTION_TRACKER.md)** — Detailed production status.
 
 ---
 
@@ -19,26 +23,25 @@ An AAA-inspired first-person 3D cinematic narrative game prototype set in **Chan
 - **Phase 1B — Environment & Atmosphere:** Blender-authored furniture (`room_2026_furniture.glb`), PBR plaster/timber/tile surfaces, cool rainy window shader, warm desk practical, and spatial audio (monsoon rain, ceiling fan, CRT hiss, door creak).
 - **Phase 1C — Continuous Introduction:** Seamless flow from `room_2026` → CRT news broadcast (`SubViewport` + spatial audio) → opening cinematic → interactive **CHRONICLE** terminal → time-travel cinematic → `room_1996` (with period dressing and morning ambience).
 - **Phase 1D — Playable Polish Pass:** Upgraded `room_2026_polished.glb` and 2K surfaces, eyelid/blink wake-up sequence, guarded hold-`Space` cinematic skip, `F8` High/Balanced quality preset toggle (4× MSAA + SSIL + 1080p cinematics vs. 2× MSAA + 720p), and survey-themed CHRONICLE UI.
-- **Phase 2A — Old Market Foundation:** Playable ~96 m 1996 Indian market district connected directly to `old_market_requested`:
-  - Protagonist's 3-storey residence with safe exterior spawn
-  - Two- and three-storey Indian shopfronts and jali-balcony buildings
-  - Tea stall (*Chai Tapri*), general stores, and vegetable market (*Sabzi Mandi*)
-  - Open roadside drainage channel and small construction site
-  - Chandrapur Municipal Office landmark at the north end of the street
-  - Vintage scooters, motorcycles, bicycles, autorickshaws, utility poles, and overhead cables
-  - Walkable road/pavement colliders, 7 `MissionMarkers`, and `IntegrationPoints` placeholders
+- **Phase 2A — Old Market Foundation:** Playable ~96 m 1996 Indian market district connected directly to `old_market_requested` (residence, tea stall, general stores, vegetable market, open drainage channel, construction site, Chandrapur Municipal Office, parked vehicles, utility poles, and 7 `MissionMarkers`).
+- **Phase 2B — Living City & Environment Polish:**
+  - 20 animated CC0 characters (`UAL1_Standard.glb`) — 4 named story NPCs (`fatima_sheikh`, `bhalerao`, `chief_engineer_nair`, `arjun_rane`), 6 stationary workers/customers, and 10 waypoint pedestrians
+  - 3 moving autorickshaws with seated drivers cruising left-hand lanes
+  - 7 Marathi/English 1996 signboards (`महाराष्ट्र चहा दुकान`, `चंद्रपूर किराणा स्टोअर्स`, `जनता सायकल रिपेअरिंग`, `गणेश भाजी मंडई`, `एस.टी.डी. / आय.एस.डी. / पी.सी.ओ.`, `चंद्रपूर नगर परिषद — प्रभाग ०४`, `सूचना फलक — प्रभाग ०४`)
+  - Environmental animations (tea-stall steam, rotating shop fans, swaying trees/bunting, scrolling drain water, circling birds), `ReflectionProbe`, and 5 localized spatial audio loops
+  - Backend NPC interaction contract (`npc_interaction_requested`, `npc_interaction_ended`, `apply_npc_action`) with temporary scripted `[E] Talk` previews
 
 ---
 
 ## Gameplay Screenshots
 
-| 2026 Bedroom (Phase 1D) | Old Market Spawn (Phase 2A) |
+| 2026 Bedroom (Phase 1D) | Old Market Living Street (Phase 2B) |
 | --- | --- |
-| ![2026 Bedroom](docs/phase_1d/01_2026_room.png) | ![Old Market Spawn](docs/phase_2a/01_spawn_residence.png) |
+| ![2026 Bedroom](docs/phase_1d/after/2026_wide.png) | ![Old Market Living Street](docs/phase_2b/02_main_street_pedestrians.png) |
 
-| Old Market Street (Phase 2A) | Municipal Office Landmark (Phase 2A) |
+| Tea Stall & Vendors (Phase 2B) | Municipal Office & Story NPCs (Phase 2B) |
 | --- | --- |
-| ![Old Market Street](docs/phase_2a/03_market_street_view.png) | ![Municipal Office](docs/phase_2a/06_municipal_office.png) |
+| ![Tea Stall](docs/phase_2b/03_tea_stall_vendor.png) | ![Municipal Office](docs/phase_2b/07_story_npcs_municipal.png) |
 
 ---
 
@@ -110,44 +113,28 @@ godot --path ./game
 
 ## Development Roadmap
 
-### Phase 2B — Living City *(Planned)*
-- Dynamic pedestrians
-- NPC character models and animations
-- Period-appropriate shop signage
-- Environmental movement
-- Street sounds
-- Basic traffic behavior
-- Improved city graphics
+### Phase 3A — Physical Interactions & Mission Foundations *(Next)*
+- Interactable props and physical drain/construction inspection mechanics
+- Evidence collection and mission state hooks
 
-### Phase 3 — Interactive Gameplay *(Planned)*
-- *The First Complaint*
-- *The Blocked Drain*
-- Infrastructure inspection
-- Evidence collection
-- Contractor confrontation
-- Mission progression
+### Phase 3B — Interconnected Investigation Missions *(Planned)*
+- *The First Complaint*, *The Blocked Drain*, *Infrastructure Inspection*, and *Contractor Confrontation*
 
-### Phase 4 — AI and Simulation *(Planned)*
-- CHRONICLE intelligence
-- Contextual NPC conversations
-- NPC memory
-- Local Intel OpenVINO inference
-- Deterministic city simulation
-- Meaningful consequences
+### Phase 4A — Local OpenVINO Inference & Contextual Dialogue *(Planned)*
+- Connect Godot NPC interaction contract to Python/OpenVINO backend for CHRONICLE and story NPCs
+
+### Phase 4B — NPC Memory & Deterministic City Simulation *(Planned)*
+- Persistent NPC memory, relationships, and numerical city-state consequences
 
 ### Phase 5 — Final Integration *(Planned)*
-- Ending sequence
-- Visual polish
-- Performance optimization
-- Intel-platform validation
-- Final demonstration build
+- Return to 2026, ending sequence, visual polish, and Intel-platform validation
 
 ---
 
 ## Known Limitations
 
-- **Static Phase 2A District:** Vehicles and stalls are static props; dynamic traffic, pedestrians, NPCs, missions, and OpenVINO inference are not yet implemented.
-- **Signage & Street Audio:** Most shop hoardings are blank frames (except the Municipal Office signboard); street-level crowd/vehicle audio is pending.
+- **Prototype NPC & Traffic Behavior:** Characters use stylized CC0 `UAL1_Standard.glb` proportions; pedestrians follow deterministic waypoint loops; `[E] Talk` lines are temporary scripted previews.
+- **Unimplemented Systems:** Evidence collection, mission progression, OpenVINO AI inference, deterministic city simulation, and Intel-platform validation remain planned for Phases 3–5.
 - **Excluded Local Production Files:** Raw AI video clips (`production/generated_videos/`), duplicate checkpoint copies (`production/editing_project/phase_*_checkpoint/`), and `production/final_cinematics/*.mp4` are excluded from Git to keep the repository lightweight. All runtime `.ogv` cinematics required to play the game are included in `game/assets/` via Git LFS.
 
 ---
@@ -157,5 +144,6 @@ godot --path ./game
 See [licenses/ATTRIBUTIONS.md](licenses/ATTRIBUTIONS.md) and [docs/ASSET_MANIFEST.md](docs/ASSET_MANIFEST.md) for full provenance:
 - **Indian Bazaar Street and Temple** (`3dassets.dev`, modular GLBs in `game/assets/old_market/models/`): **CC0 1.0 Universal**.
 - **Poly Haven PBR Textures** (`asphalt_02`, `beige_wall_001`, `blue_plaster_weathered`, `concrete_floor_02`, `brick_wall_001`): **CC0 1.0 Universal**.
+- **Quaternius Universal Animation Library** (`game/assets/characters/UAL1_Standard.glb`): **CC0 1.0 Universal**.
 - **Project-Authored Assets:** Blender room/furniture models, procedural textures, Godot scripts/scenes, and synthesized SFX.
 - **Unverified / Temporary Media Notice:** The pre-rendered AI-generated cinematic clips and temporary Microsoft Zira Desktop TTS voice tracks have **unverified redistribution terms**; keep this repository **private** until usage rights and competition redistribution requirements are confirmed.

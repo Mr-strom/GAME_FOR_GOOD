@@ -46,3 +46,11 @@ The WASD and E bindings accept any keyboard device. The editor-generated device-
 - Hold Space consumes its release across transitions, protecting the reconstruction button from the skip key. E/mouse activation and stage guards remain. Finished signals advance normal playback.
 - CHRONICLE adds a survey backdrop and revised spacing, hierarchy and focus/hover styling.
 - Rendered automated tests and comparisons: phase_1d/README.md. They are not a claim of manual playtesting or Intel compliance.
+
+## Phase 2A & 2B — Old Market living city
+
+- **Modular district (`old_market_district.gd`)**: ~96 m street built from 47 CC0 modular GLBs extracted from `indian-bazaar-street-and-temple` and upgraded with triplanar Poly Haven 1K PBR maps (`old_market_materials.gd`), `ReflectionProbe`, and `BoxShape3D` road/pavement/curb/building colliders.
+- **NPC foundation (`npc_character.gd`, `npc_manager.gd`)**: Uses Quaternius `UAL1_Standard.glb` (CC0) with Godot-imported animation names (`Idle`, `Idle_Talking`, `Walk`, `Walk_Formal`, `Sitting_Idle`, `Sitting_Talking`, `Driving`, `Interact`, `Fixing_Kneeling`), per-NPC material tinting, and `BoneAttachment3D` accessories.
+- **Backend integration contract**: `npc_manager.gd` exposes `npc_interaction_requested(npc_id)`, `npc_interaction_ended(npc_id)`, and `apply_npc_action(npc_id, action, player_node)` supporting explicit actions (`idle`, `face_player`, `talk`, `walk_to`, `work`, `return_idle`) for future Phase 4 Python/OpenVINO integration.
+- **Traffic (`old_market_traffic.gd`)**: 3 enclosed autorickshaws with seated drivers cruising left-hand Indian lanes with wheel rotation, player/vehicle yield checks, and positional engine audio.
+- **Performance (Radeon RX 6700S, 1280×720 High preset: 4× MSAA, SSIL, SSAO)**: `phase2b_validate.gd` measured 97.3 avg FPS (`[106.0, 106.0, 93.0, 93.0, 93.0, 93.0]`) while walking through the populated district. Intel demonstration hardware validation remains pending.

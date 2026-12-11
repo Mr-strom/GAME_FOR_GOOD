@@ -1,0 +1,77 @@
+# Changelog
+
+Chronological record of milestones for **Who's Gonna Be the Next? — City of Echoes**.
+
+---
+
+## Phase 2B — Living City & Environment Polish (11 December 2026)
+
+- **Features Added:**
+  - Reusable NPC/pedestrian character foundation (`game/scripts/npc_character.gd`, `game/scripts/npc_manager.gd`) using Quaternius `UAL1_Standard.glb` (CC0) with `AnimationPlayer` crossfade blending (`Idle`, `Idle_Talking`, `Walk`, `Walk_Formal`, `Sitting_Idle`, `Sitting_Talking`, `Driving`, `Interact`, `Fixing_Kneeling`).
+  - 20 active animated characters: 4 named story NPCs (`fatima_sheikh`, `bhalerao`, `chief_engineer_nair`, `arjun_rane`), 6 stationary workers/customers, and 10 pedestrians walking deterministic pavement, market, and civic loops.
+  - 3 moving autorickshaws (`old_market_traffic.gd`) with seated `Driving` drivers cruising Indian left-hand lanes, rotating wheels, yielding to obstacles, and carrying positional engine audio.
+  - 7 DirectWrite-rendered Devanagari/English 1996 signboards (`महाराष्ट्र चहा दुकान`, `चंद्रपूर किराणा स्टोअर्स`, `जनता सायकल रिपेअरिंग`, `गणेश भाजी मंडई`, `एस.टी.डी. / आय.एस.डी. / पी.सी.ओ.`, `चंद्रपूर नगर परिषद — प्रभाग ०४`, `सूचना फलक — प्रभाग ०४`).
+  - Environmental animations (`old_market_env_anim.gd`): tea-stall steam, rotating shop fans, swaying trees/bunting, scrolling drain water, and circling birds, plus a street `ReflectionProbe`, blocked-drain rubble storytelling, and warm Municipal porch lighting.
+  - 5 original spatial 3D WAV loops (`tea_stall.wav`, `market_crowd.wav`, `construction.wav`, `drain_water.wav`, `rickshaw_engine.wav`).
+  - Backend integration contract (`npc_interaction_requested`, `npc_interaction_ended`, `apply_npc_action`) with temporary scripted `[E] Talk` previews.
+- **Bug Fixes:**
+  - Corrected Godot glTF-imported animation names (stripping `_Loop` suffix) so all 20/20 NPCs animate instead of falling back to T-pose.
+  - Adjusted hair cap attachment offset on `Mannequin` `Head` bone.
+- **Testing Results:**
+  - `game/tests/phase2b_validate.gd` passed on AMD Radeon RX 6700S (Forward+, 1280×720 High preset): 20/20 NPCs animating, `ped_01` moved 2.05 m, `rickshaw_0` moved 6.17 m, **97.3 avg FPS**, `npc_interaction_requested` verified, Phase 1 → Old Market transition verified. 9 screenshots captured in `docs/phase_2b/`.
+- **Known Limitations:**
+  - Stylized CC0 character proportions; waypoint-based pedestrian movement; temporary scripted NPC greetings; no evidence collection, missions, OpenVINO inference, or Intel-platform validation yet.
+- **Next Direction:** Phase 3A — Physical interactions, inspection mechanics, evidence collection, and mission foundations.
+
+---
+
+## Phase 2A — Old Market Environment Foundation (11 December 2026)
+
+- **Features Added:**
+  - Playable ~96 m Old Market district (`game/scenes/phase2/old_market.tscn`, `old_market_district.gd`, `old_market_materials.gd`) connected to `old_market_requested` in `phase1_sequence.gd`.
+  - 47 modular CC0 GLBs extracted from *Indian Bazaar Street and Temple* and upgraded with Poly Haven 1K PBR textures (`asphalt_02`, `beige_wall_001`, `blue_plaster_weathered`, `concrete_floor_02`, `brick_wall_001`).
+  - Protagonist's 3-storey residence with safe spawn, 2–3 storey Indian street buildings, tea stall, general stores, vegetable market plaza, open roadside drainage channel, small construction site, Chandrapur Municipal Office landmark, parked vehicles, utility poles, overhead cables, 7 `MissionMarkers`, and `IntegrationPoints`.
+- **Bug Fixes:**
+  - Fixed `room_quality.gd` attachment in `old_market_scene.gd`, Municipal Office balcony facing, tea-stall backing wall, and hidden pole-top meshes on `overhead_cable_span.glb`.
+- **Testing Results:**
+  - `game/tests/phase2a_validate.gd` verified grounded spawn, scripted walking (`1.25 m`), west-wall collision, 7 mission markers, and Phase 1 → Old Market transition. 6 screenshots saved in `docs/phase_2a/`.
+- **Known Limitations:** Static props with no NPCs, moving traffic, shop signage, or localized street audio (addressed in Phase 2B).
+- **Next Direction:** Phase 2B — Living city population, traffic, signage, and spatial soundscape.
+
+---
+
+## Phase 1D — Playable Polish Pass (11 December 2026)
+
+- **Features Added & Improvements:**
+  - Upgraded shared bedroom art (`room_2026_polished.glb`) and 2K PBR surfaces, two-tone plaster, localized window dampness, and Ward 04 drainage survey props.
+  - Refined 6-second wake-up with eyelids/blink and quiet bedding cloth audio; firmer player deceleration (`16.0`); survey-themed CHRONICLE UI; guarded hold-`Space` cinematic skip; `F8` High/Balanced quality presets (4× MSAA + SSIL + 1080p vs. 2× MSAA + 720p); framed neighbouring 1996 facade outside the 1996 window.
+  - Visually reviewed and approved by the project owner.
+- **Testing Results:**
+  - Automated normal and skip-path playthroughs passed on Radeon RX 6700S; documented in `docs/phase_1d/README.md`.
+- **Known Limitations:** Custom modeled interior prototype; temporary Microsoft Zira TTS and unverified AI-footage redistribution terms; Intel-platform validation pending.
+- **Next Direction:** Phase 2A — Playable 1996 Old Market environment foundation.
+
+---
+
+## Phase 1C — Continuous Introduction & 1996 Bedroom *(Date unrecorded in project logs)*
+
+- **Features Added:**
+  - Main sequence controller (`phase1.tscn`, `phase1_sequence.gd`) connecting `room_2026` → opening cinematic → CHRONICLE terminal → time-travel cinematic → `room_1996` → `old_market_requested` boundary.
+  - CRT `SubViewport` news broadcast (`chandrapur_news.ogv` + spatial WAV) and inherited 1996 bedroom dressing (appointment letter, July 1996 calendar, analog clock, morning ambience).
+- **Testing Results:** Uninterrupted rendered playthrough passed from both wake-ups through `old_market_requested` (`docs/phase_1c/README.md`).
+
+---
+
+## Phase 1B — Bedroom Art, Materials & Atmosphere *(Date unrecorded in project logs)*
+
+- **Features Added:**
+  - Blender-authored furniture (`room_2026_furniture.glb`), 1K PBR materials, rainy window shader, warm desk practical, and spatial audio (`monsoon.wav`, `fan_motor.wav`, `crt_hiss.wav`, `door_creak.wav`).
+- **Testing Results:** 1080p review captures and wake-up/collision/door handoff retested (`docs/phase_1b/README.md`).
+
+---
+
+## Phase 1A — 2026 Bedroom & Core Controls *(Date unrecorded in project logs)*
+
+- **Features Added:**
+  - Initial 2026 bedroom shell (`4.2 × 4.5 × 2.85 m`), `CharacterBody3D` first-person movement (`1.9 m/s`), mouse look, 6-second wake-up camera tween, and hinged entrance door emitting `opening_cinematic_requested`.
+- **Testing Results:** Forward+ runtime verified on Radeon RX 6700S (movement, bed collision, door prompts, fade-to-black signal).

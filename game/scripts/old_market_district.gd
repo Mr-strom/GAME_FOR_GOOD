@@ -5,6 +5,19 @@ extends Node3D
 
 const MAT_LIB := preload("res://scripts/old_market_materials.gd")
 
+const SIGN_TEA := preload("res://assets/old_market/signs/sign_tea_stall.png")
+const SIGN_KIRANA := preload("res://assets/old_market/signs/sign_kirana.png")
+const SIGN_CYCLE := preload("res://assets/old_market/signs/sign_cycle_repair.png")
+const SIGN_MARKET := preload("res://assets/old_market/signs/sign_veg_market.png")
+const SIGN_PCO := preload("res://assets/old_market/signs/sign_pco.png")
+const SIGN_MUNICIPAL := preload("res://assets/old_market/signs/sign_municipal.png")
+const SIGN_NOTICE := preload("res://assets/old_market/signs/sign_noticeboard.png")
+
+const SFX_TEA := preload("res://assets/old_market/audio/tea_stall.wav")
+const SFX_MARKET := preload("res://assets/old_market/audio/market_crowd.wav")
+const SFX_CONSTR := preload("res://assets/old_market/audio/construction.wav")
+const SFX_DRAIN := preload("res://assets/old_market/audio/drain_water.wav")
+
 const MODELS := {
 	"road": preload("res://assets/old_market/models/road_module.glb"),
 	"pavement": preload("res://assets/old_market/models/pavement_module.glb"),
@@ -92,6 +105,9 @@ func _ready() -> void:
 	_build_vehicles()
 	_build_utilities_and_cables()
 	_build_surrounding_city_backdrop()
+	_build_signboards()
+	_build_spatial_audio()
+	_build_reflection_probe()
 	_build_mission_markers()
 	_build_integration_points()
 
@@ -301,6 +317,9 @@ func _build_drainage_station() -> void:
 	_spawn("tap", Vector3(-6.0, 0.27, 9.5), 0.0)
 	_spawn("pots", Vector3(-5.8, 0.27, 11.0), 40.0)
 	_spawn("bin", Vector3(-4.8, 0.27, 7.2), 0.0)
+	# Blocked drain storytelling: spilled contractor rubble, cement sack, and pipe segment near grate
+	_box_prop(Vector3(-4.45, 0.24, 10.2), Vector3(0.45, 0.16, 0.65), mats.brick_mat)
+	_box_prop(Vector3(-4.55, 0.22, 11.1), Vector3(0.32, 0.14, 0.48), mats.concrete_mat)
 	_add_box_collider(Vector3(-6.0, 0.8, 9.5), Vector3(1.2, 1.6, 1.5))
 
 func _build_construction_site() -> void:
@@ -359,26 +378,17 @@ func _build_municipal_office() -> void:
 	_spawn("plants", Vector3(-2.4, 0.27, 39.0), 0.0)
 	_spawn("plants", Vector3(2.4, 0.27, 39.0), 0.0)
 
-	# Signboard: CHANDRAPUR MUNICIPAL CORPORATION - WARD 04
-	var sign_board := MeshInstance3D.new()
-	var smesh := BoxMesh.new()
-	smesh.size = Vector3(6.8, 0.95, 0.16)
-	var smat := StandardMaterial3D.new()
-	smat.albedo_color = Color(0.10, 0.24, 0.22)
-	smat.roughness = 0.65
-	smesh.material = smat
-	sign_board.mesh = smesh
-	sign_board.position = Vector3(0.0, 4.45, 40.6)
-	add_child(sign_board)
+	# Signboard: CHANDRAPUR MUNICIPAL CORPORATION - WARD 04 (Marathi + English)
+	_mount_sign(SIGN_MUNICIPAL, Vector3(0.0, 4.45, 40.52), Vector3(0, 180, 0), Vector2(5.4, 1.5))
 
-	var label := Label3D.new()
-	label.text = "CHANDRAPUR MUNICIPAL OFFICE\nWARD 04  •  EST. 1962"
-	label.font_size = 44
-	label.pixel_size = 0.009
-	label.modulate = Color(0.96, 0.88, 0.65)
-	label.position = Vector3(0.0, 4.45, 40.50)
-	label.rotation_degrees.y = 180.0
-	add_child(label)
+	# Warm interior lantern light & records desk visible inside the Municipal porch
+	var porch_light := OmniLight3D.new()
+	porch_light.position = Vector3(0.0, 2.8, 42.5)
+	porch_light.light_color = Color(1.0, 0.86, 0.62)
+	porch_light.light_energy = 1.4
+	porch_light.omni_range = 6.5
+	add_child(porch_light)
+	_box_prop(Vector3(0.0, 0.68, 43.2), Vector3(1.4, 0.78, 0.7), mats.wood_mat)
 
 	_add_box_collider(Vector3(0.0, 4.5, 43.5), Vector3(13.0, 9.0, 4.2))
 	_add_box_collider(Vector3(-6.2, 1.5, 36.2), Vector3(4.5, 3.0, 0.6))
@@ -456,6 +466,67 @@ func _build_integration_points() -> void:
 		var n := Node3D.new()
 		n.name = sub
 		hooks.add_child(n)
+
+func _mount_sign(tex: Texture2D, pos: Vector3, rot_deg: Vector3, size: Vector2) -> void:
+	var board := MeshInstance3D.new()
+	var qm := QuadMesh.new()
+	qm.size = size
+	var smat := StandardMaterial3D.new()
+	smat.albedo_texture = tex
+	smat.roughness = 0.72
+	qm.material = smat
+	board.mesh = qm
+	board.position = pos
+	board.rotation_degrees = rot_deg
+	add_child(board)
+
+	# Backing timber/metal board
+	var back := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = Vector3(size.x + 0.08, size.y + 0.08, 0.06)
+	bm.material = mats.wood_mat
+	back.mesh = bm
+	back.position = pos - (Basis.from_euler(rot_deg * PI / 180.0).z * 0.035)
+	back.rotation_degrees = rot_deg
+	add_child(back)
+
+func _build_signboards() -> void:
+	# East side signs (facing West = -90 deg around Y)
+	_mount_sign(SIGN_TEA, Vector3(6.55, 3.15, -26.0), Vector3(0, -90, 0), Vector2(3.2, 1.0))
+	_mount_sign(SIGN_CYCLE, Vector3(6.55, 3.40, -18.0), Vector3(0, -90, 0), Vector2(3.4, 1.05))
+	_mount_sign(SIGN_MARKET, Vector3(6.65, 3.45, 5.0), Vector3(0, -90, 0), Vector2(3.8, 1.15))
+	_mount_sign(SIGN_NOTICE, Vector3(6.05, 1.70, -2.5), Vector3(0, -90, 0), Vector2(1.6, 0.52))
+	# West side signs (facing East = +90 deg around Y)
+	_mount_sign(SIGN_KIRANA, Vector3(-6.55, 3.40, -18.0), Vector3(0, 90, 0), Vector2(3.5, 1.08))
+	_mount_sign(SIGN_PCO, Vector3(-6.55, 3.40, -10.0), Vector3(0, 90, 0), Vector2(3.2, 1.0))
+
+func _build_spatial_audio() -> void:
+	var zones := [
+		{"name": "TeaStallAudio", "stream": SFX_TEA, "pos": Vector3(6.0, 1.5, -26.0), "db": -12.0, "dist": 18.0},
+		{"name": "MarketAudio", "stream": SFX_MARKET, "pos": Vector3(8.5, 1.8, 5.0), "db": -11.0, "dist": 24.0},
+		{"name": "ConstructionAudio", "stream": SFX_CONSTR, "pos": Vector3(-8.5, 1.5, 22.0), "db": -13.0, "dist": 22.0},
+		{"name": "DrainAudio", "stream": SFX_DRAIN, "pos": Vector3(-4.5, 0.5, 10.0), "db": -15.0, "dist": 12.0},
+	]
+	for z in zones:
+		var wav := (z["stream"] as AudioStreamWAV).duplicate() as AudioStreamWAV
+		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		var p := AudioStreamPlayer3D.new()
+		p.name = z["name"]
+		p.stream = wav
+		p.position = z["pos"]
+		p.volume_db = float(z["db"])
+		p.max_distance = float(z["dist"])
+		p.unit_size = 3.0
+		p.autoplay = true
+		add_child(p)
+
+func _build_reflection_probe() -> void:
+	var probe := ReflectionProbe.new()
+	probe.name = "StreetReflectionProbe"
+	probe.position = Vector3(0.0, 6.0, 0.0)
+	probe.size = Vector3(45.0, 24.0, 110.0)
+	probe.intensity = 0.55
+	add_child(probe)
 
 func _box_prop(pos: Vector3, size: Vector3, mat: Material) -> void:
 	var m := BoxMesh.new()

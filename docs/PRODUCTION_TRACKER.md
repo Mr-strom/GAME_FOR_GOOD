@@ -87,3 +87,16 @@ The six-second wake-up has eyelids/blink and quiet cloth sound. Movement has fir
 Separate 1080p runtime OGVs exist with original branding. Production masters and previous 720p OGVs remain unchanged. Voice status is still temporary Zira / subtitle-only protagonist. No external stock assets were imported.
 
 Rendered normal and skip-path checks reach Old Market. Screenshots, silent captured-motion highlights, benchmarks and limitations are in [Phase 1D review](phase_1d/README.md). This remains a custom modeled prototype, not a scanned or AAA-quality interior.
+
+## Phase 2A — Old Market environment foundation
+
+Built the ~96 m walkable 1996 Old Market district (`game/scenes/phase2/old_market.tscn`) connected to `old_market_requested` in `phase1_sequence.gd`. Includes protagonist's residence with safe exterior spawn, 2- and 3-storey Indian buildings, tea stall, general stores, vegetable market, open roadside drainage channel, small construction site, Chandrapur Municipal Office landmark, parked vehicles, utility poles, overhead cables, 7 `MissionMarkers`, and `IntegrationPoints`.
+
+## Phase 2B — Living city & environment polish
+
+Transformed Old Market into a populated, animated 1996 Chandrapur street:
+- **Characters & NPCs**: 20 animated characters (`UAL1_Standard.glb`, CC0) — 4 story NPCs (`fatima_sheikh`, `bhalerao`, `chief_engineer_nair`, `arjun_rane`), 6 stationary workers/customers, and 10 pedestrians walking pavement & market loops (`npc_character.gd`, `npc_manager.gd`).
+- **Authentic 1996 Signage & Storytelling**: 7 Devanagari/English hand-painted signboards (`महाराष्ट्र चहा दुकान`, `चंद्रपूर किराणा स्टोअर्स`, `जनता सायकल रिपेअरिंग`, `गणेश भाजी मंडई`, `एस.टी.डी. / आय.एस.डी. / पी.सी.ओ.`, `चंद्रपूर नगर परिषद — प्रभाग ०४`, `सूचना फलक — प्रभाग ०४`), blocked drain rubble, and warm Municipal Office records porch.
+- **Traffic & Environmental Life**: 3 moving autorickshaws with seated `Driving` drivers following left-hand lanes (`old_market_traffic.gd`), tea-stall steam, rotating shop ceiling fans, swaying trees/bunting, scrolling drain water, circling birds (`old_market_env_anim.gd`), and `ReflectionProbe`.
+- **Spatial Audio**: 5 original synthesized loops (`tea_stall.wav`, `market_crowd.wav`, `construction.wav`, `drain_water.wav`, `rickshaw_engine.wav`).
+- **QA**: `game/tests/phase2b_validate.gd` passed on Radeon RX 6700S (Forward+, 1280×720 High preset): 20/20 NPCs animating, `ped_01` moved 2.05 m, `rickshaw_0` moved 6.17 m, 97.3 avg FPS, `npc_interaction_requested` verified, Phase 1 transition verified. Captures in `docs/phase_2b/`.
