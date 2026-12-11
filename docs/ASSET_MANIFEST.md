@@ -84,3 +84,4 @@ No external scan, professional voice, clean authorized Gemini export or new stoc
 | --- | --- | --- |
 | `game/assets/phase3a/docs/*.png` (5 cards) | Project-authored 1996 municipal documents/records (`generate_phase3a_docs.ps1`) | Document examination & Investigation Journal thumbnails |
 | `docs/phase_3a/*.png` (4 captures) | Actual Forward+ gameplay captures | Phase 3A interaction, inspection & journal validation |
+| `docs/phase_3b/*.png` (6 captures) | Actual Forward+ gameplay captures | Phase 3B full mission, confrontation & decision validation |

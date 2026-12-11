@@ -108,3 +108,10 @@ Implemented reusable investigation mechanics on branch `feature/phase-3a-investi
 - Conversation UI (`conversation_ui.gd`) with free-text input, Inspection UI (`inspection_ui.gd`), and Investigation Journal (`journal_ui.gd`, `J`/`Tab`).
 - 5 inspectable 1996 evidence items (`evidence_catalog.gd`, `game/assets/phase3a/docs/*.png`) and replaceable `mock_backend_adapter.gd` (`docs/BACKEND_INTEGRATION_CONTRACT.md`).
 - **QA**: `game/tests/phase3a_validate.gd` passed (`exit 0`) in Forward+ with 4 captures in `docs/phase_3a/`.
+
+## Phase 3B — Complete interconnected investigation missions
+
+Implemented on branch `feature/phase-3b-missions`:
+- 3 interconnected missions (`mission_1_voices_of_old_market`, `mission_2_beneath_the_surface`, `mission_3_price_of_progress`) with order-independent evidence discovery in `mock_backend_adapter.gd`.
+- Evidence presentation (`present_evidence_to_npc`) and suggested questions in `conversation_ui.gd`, field-vs-blueprint comparison (`300 mm` vs `450 mm`) in `inspection_ui.gd`, and `decision_ui.gd` with 4 Ward 04 rulings.
+- **QA**: `game/tests/phase3b_validate.gd` passed (`exit 0`) for both normal and alternative out-of-order discovery paths; 6 captures in `docs/phase_3b/`.

@@ -4,6 +4,22 @@ Chronological record of milestones for **Who's Gonna Be the Next? — City of Ec
 
 ---
 
+## Phase 3B — Complete Interconnected Investigation Missions (11 December 2026)
+
+- **Features Added:**
+  - Three interconnected missions (`mock_backend_adapter.gd`) with flexible, order-independent progression: `mission_1_voices_of_old_market` (*Voices of Old Market*), `mission_2_beneath_the_surface` (*Beneath the Surface*), and `mission_3_price_of_progress` (*The Price of Progress*).
+  - Evidence presentation inside `conversation_ui.gd` (`Present Evidence` selector + `evidence_presented` signal) and clickable contextual suggested questions (`get_suggested_questions`).
+  - Field-vs-blueprint comparison in `inspection_ui.gd` contrasting observed `~300 mm` site pipes against Blueprint `CMC/W4/1995-B` (`450 mm` standard).
+  - Final Ward 04 Municipal Ruling UI (`decision_ui.gd`) with 4 consequential choices (`halt_and_audit`, `mandate_corrective_work`, `escalate_to_state_vigilance`, `approve_continued_work`), duplicate-decision prevention, and `investigation_completed` structured payload.
+  - Extended `journal_ui.gd` and `investigation_journal_state.gd` to track active mission, completed objectives, and recorded findings.
+- **Testing Results:**
+  - `game/tests/phase3b_validate.gd` passed (`exit 0`) in Forward+ (Radeon RX 6700S): verified full normal playthrough (Missions 1 → 2 → 3 → `mandate_corrective_work`, duplicate decision blocked, controls restored) and out-of-order alternative discovery path (pre-collected blueprint & materials). 6 captures in `docs/phase_3b/`.
+- **Known Limitations:**
+  - Temporary scripted dialogue and progression in `mock_backend_adapter.gd`; Python/OpenVINO AI, deterministic city simulation, and return to 2026 remain planned for Phases 4–5.
+- **Next Direction:** Phase 4A — Local Python + Intel OpenVINO inference backend integration.
+
+---
+
 ## Phase 3A — Physical Interaction, Investigation & Evidence Foundation (11 December 2026)
 
 - **Features Added:**

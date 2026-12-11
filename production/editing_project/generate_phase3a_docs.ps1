@@ -1,4 +1,4 @@
-﻿Add-Type -AssemblyName PresentationCore, PresentationFramework, WindowsBase
+Add-Type -AssemblyName PresentationCore, PresentationFramework, WindowsBase
 
 $outDir = "CityOfEchoes\game\assets\phase3a\docs"
 New-Item -ItemType Directory -Path $outDir -Force | Out-Null

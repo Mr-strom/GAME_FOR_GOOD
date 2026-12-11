@@ -1,7 +1,6 @@
 extends CenterContainer
 
-## Physical object & document inspection overlay.
-## Supports close-up document reading and in-world examination with evidence collection.
+## Physical object & document inspection overlay with Phase 3B field-vs-blueprint comparison.
 
 signal collect_requested(evidence_id: String)
 signal inspection_closed
@@ -12,6 +11,7 @@ var _title_lbl: Label
 var _loc_lbl: Label
 var _tex_rect: TextureRect
 var _desc_lbl: Label
+var _compare_lbl: Label
 var _collect_btn: Button
 var _close_btn: Button
 
@@ -20,7 +20,7 @@ func _init() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(760, 520)
+	panel.custom_minimum_size = Vector2(780, 550)
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.08, 0.095, 0.09, 0.95)
 	style.border_width_left = 2
@@ -59,7 +59,7 @@ func _init() -> void:
 	vbox.add_child(_loc_lbl)
 
 	_tex_rect = TextureRect.new()
-	_tex_rect.custom_minimum_size = Vector2(680, 290)
+	_tex_rect.custom_minimum_size = Vector2(680, 275)
 	_tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	vbox.add_child(_tex_rect)
@@ -69,6 +69,13 @@ func _init() -> void:
 	_desc_lbl.add_theme_font_size_override("font_size", 15)
 	_desc_lbl.add_theme_color_override("font_color", Color(0.90, 0.89, 0.84))
 	vbox.add_child(_desc_lbl)
+
+	_compare_lbl = Label.new()
+	_compare_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_compare_lbl.visible = false
+	_compare_lbl.add_theme_font_size_override("font_size", 14)
+	_compare_lbl.add_theme_color_override("font_color", Color(0.96, 0.80, 0.45))
+	vbox.add_child(_compare_lbl)
 
 	var btn_row := HBoxContainer.new()
 	btn_row.add_theme_constant_override("separation", 12)
@@ -85,12 +92,18 @@ func _init() -> void:
 	_close_btn.pressed.connect(close)
 	btn_row.add_child(_close_btn)
 
-func open_inspection(entry: Dictionary, mode: String, already_collected: bool) -> void:
+func open_inspection(entry: Dictionary, mode: String, already_collected: bool, comparison_note: String = "") -> void:
 	_evidence_id = String(entry.get("evidence_id", ""))
 	_title_lbl.text = String(entry.get("title", "Object"))
 	_mode_lbl.text = "DOCUMENT EXAMINATION" if mode == "document" else "IN-WORLD INSPECTION"
 	_loc_lbl.text = "Location: %s" % String(entry.get("source_location", "Old Market"))
 	_desc_lbl.text = String(entry.get("description", ""))
+
+	if comparison_note != "":
+		_compare_lbl.text = comparison_note
+		_compare_lbl.show()
+	else:
+		_compare_lbl.hide()
 
 	var tex_path := String(entry.get("texture_path", ""))
 	if tex_path != "" and ResourceLoader.exists(tex_path):

@@ -59,3 +59,8 @@ The WASD and E bindings accept any keyboard device. The editor-generated device-
 
 - **Raycast occlusion**: `InteractionController` configures `InteractionRay` in Old Market to `collision_mask = 1 | 4 | 8` (`2.75 m` range) so world geometry (layer 1) blocks interactions through walls while NPCs (layer 4) and `Interactable` nodes (layer 8) share one prompt pipeline. Phase 1's `1.95 m` door raycast remains untouched.
 - **Decoupled backend contract**: `backend_adapter.gd` defines JSON-compatible methods/signals (`docs/BACKEND_INTEGRATION_CONTRACT.md`); `mock_backend_adapter.gd` provides standalone testing without Python/OpenVINO.
+
+## Phase 3B — Mission progression & evidence presentation
+
+- **Replaceable mock progression**: `mock_backend_adapter.gd` evaluates mission completion from sets of discovered evidence and NPC interactions rather than rigid step counters, allowing out-of-order discovery without duplicating rewards or completions.
+- **Evidence presentation & decisions**: `conversation_ui.gd` exposes collected evidence to `present_evidence_to_npc(npc_id, evidence_id)`, and `decision_ui.gd` emits `submit_final_decision(decision_id)` producing a single `investigation_completed` payload for Phase 4–5.

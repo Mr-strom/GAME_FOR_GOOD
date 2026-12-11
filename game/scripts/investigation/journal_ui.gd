@@ -1,11 +1,12 @@
 extends CenterContainer
 
 ## Municipal notebook / document-folder Investigation Journal UI.
-## Displays only discovered evidence, met characters, current objective, and notes.
+## Displays current mission, active & completed objectives, discovered evidence, met characters, and findings.
 
 signal journal_closed
 
 var _state
+var _mission_lbl: Label
 var _obj_lbl: Label
 var _ev_list: ItemList
 var _ev_ids: Array[String] = []
@@ -21,7 +22,7 @@ func _init() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(920, 560)
+	panel.custom_minimum_size = Vector2(940, 580)
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.11, 0.10, 0.085, 0.96)
 	style.border_width_left = 2
@@ -37,7 +38,7 @@ func _init() -> void:
 	add_child(panel)
 
 	var root_box := VBoxContainer.new()
-	root_box.add_theme_constant_override("separation", 12)
+	root_box.add_theme_constant_override("separation", 10)
 	panel.add_child(root_box)
 
 	var top := HBoxContainer.new()
@@ -54,6 +55,11 @@ func _init() -> void:
 	close_btn.pressed.connect(close)
 	top.add_child(close_btn)
 
+	_mission_lbl = Label.new()
+	_mission_lbl.add_theme_font_size_override("font_size", 14)
+	_mission_lbl.add_theme_color_override("font_color", Color(0.84, 0.73, 0.48))
+	root_box.add_child(_mission_lbl)
+
 	_obj_lbl = Label.new()
 	_obj_lbl.add_theme_font_size_override("font_size", 15)
 	_obj_lbl.add_theme_color_override("font_color", Color(0.55, 0.80, 0.74))
@@ -64,10 +70,9 @@ func _init() -> void:
 	split.add_theme_constant_override("separation", 18)
 	root_box.add_child(split)
 
-	# Left column: Evidence list + Known characters + Notes
 	var left := VBoxContainer.new()
-	left.custom_minimum_size = Vector2(320, 0)
-	left.add_theme_constant_override("separation", 8)
+	left.custom_minimum_size = Vector2(330, 0)
+	left.add_theme_constant_override("separation", 7)
 	split.add_child(left)
 
 	var ev_hdr := Label.new()
@@ -77,7 +82,7 @@ func _init() -> void:
 	left.add_child(ev_hdr)
 
 	_ev_list = ItemList.new()
-	_ev_list.custom_minimum_size = Vector2(0, 170)
+	_ev_list.custom_minimum_size = Vector2(0, 155)
 	_ev_list.item_selected.connect(_on_select_evidence)
 	left.add_child(_ev_list)
 
@@ -88,12 +93,12 @@ func _init() -> void:
 	left.add_child(ch_hdr)
 
 	_chars_lbl = RichTextLabel.new()
-	_chars_lbl.custom_minimum_size = Vector2(0, 105)
+	_chars_lbl.custom_minimum_size = Vector2(0, 95)
 	_chars_lbl.add_theme_font_size_override("normal_font_size", 13)
 	left.add_child(_chars_lbl)
 
 	var nt_hdr := Label.new()
-	nt_hdr.text = "INVESTIGATION NOTES"
+	nt_hdr.text = "FINDINGS & COMPLETED OBJECTIVES"
 	nt_hdr.add_theme_font_size_override("font_size", 13)
 	nt_hdr.add_theme_color_override("font_color", Color(0.82, 0.72, 0.48))
 	left.add_child(nt_hdr)
@@ -103,7 +108,6 @@ func _init() -> void:
 	_notes_lbl.add_theme_font_size_override("normal_font_size", 13)
 	left.add_child(_notes_lbl)
 
-	# Right column: Selected evidence detail
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.add_theme_constant_override("separation", 8)
@@ -120,7 +124,7 @@ func _init() -> void:
 	right.add_child(_detail_meta)
 
 	_detail_tex = TextureRect.new()
-	_detail_tex.custom_minimum_size = Vector2(520, 280)
+	_detail_tex.custom_minimum_size = Vector2(520, 270)
 	_detail_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_detail_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	right.add_child(_detail_tex)
@@ -139,6 +143,7 @@ func bind_state(journal_state) -> void:
 func refresh() -> void:
 	if not _state:
 		return
+	_mission_lbl.text = _state.active_mission_title.to_upper()
 	_obj_lbl.text = "Current Objective: %s" % _state.current_objective
 
 	_ev_list.clear()
@@ -150,7 +155,7 @@ func refresh() -> void:
 
 	if _ev_ids.is_empty():
 		_detail_title.text = "No evidence collected yet"
-		_detail_meta.text = "Inspect notices, drains, construction materials, or municipal records in Old Market."
+		_detail_meta.text = "Speak to citizens and inspect notices, drains, construction materials, or municipal records."
 		_detail_tex.hide()
 		_detail_desc.text = ""
 	else:
@@ -166,13 +171,12 @@ func refresh() -> void:
 			char_lines += "• %s (%s)\n" % [c["display_name"], c["role"]]
 	_chars_lbl.text = char_lines.strip_edges()
 
-	if _state.notes.is_empty():
-		_notes_lbl.text = "No field notes recorded yet."
-	else:
-		var ntxt := ""
-		for n in _state.notes:
-			ntxt += "- %s\n" % n
-		_notes_lbl.text = ntxt.strip_edges()
+	var log_txt := ""
+	for co in _state.completed_objectives:
+		log_txt += "✓ %s\n" % co
+	for n in _state.notes:
+		log_txt += "- %s\n" % n
+	_notes_lbl.text = "No field findings recorded yet." if log_txt == "" else log_txt.strip_edges()
 
 func _on_select_evidence(index: int) -> void:
 	if index < 0 or index >= _ev_ids.size():

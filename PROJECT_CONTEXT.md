@@ -106,7 +106,12 @@ When someone launches the game today (`phase1.tscn` via **F5**), the playable ex
 - **Supports Game:** Provides the physical stage and markers for all Phase 3–4 missions.
 - **Incomplete at Stage:** Static street with no people, moving traffic, signage, or street audio.
 
-### Phase 3A — Physical Interaction, Investigation & Evidence Foundation *(Current Feature Branch)*
+### Phase 3B — Interconnected Investigation Missions *(Current Feature Branch)*
+- **Why:** Connect the Phase 3A investigation mechanics into a complete, consequential 1996 narrative arc.
+- **What Changed:** Added 3 interconnected missions (`mission_1_voices_of_old_market`, `mission_2_beneath_the_surface`, `mission_3_price_of_progress`) in `mock_backend_adapter.gd`, suggested questions & `Present Evidence` in `conversation_ui.gd`, field-vs-blueprint comparison (`~300 mm` vs. `450 mm`) in `inspection_ui.gd`, completed-objectives/findings tracking in `journal_ui.gd`, and `decision_ui.gd` with 4 Ward 04 rulings (`halt_and_audit`, `mandate_corrective_work`, `escalate_to_state_vigilance`, `approve_continued_work`).
+- **Player Experience:** Complete a continuous investigation from Fatima Sheikh's complaint through drain/site inspection, blueprint comparison, Bhalerao's evidence confrontation, and a final municipal ruling.
+- **Supports Game:** Produces a structured `investigation_completed` payload ready for Phase 4's OpenVINO dialogue and deterministic city simulation.
+- **Incomplete:** Live Python/OpenVINO AI, persistent character memory, deterministic 2026 city simulation, and return-to-2026 ending.
 - **Why:** Turn the populated Old Market street into a playable investigation space with reusable mechanics.
 - **What Changed:** Added raycast world interaction (`interaction_controller.gd`, `interactable.gd`), NPC conversation UI with free-text input (`conversation_ui.gd`), physical/document inspection UI (`inspection_ui.gd`), municipal Investigation Journal (`journal_ui.gd`, `J`/`Tab`), 5 inspectable 1996 evidence items (`evidence_catalog.gd`), objective HUD updates, and a replaceable `mock_backend_adapter.gd` implementing `docs/BACKEND_INTEGRATION_CONTRACT.md`.
 - **Player Experience:** Approach story NPCs for multi-turn mock conversations, inspect notices/drains/construction materials/municipal blueprints, collect evidence without duplicates, and review discoveries and updated objectives in the Journal.

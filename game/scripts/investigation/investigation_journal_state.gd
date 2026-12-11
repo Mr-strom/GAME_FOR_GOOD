@@ -1,14 +1,33 @@
 extends RefCounted
 
 ## Presentation-layer investigation journal state.
-## Mirrors externally supplied objective, evidence, character, and note state.
+## Mirrors externally supplied mission, objective, evidence, character, and finding state.
 
 signal journal_changed
 
-var current_objective := "Investigate the drainage complaints near Old Market."
+var active_mission_title := "Mission 1: Voices of Old Market"
+var current_objective := "Speak to Fatima Sheikh near the vegetable market and examine the community noticeboard."
+var completed_objectives: Array[String] = []
 var collected_evidence: Dictionary = {} # evidence_id -> Dictionary
 var known_characters: Dictionary = {}   # npc_id -> Dictionary
 var notes: Array[String] = []
+var discrepancy_found := false
+
+func apply_mission_snapshot(snap: Dictionary) -> void:
+	if snap.is_empty():
+		return
+	active_mission_title = String(snap.get("active_mission_title", active_mission_title))
+	current_objective = String(snap.get("current_objective", current_objective))
+	discrepancy_found = bool(snap.get("discrepancy_found", discrepancy_found))
+	var comp: Array = snap.get("completed_objectives", [])
+	completed_objectives.clear()
+	for c in comp:
+		completed_objectives.append(String(c))
+	for f in snap.get("findings", []):
+		var ft := String(f)
+		if ft != "" and not notes.has(ft):
+			notes.append(ft)
+	journal_changed.emit()
 
 func set_objective(text: String) -> void:
 	if text == "" or text == current_objective:

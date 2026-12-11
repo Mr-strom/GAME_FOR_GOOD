@@ -51,18 +51,42 @@ This document defines the boundary between the **Godot 4.7.2 frontend** and the 
 - `{"type": "work"}`
 - `{"type": "return_idle"}`
 
-### `backend_adapter.gd` (Added in Phase 3A)
+### `backend_adapter.gd` (Extended in Phase 3A & 3B)
 - **Signals:**
   - `dialogue_response_received(npc_id: String, response: Dictionary)`
   - `evidence_state_updated(evidence_id: String, discovered: bool)`
   - `objective_updated(objective_text: String)`
+  - `mission_updated(mission_snapshot: Dictionary)`
+  - `finding_recorded(finding_text: String)`
+  - `decision_recorded(decision_payload: Dictionary)`
+  - `investigation_completed(completion_payload: Dictionary)`
 - **Methods:**
   - `request_npc_interaction(npc_id: String) -> Dictionary`
   - `submit_player_dialogue(npc_id: String, player_text: String) -> Dictionary`
+  - `present_evidence_to_npc(npc_id: String, evidence_id: String) -> Dictionary`
+  - `get_suggested_questions(npc_id: String) -> Array[String]`
   - `end_npc_interaction(npc_id: String) -> void`
   - `request_evidence_inspection(evidence_id: String) -> Dictionary`
   - `report_evidence_discovered(evidence_id: String, payload: Dictionary = {}) -> bool`
   - `get_current_objective() -> String`
+  - `get_mission_snapshot() -> Dictionary`
+  - `is_decision_ready() -> bool`
+  - `submit_final_decision(decision_id: String) -> Dictionary`
+
+### Phase 3B Mission & Decision Identifiers
+- **Missions (`mission_id`)**: `mission_1_voices_of_old_market`, `mission_2_beneath_the_surface`, `mission_3_price_of_progress` (`available` | `active` | `completed`).
+- **Decisions (`decision_id`)**: `halt_and_audit`, `mandate_corrective_work`, `escalate_to_state_vigilance`, `approve_continued_work`.
+
+**Investigation Completion Payload Example (`investigation_completed`):**
+```json
+{
+  "decision_id": "mandate_corrective_work",
+  "decision_title": "Mandate Corrective 450 mm Culverts & Drain Clearance",
+  "evidence_ids": ["community_drainage_complaint", "blocked_drain_rubble", "construction_material_sample", "municipal_drainage_blueprint", "historical_approval_record"],
+  "completed_missions": ["mission_1_voices_of_old_market", "mission_2_beneath_the_surface", "mission_3_price_of_progress"],
+  "character_interactions": ["fatima_sheikh", "chief_engineer_nair", "bhalerao"]
+}
+```
 
 ---
 
