@@ -41,7 +41,8 @@ func _enable_play() -> void:
 		title_fade.tween_interval(2.5)
 		title_fade.tween_property($HUD/Year, "modulate:a", 0.0, 0.8)
 	await get_tree().create_timer(4.0).timeout
-	instructions.hide()
+	if is_instance_valid(instructions):
+		instructions.hide()
 
 func _physics_process(_delta: float) -> void:
 	prompt.visible = _can_open_door()

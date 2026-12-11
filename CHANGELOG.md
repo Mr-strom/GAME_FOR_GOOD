@@ -4,6 +4,21 @@ Chronological record of milestones for **Who's Gonna Be the Next? — City of Ec
 
 ---
 
+## Phase 3C — Runtime Debugging, Stabilization & Input Regression (11 December 2026)
+
+- **Root-Cause Fixes:**
+  - Fixed `Invalid call. Nonexistent function 'echo' in base 'InputEventKey'` in `game/scripts/old_market_scene.gd` (`event.echo()` → `event.is_echo()`).
+  - Moved the Municipal Office `layer 1` building collider behind the porch (`Z = 45.3`, depth `2.8`) in `game/scripts/old_market_district.gd` so it no longer blocks `InteractionRay` from reaching the Engineering Blueprint and Approval File #409 on the records desk.
+  - Moved `ui_cancel` (`Esc`) handling into `_input()` across `conversation_ui.gd`, `inspection_ui.gd`, `journal_ui.gd`, and `decision_ui.gd` (renaming `ConversationUI._input` to `_question_input` and setting `ItemList.allow_search = false` in `journal_ui.gd`) so `Esc` and `J` close modals on the first press even when `LineEdit` or `ItemList` has focus.
+  - Added `is_instance_valid()` guards around post-`await` HUD label hides in `old_market_scene.gd` and `room_sequence.gd`, and shifted `Toast` Y offset (`56`) so it never overlaps `HUD/Objective`.
+- **Validation Improvements:**
+  - Added `game/tests/phase3c_regression.gd`, which exercises real `Input.parse_input_event()` key events (`W`, `E`, `J`, `Tab`, `F`, `F8`, `Esc`, `echo=true`, and `LineEdit` typing with conflicting keys `w/j/f/e`) plus full Phase 1 → Old Market → Missions 1–3 → Final Ruling playthrough with zero `SCRIPT ERROR`s.
+- **Known Limitations:**
+  - Headless/automated `Input.parse_input_event()` tests do not replace subjective manual playtesting with physical mouse-look, headphone audio review, or Intel-platform hardware validation.
+- **Next Direction:** Manual playtest confirmation, then Phase 4A — Python + Intel OpenVINO backend integration.
+
+---
+
 ## Phase 3B — Complete Interconnected Investigation Missions (11 December 2026)
 
 - **Features Added:**

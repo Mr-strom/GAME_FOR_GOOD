@@ -83,6 +83,7 @@ func _init() -> void:
 
 	_ev_list = ItemList.new()
 	_ev_list.custom_minimum_size = Vector2(0, 155)
+	_ev_list.allow_search = false
 	_ev_list.item_selected.connect(_on_select_evidence)
 	left.add_child(_ev_list)
 
@@ -202,7 +203,7 @@ func close() -> void:
 	hide()
 	journal_closed.emit()
 
-func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_cancel"):
+func _input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed("ui_cancel") and not event.is_echo():
 		get_viewport().set_input_as_handled()
 		close()

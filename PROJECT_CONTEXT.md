@@ -106,7 +106,12 @@ When someone launches the game today (`phase1.tscn` via **F5**), the playable ex
 - **Supports Game:** Provides the physical stage and markers for all Phase 3–4 missions.
 - **Incomplete at Stage:** Static street with no people, moving traffic, signage, or street audio.
 
-### Phase 3B — Interconnected Investigation Missions *(Current Feature Branch)*
+### Phase 3C — Runtime Stabilization & Input Regression *(Current Feature Branch)*
+- **Why:** Resolve manual gameplay runtime errors (`event.echo()`) and verify real player input paths.
+- **What Changed:** Fixed `event.is_echo()` in `old_market_scene.gd`, moved the Municipal Office `layer 1` collider behind the records desk so `InteractionRay` reaches the Blueprint and File #409, moved `ui_cancel` to `_input()` in modal UIs, guarded post-`await` HUD hides, and added `phase3c_regression.gd` using real `Input.parse_input_event()` events.
+- **Player Experience:** Reliable keyboard/mouse controls, first-press `Esc`/`J` modal closing, and unobstructed access to all 5 evidence items and 3 missions from F5 through Final Ruling.
+- **Supports Game:** Ensures the entire Phase 1 → Phase 3B vertical slice is stable before Phase 4 OpenVINO integration.
+- **Incomplete:** Live Python/OpenVINO AI, persistent character memory, deterministic 2026 city simulation, and return-to-2026 ending.
 - **Why:** Connect the Phase 3A investigation mechanics into a complete, consequential 1996 narrative arc.
 - **What Changed:** Added 3 interconnected missions (`mission_1_voices_of_old_market`, `mission_2_beneath_the_surface`, `mission_3_price_of_progress`) in `mock_backend_adapter.gd`, suggested questions & `Present Evidence` in `conversation_ui.gd`, field-vs-blueprint comparison (`~300 mm` vs. `450 mm`) in `inspection_ui.gd`, completed-objectives/findings tracking in `journal_ui.gd`, and `decision_ui.gd` with 4 Ward 04 rulings (`halt_and_audit`, `mandate_corrective_work`, `escalate_to_state_vigilance`, `approve_continued_work`).
 - **Player Experience:** Complete a continuous investigation from Fatima Sheikh's complaint through drain/site inspection, blueprint comparison, Bhalerao's evidence confrontation, and a final municipal ruling.

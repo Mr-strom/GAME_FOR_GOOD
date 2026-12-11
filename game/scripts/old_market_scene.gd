@@ -95,7 +95,8 @@ func _ready() -> void:
 	title_fade.tween_property(title_label, "modulate:a", 0.0, 1.0)
 
 	await get_tree().create_timer(6.0).timeout
-	controls_label.hide()
+	if is_instance_valid(controls_label):
+		controls_label.hide()
 
 func _build_investigation_uis() -> void:
 	conversation_ui = CONVERSATION_UI.new()
@@ -128,7 +129,7 @@ func _build_investigation_uis() -> void:
 	toast_label.name = "Toast"
 	toast_label.visible = false
 	toast_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	toast_label.position += Vector2(-380, 24)
+	toast_label.position += Vector2(-390, 56)
 	toast_label.custom_minimum_size = Vector2(350, 32)
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	toast_label.add_theme_font_size_override("font_size", 15)
@@ -236,7 +237,7 @@ func _on_modal_closed() -> void:
 	player.set_controls(true)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo():
+	if event is InputEventKey and event.pressed and not event.is_echo():
 		if event.physical_keycode == KEY_J or event.physical_keycode == KEY_TAB:
 			if conversation_ui.visible or inspection_ui.visible or decision_ui.visible:
 				return

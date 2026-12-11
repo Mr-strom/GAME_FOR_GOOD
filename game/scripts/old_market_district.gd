@@ -392,7 +392,7 @@ func _build_municipal_office() -> void:
 	add_child(porch_light)
 	_box_prop(Vector3(0.0, 0.68, 43.2), Vector3(1.4, 0.78, 0.7), mats.wood_mat)
 
-	_add_box_collider(Vector3(0.0, 4.5, 43.5), Vector3(13.0, 9.0, 4.2))
+	_add_box_collider(Vector3(0.0, 4.5, 45.3), Vector3(13.0, 9.0, 2.8))
 	_add_box_collider(Vector3(-6.2, 1.5, 36.2), Vector3(4.5, 3.0, 0.6))
 	_add_box_collider(Vector3(6.2, 1.5, 36.2), Vector3(4.5, 3.0, 0.6))
 

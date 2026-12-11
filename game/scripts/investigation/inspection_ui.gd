@@ -137,7 +137,7 @@ func close() -> void:
 	hide()
 	inspection_closed.emit()
 
-func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_cancel"):
+func _input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed("ui_cancel") and not event.is_echo():
 		get_viewport().set_input_as_handled()
 		close()

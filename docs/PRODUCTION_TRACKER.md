@@ -115,3 +115,9 @@ Implemented on branch `feature/phase-3b-missions`:
 - 3 interconnected missions (`mission_1_voices_of_old_market`, `mission_2_beneath_the_surface`, `mission_3_price_of_progress`) with order-independent evidence discovery in `mock_backend_adapter.gd`.
 - Evidence presentation (`present_evidence_to_npc`) and suggested questions in `conversation_ui.gd`, field-vs-blueprint comparison (`300 mm` vs `450 mm`) in `inspection_ui.gd`, and `decision_ui.gd` with 4 Ward 04 rulings.
 - **QA**: `game/tests/phase3b_validate.gd` passed (`exit 0`) for both normal and alternative out-of-order discovery paths; 6 captures in `docs/phase_3b/`.
+
+## Phase 3C — Runtime debugging & stabilization
+
+Stabilized input, raycast collision, and modal focus on `feature/phase-3c-stabilization`:
+- Fixed `event.echo()` → `event.is_echo()` in `old_market_scene.gd`, Municipal porch collider occlusion in `old_market_district.gd`, and first-press `Esc`/`J` modal closing in `conversation_ui.gd`, `inspection_ui.gd`, `journal_ui.gd`, and `decision_ui.gd`.
+- **QA**: `game/tests/phase3c_regression.gd` passed (`exit 0`, zero script errors) via `Input.parse_input_event()` across Phase 1 → Old Market → Missions 1–3 → `halt_and_audit`.
