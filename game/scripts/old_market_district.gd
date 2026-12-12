@@ -5,6 +5,7 @@ extends Node3D
 
 const MAT_LIB := preload("res://scripts/old_market_materials.gd")
 const INTERACTABLE := preload("res://scripts/investigation/interactable.gd")
+const EXPANSION := preload("res://scripts/old_market_expansion.gd")
 
 const SIGN_TEA := preload("res://assets/old_market/signs/sign_tea_stall.png")
 const SIGN_KIRANA := preload("res://assets/old_market/signs/sign_kirana.png")
@@ -111,6 +112,7 @@ func _ready() -> void:
 	_build_reflection_probe()
 	_build_inspectables()
 	_build_mission_markers()
+	EXPANSION.build_all(self)
 	_build_integration_points()
 
 func _spawn(key: String, pos: Vector3, rot_y_deg: float = 0.0, scale_vec: Vector3 = Vector3.ONE,
@@ -174,7 +176,7 @@ func _build_west_buildings() -> void:
 		{"z": -42.0, "type": "shop_shutter", "floors": 2, "tint": PLASTER_PALETTE[2]},
 		{"z": -38.0, "type": "residence", "floors": 3, "tint": PLASTER_PALETTE[0]},
 		{"z": -34.0, "type": "shop_shutter", "floors": 3, "tint": PLASTER_PALETTE[0]},
-		{"z": -30.0, "type": "shop_open", "floors": 2, "tint": PLASTER_PALETTE[1]},
+		# Z = -30.0 left open as South-West Alley to Karigar Galli & Cycle Workshop
 		{"z": -26.0, "type": "shop_open", "floors": 3, "tint": PLASTER_PALETTE[3]},
 		{"z": -22.0, "type": "shop_open", "floors": 2, "tint": PLASTER_PALETTE[0]},
 		{"z": -18.0, "type": "shop_open", "floors": 3, "tint": PLASTER_PALETTE[4]},
@@ -210,8 +212,9 @@ func _build_west_buildings() -> void:
 			_spawn("dish", Vector3(-7.8, 7.95, z), 45.0, Vector3.ONE, tint)
 			_spawn("wall_cable", Vector3(-6.6, 2.2, z + 1.5), 0.0, Vector3.ONE, tint)
 
-	# West building line colliders (leaving gap at Z=16..28 for construction site)
-	_add_box_collider(Vector3(-8.6, 4.0, -15.0), Vector3(3.8, 8.0, 62.0))
+	# West building line colliders (leaving open South-West Alley Z=-32..-28 and Infra Yard Z=15..29)
+	_add_box_collider(Vector3(-8.6, 4.0, -39.25), Vector3(3.8, 8.0, 13.5))
+	_add_box_collider(Vector3(-8.6, 4.0, -6.25), Vector3(3.8, 8.0, 42.5))
 	_add_box_collider(Vector3(-8.6, 4.0, 31.0), Vector3(3.8, 8.0, 4.5))
 
 func _build_east_buildings() -> void:
@@ -220,7 +223,7 @@ func _build_east_buildings() -> void:
 		{"z": -42.0, "type": "shop_shutter", "floors": 2, "tint": PLASTER_PALETTE[1]},
 		{"z": -38.0, "type": "shop_open", "floors": 3, "tint": PLASTER_PALETTE[0]},
 		{"z": -34.0, "type": "shop_open", "floors": 2, "tint": PLASTER_PALETTE[3]},
-		{"z": -30.0, "type": "shop_shutter", "floors": 3, "tint": PLASTER_PALETTE[2]},
+		# Z = -30.0 left open as South-East Alley to Shanti Nagar Residential Courtyard
 		# Z = -26 is Tea Stall recess
 		{"z": -22.0, "type": "shop_open", "floors": 2, "tint": PLASTER_PALETTE[0]},
 		{"z": -18.0, "type": "shop_open", "floors": 3, "tint": PLASTER_PALETTE[4]},
@@ -250,8 +253,9 @@ func _build_east_buildings() -> void:
 		if int(abs(z)) % 12 == 2:
 			_spawn("hoarding", Vector3(6.8, 3.8, z), 180.0, Vector3.ONE, tint)
 
-	# East building line colliders (leaving gap at Z=-3..+15 for Vegetable Market plaza)
-	_add_box_collider(Vector3(8.6, 4.0, -24.5), Vector3(3.8, 8.0, 39.0))
+	# East building line colliders (leaving open SE Alley Z=-32..-28 and Sabzi Mandi->Water Supply Z=-3..+16)
+	_add_box_collider(Vector3(8.6, 4.0, -38.25), Vector3(3.8, 8.0, 11.5))
+	_add_box_collider(Vector3(8.6, 4.0, -14.5), Vector3(3.8, 8.0, 19.0))
 	_add_box_collider(Vector3(8.6, 4.0, 24.5), Vector3(3.8, 8.0, 15.0))
 
 func _build_residence_exterior() -> void:
@@ -293,11 +297,11 @@ func _build_vegetable_market() -> void:
 		for z in [0.0, 4.0, 8.0, 12.0]:
 			_spawn("stone_paving", Vector3(x, 0.0, z), 0.0, Vector3.ONE, Color.WHITE, "pavement")
 	_add_box_collider(Vector3(10.0, 0.135, 6.0), Vector3(8.0, 0.27, 16.0))
-	# Back buildings framing the market plaza
-	for z in [0.0, 4.0, 8.0, 12.0]:
+	# Back buildings framing the market plaza (leaving Z = +12..+16 open to Public Water Supply)
+	for z in [0.0, 4.0, 8.0]:
 		_spawn("shop_open", Vector3(14.5, 0.25, z), 180.0, Vector3.ONE, PLASTER_PALETTE[0])
 		_spawn("balcony", Vector3(14.5, 4.15, z), 180.0, Vector3.ONE, PLASTER_PALETTE[0])
-	_add_box_collider(Vector3(15.2, 4.0, 6.0), Vector3(3.0, 8.0, 17.0))
+	_add_box_collider(Vector3(15.2, 4.0, 4.0), Vector3(3.0, 8.0, 12.5))
 
 	# Market stalls, spice stall, barrows, crates, sacks
 	_spawn("veg_stall", Vector3(8.2, 0.27, 1.0), 180.0)
@@ -359,13 +363,10 @@ func _build_municipal_office() -> void:
 	_add_box_collider(Vector3(0.0, 0.135, 40.0), Vector3(16.0, 0.27, 12.0))
 
 	var civic_cream := Color(0.96, 0.92, 0.82)
-	# Solid civic building core behind the colonnade so no sky shows through
-	_box_prop(Vector3(0.0, 5.5, 45.2), Vector3(13.5, 11.0, 3.0), mats.get_plaster_for_tint(civic_cream))
-	# Ground floor arched colonnade & grand porch facing South (+90 deg rotation)
+	# Ground floor arched colonnade & grand porch facing South (+90 deg rotation); doorway opens into Area C interior
 	for x in [-4.2, 4.2]:
 		_spawn("colonnade", Vector3(x, 0.27, 43.0), 90.0, Vector3.ONE, civic_cream)
 	_spawn("porch", Vector3(0.0, 0.27, 41.2), 90.0, Vector3(1.15, 1.05, 1.15), civic_cream)
-	_spawn("doorway", Vector3(0.0, 0.27, 43.4), 0.0, Vector3(1.1, 1.1, 1.0), civic_cream)
 
 	# 2nd & 3rd floor civic facade facing South (+90 deg rotation)
 	for x in [-4.2, 0.0, 4.2]:
@@ -392,7 +393,6 @@ func _build_municipal_office() -> void:
 	add_child(porch_light)
 	_box_prop(Vector3(0.0, 0.68, 43.2), Vector3(1.4, 0.78, 0.7), mats.wood_mat)
 
-	_add_box_collider(Vector3(0.0, 4.5, 45.3), Vector3(13.0, 9.0, 2.8))
 	_add_box_collider(Vector3(-6.2, 1.5, 36.2), Vector3(4.5, 3.0, 0.6))
 	_add_box_collider(Vector3(6.2, 1.5, 36.2), Vector3(4.5, 3.0, 0.6))
 
@@ -430,16 +430,16 @@ func _build_utilities_and_cables() -> void:
 				mi.hide()
 
 func _build_surrounding_city_backdrop() -> void:
-	# Distant & second-row building blocks so the horizon feels like a wider Chandrapur city
-	for z in [-44.0, -28.0, -12.0, 4.0, 20.0, 36.0]:
-		_spawn("corner_block", Vector3(-18.5, 0.0, z), 0.0, Vector3(1.4, 1.5, 1.4), PLASTER_PALETTE[2])
-		_spawn("corner_block", Vector3(19.5, 0.0, z), 180.0, Vector3(1.4, 1.6, 1.4), PLASTER_PALETTE[0])
+	# Distant outer city blocks outside the expanded ~155m x 100m playable perimeter
+	for z in [-44.0, -24.0, -4.0, 16.0, 36.0]:
+		_spawn("corner_block", Vector3(-47.0, 0.0, z), 0.0, Vector3(1.5, 1.6, 1.5), PLASTER_PALETTE[2])
+		_spawn("corner_block", Vector3(53.0, 0.0, z), 180.0, Vector3(1.5, 1.6, 1.5), PLASTER_PALETTE[0])
 	# South street closure (behind the player's residence)
 	_spawn("corner_block", Vector3(-4.0, 0.0, -52.0), 90.0, Vector3(1.4, 1.3, 1.4), PLASTER_PALETTE[1])
 	_spawn("corner_block", Vector3(4.0, 0.0, -52.0), 90.0, Vector3(1.4, 1.4, 1.4), PLASTER_PALETTE[3])
-	# North skyline behind Municipal Office
-	_spawn("corner_block", Vector3(-11.0, 0.0, 52.0), -90.0, Vector3(1.5, 1.8, 1.5), PLASTER_PALETTE[0])
-	_spawn("corner_block", Vector3(11.0, 0.0, 52.0), -90.0, Vector3(1.5, 1.7, 1.5), PLASTER_PALETTE[4])
+	# North skyline behind Municipal Office Interior
+	_spawn("corner_block", Vector3(-11.0, 0.0, 68.0), -90.0, Vector3(1.5, 1.8, 1.5), PLASTER_PALETTE[0])
+	_spawn("corner_block", Vector3(11.0, 0.0, 68.0), -90.0, Vector3(1.5, 1.7, 1.5), PLASTER_PALETTE[4])
 
 func _build_mission_markers() -> void:
 	var markers := [

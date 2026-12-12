@@ -106,7 +106,12 @@ When someone launches the game today (`phase1.tscn` via **F5**), the playable ex
 - **Supports Game:** Provides the physical stage and markers for all Phase 3–4 missions.
 - **Incomplete at Stage:** Static street with no people, moving traffic, signage, or street audio.
 
-### Phase 3C — Runtime Stabilization & Input Regression *(Current Feature Branch)*
+### Experience Upgrade A — Expanded Semi-Open-World Chandrapur *(Current Feature Branch)*
+- **Why:** Transform the linear 96 m street into a loopable, explorable ~155 m × 100 m 1996 Indian neighbourhood supporting future side missions and deeper storytelling.
+- **What Changed:** Added `old_market_expansion.gd` with Shanti Nagar Residential Courtyard (Area A), Jal Kendra Public Water Supply (Area B), accessible Municipal Office interior (Area C), Expanded Culvert Yard (Area D), Karigar Galli & Cycle Workshop + Neem Chowk (Area E), 6 ambient NPCs (26 total), 6 new `MissionMarkers`, and an in-game `Ward 04 Map` in `JournalUI`.
+- **Player Experience:** Explore interconnected alleys, courtyards, a cycle workshop, a public water station, and the Municipal Office interior while all existing Phase 1–3C missions remain intact.
+- **Supports Game:** Prepares physical locations for future side missions (*Every Drop Matters*, *A Road Divided*, *The Missing File*, *Promises on Paper*, *The People's Voice*).
+- **Incomplete:** New side-mission rules, NPC voice audio, live OpenVINO AI, and deterministic 2026 city simulation.
 - **Why:** Resolve manual gameplay runtime errors (`event.echo()`) and verify real player input paths.
 - **What Changed:** Fixed `event.is_echo()` in `old_market_scene.gd`, moved the Municipal Office `layer 1` collider behind the records desk so `InteractionRay` reaches the Blueprint and File #409, moved `ui_cancel` to `_input()` in modal UIs, guarded post-`await` HUD hides, and added `phase3c_regression.gd` using real `Input.parse_input_event()` events.
 - **Player Experience:** Reliable keyboard/mouse controls, first-press `Esc`/`J` modal closing, and unobstructed access to all 5 evidence items and 3 missions from F5 through Final Ruling.

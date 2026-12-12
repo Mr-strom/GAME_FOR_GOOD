@@ -85,3 +85,11 @@ No external scan, professional voice, clean authorized Gemini export or new stoc
 | `game/assets/phase3a/docs/*.png` (5 cards) | Project-authored 1996 municipal documents/records (`generate_phase3a_docs.ps1`) | Document examination & Investigation Journal thumbnails |
 | `docs/phase_3a/*.png` (4 captures) | Actual Forward+ gameplay captures | Phase 3A interaction, inspection & journal validation |
 | `docs/phase_3b/*.png` (6 captures) | Actual Forward+ gameplay captures | Phase 3B full mission, confrontation & decision validation |
+
+## Experience Upgrade A — World map & expansion captures
+
+| Asset | Source and terms | Usage and status |
+| --- | --- | --- |
+| `game/assets/phase4/ward04_map.png` | Project-authored coordinate-accurate 1996 Ward 04 map (`generate_world_map.py`) | In-game `JournalUI` map & Municipal Office wall map |
+| `docs/world_design/expanded_old_market_map.png` | Project-authored top-down design map | World design documentation |
+| `docs/world_design/screenshots/*.png` (8 captures) | Actual Forward+ gameplay captures | Experience Upgrade A validation |

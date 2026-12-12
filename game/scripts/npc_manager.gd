@@ -15,6 +15,7 @@ func _ready() -> void:
 	_spawn_story_npcs()
 	_spawn_working_npcs()
 	_spawn_pedestrians()
+	_spawn_expansion_npcs()
 
 func get_npc(npc_id: String) -> CharacterBody3D:
 	return _npcs.get(npc_id, null)
@@ -246,3 +247,42 @@ func _spawn_pedestrians() -> void:
 			"stationary": false,
 			"waypoints": s["loop"],
 		})
+
+func _spawn_expansion_npcs() -> void:
+	# Ambient residents, water-supply visitors, workshop mechanic, and records clerk in new areas
+	var courtyard_loop := PackedVector3Array([
+		Vector3(20.0, 0.28, -28.0),
+		Vector3(34.0, 0.28, -28.0),
+		Vector3(36.0, 0.28, -12.0),
+		Vector3(24.0, 0.28, -12.0),
+	])
+	_spawn_one({
+		"npc_id": "res_shanti_1", "display_name": "Resident", "role": "resident",
+		"pos": Vector3(22.0, 0.28, -26.0), "shirt_color": Color(0.68, 0.50, 0.42),
+		"walk_speed": 1.32, "stationary": false, "waypoints": courtyard_loop,
+	})
+	_spawn_one({
+		"npc_id": "res_shanti_2", "display_name": "Resident", "role": "resident",
+		"pos": Vector3(31.5, 0.28, -29.5), "rot_y": 170.0, "shirt_color": Color(0.45, 0.60, 0.56),
+		"stationary": true, "default_state": "idle",
+	})
+	_spawn_one({
+		"npc_id": "water_resident_1", "display_name": "Resident", "role": "resident",
+		"pos": Vector3(26.5, 0.28, 19.0), "rot_y": 90.0, "shirt_color": Color(0.76, 0.64, 0.44),
+		"stationary": true, "default_state": "work", "work_anim": "Interact",
+	})
+	_spawn_one({
+		"npc_id": "water_resident_2", "display_name": "Resident", "role": "resident",
+		"pos": Vector3(26.8, 0.28, 21.5), "rot_y": 110.0, "shirt_color": Color(0.54, 0.46, 0.64),
+		"stationary": true, "default_state": "idle",
+	})
+	_spawn_one({
+		"npc_id": "worker_mechanic", "display_name": "Mechanic", "role": "mechanic",
+		"pos": Vector3(-16.0, 0.28, -21.5), "rot_y": -90.0, "shirt_color": Color(0.36, 0.46, 0.58),
+		"stationary": true, "default_state": "work", "work_anim": "Fixing_Kneeling",
+	})
+	_spawn_one({
+		"npc_id": "worker_records_clerk", "display_name": "Records Clerk", "role": "municipal_employee",
+		"pos": Vector3(-7.2, 0.28, 54.8), "rot_y": 0.0, "shirt_color": Color(0.84, 0.84, 0.80),
+		"formal_walk": true, "stationary": true, "default_state": "work", "work_anim": "Interact",
+	})

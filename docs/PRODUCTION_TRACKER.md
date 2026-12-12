@@ -125,3 +125,10 @@ Stabilized input, raycast collision, and modal focus on `feature/phase-3c-stabil
 ## Stable Foundation V1 (`v0.4.0-stable`)
 
 Integrated Phases 1A–3C onto `main` as the shared baseline for parallel Backend (Python/OpenVINO) and Game Experience development. Added [EXPERIENCE_IMPROVEMENT_ROADMAP.md](EXPERIENCE_IMPROVEMENT_ROADMAP.md) capturing the project owner's playtesting feedback and next-track priorities.
+
+## Experience Upgrade A — World expansion & level design
+
+Expanded Old Market on branch `feature/experience-upgrade-a-world` (~155 m × 100 m interconnected footprint) in `old_market_expansion.gd`:
+- Added Shanti Nagar Residential Courtyard, Public Water Supply (Jal Kendra), accessible Municipal Office interior (Reception, Records, Engineer's Office), Expanded Culvert Yard, and Karigar Galli + Cycle Workshop + Neem Chowk.
+- Added 6 ambient NPCs (26/26 animating), 6 new `MissionMarkers`, `Ward 04 Map` in `JournalUI`, and `docs/world_design/WORLD_DESIGN.md` + `expanded_old_market_map.png`.
+- **QA**: `phase4_world_validate.gd` (`exit 0`, 35.3 avg FPS High preset, 8 captures) and `phase3c_regression.gd` (`exit 0`) both passed with zero script errors.

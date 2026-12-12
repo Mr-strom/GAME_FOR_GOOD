@@ -50,6 +50,11 @@ func _init() -> void:
 	hdr.add_theme_color_override("font_color", Color(0.95, 0.89, 0.72))
 	top.add_child(hdr)
 
+	var map_btn := Button.new()
+	map_btn.text = "Ward 04 Map"
+	map_btn.pressed.connect(_show_ward_map)
+	top.add_child(map_btn)
+
 	var close_btn := Button.new()
 	close_btn.text = "Close [J / Esc]"
 	close_btn.pressed.connect(close)
@@ -178,6 +183,14 @@ func refresh() -> void:
 	for n in _state.notes:
 		log_txt += "- %s\n" % n
 	_notes_lbl.text = "No field findings recorded yet." if log_txt == "" else log_txt.strip_edges()
+
+func _show_ward_map() -> void:
+	_detail_title.text = "Chandrapur — Ward 04 Neighbourhood Map (1996)"
+	_detail_meta.text = "Municipal Survey  •  Old Market, Shanti Nagar, Jal Kendra & Karigar Galli"
+	_detail_desc.text = "Shows Old Market main road, West Open Drain, Expanded Culvert Yard, Municipal Office ground-floor wing, Shanti Nagar residential courtyard, and Public Water Supply."
+	if ResourceLoader.exists("res://assets/phase4/ward04_map.png"):
+		_detail_tex.texture = load("res://assets/phase4/ward04_map.png")
+		_detail_tex.show()
 
 func _on_select_evidence(index: int) -> void:
 	if index < 0 or index >= _ev_ids.size():

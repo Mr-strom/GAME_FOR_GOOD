@@ -4,6 +4,26 @@ Chronological record of milestones for **Who's Gonna Be the Next? — City of Ec
 
 ---
 
+## Experience Upgrade A — World Expansion & Level Design (12 December 2026)
+
+- **Features Added:**
+  - Expanded Old Market from a ~96 m single street into an interconnected ~155 m × 100 m semi-open-world neighbourhood (`game/scripts/old_market_expansion.gd`):
+    - **Area A (Shanti Nagar Residential Courtyard)** with 2-storey apartments, external stairs, charpoys, laundry/bunting lines, and strolling residents.
+    - **Area B (Public Water Supply / Jal Kendra)** with elevated tank, public tap, storage drums, water pots, and wet drainage puddle.
+    - **Area C (Municipal Office Ground-Floor Interior)** with Public Reception, Records Room, Chief Engineer's Office/Meeting Table, and wall-mounted Ward 04 Map.
+    - **Area D (Expanded Infrastructure & Culvert Yard)** with open drainage trench, 450 mm culvert pipes, and worker shelter.
+    - **Area E (Karigar Galli & Accessible Cycle Workshop + Neem Chowk)** creating a complete west-side exploration loop.
+  - Added 6 ambient NPCs in the new areas (26/26 total NPCs animating), 6 new `MissionMarkers`, distance-based `visibility_range_end` culling on small clutter, and an in-game **Ward 04 Map** viewer in `JournalUI`.
+  - Created `docs/world_design/expanded_old_market_map.png` and `docs/world_design/WORLD_DESIGN.md`.
+- **Testing Results:**
+  - `game/tests/phase4_world_validate.gd` passed (`exit 0`, zero script errors): 26/26 NPCs animating, 35.3 avg FPS (High preset, 1280×720 on AMD Radeon Graphics), 8 screenshots captured in `docs/world_design/screenshots/`.
+  - `game/tests/phase3c_regression.gd` passed (`exit 0`, zero script errors) confirming Phase 1 → Old Market → Missions 1–3 → Final Ruling remain 100% functional.
+- **Known Limitations:**
+  - New side-mission areas and background NPCs are physical/ambient foundations; new mission rules, voice audio, and OpenVINO dialogue remain planned for subsequent tracks.
+- **Next Direction:** Experience Upgrade B (NPC voice/dialogue polish, background interactions) or Backend Phase 4A (Python/OpenVINO integration).
+
+---
+
 ## Stable Foundation V1 (`v0.4.0-stable`) — Integrated Release (11 December 2026)
 
 - **Milestone Summary:**

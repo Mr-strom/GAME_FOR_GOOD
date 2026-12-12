@@ -69,3 +69,8 @@ The WASD and E bindings accept any keyboard device. The editor-generated device-
 
 - **Input-pipeline testing**: Automated tests must dispatch real `Input.parse_input_event()` key events rather than calling UI handlers directly (`phase3c_regression.gd`), preventing API typos (`event.echo()`) and `layer 1` collider occlusion from slipping past QA.
 - **Modal `Esc` priority**: Investigation modals handle `ui_cancel` in `_input()` while `visible` so focused `LineEdit` or `ItemList` controls do not swallow the first `Esc` press.
+
+## Experience Upgrade A — Expanded world architecture
+
+- **Modular expansion (`old_market_expansion.gd`)**: Keeps the core Old Market spine and all Phase 3A–3C evidence/NPC coordinates intact while opening West/East alleys (`Z = -32..-28`), Sabzi Mandi → Water Supply (`Z = +12..+16`), and the Municipal Office central doorway (`Z = +44.3`) into a ~155 m × 100 m loopable neighbourhood.
+- **Clutter culling**: Small street props (`stools`, `pots`, `crates`, `plants`, `sacks`) use `visibility_range_end = 70.0` to preserve outdoor frame rate (`35.3` avg FPS at 1280×720 High preset on integrated/laptop AMD Radeon Graphics in `phase4_world_validate.gd`).
