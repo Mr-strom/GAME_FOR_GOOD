@@ -66,6 +66,8 @@ func _test_normal_path() -> bool:
 	ictrl.interactable_triggered.emit(mat_item)
 	await _wait_frames(3)
 	await _capture("01_construction_inspection.png")
+	insp_ui._gauge._slider.value = insp_ui.PIPE_FIXTURE.SITE_DIAMETER_MM
+	insp_ui._gauge.recorded.emit()
 	insp_ui._on_collect()
 	insp_ui.close()
 	await _wait_frames(3)

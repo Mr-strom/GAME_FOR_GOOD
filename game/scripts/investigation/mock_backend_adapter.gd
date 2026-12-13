@@ -82,7 +82,7 @@ func request_npc_interaction(npc_id: String) -> Dictionary:
 func _npc_greeting_for_state(npc_id: String, _first_time: bool) -> Dictionary:
 	match npc_id:
 		"fatima_sheikh":
-			var txt := "[Temporary Script] Officer, thank goodness someone from the Council is finally here. Every light rain floods the west curb. Check the residents' petition on the noticeboard right behind me."
+			var txt := "[Temporary Script] Officer, thank goodness someone from the Council is finally here. Every light rain floods the west curb. Check the residents' petition on the noticeboard."
 			var audio := "res://assets/phase4b/voices/fatima_greet.wav"
 			if _discovered.has("blocked_drain_rubble"):
 				txt = "[Temporary Script] So you saw the rubble in the west drain yourself! That debris came straight from Bhalerao's work site."
@@ -95,11 +95,11 @@ func _npc_greeting_for_state(npc_id: String, _first_time: bool) -> Dictionary:
 				"summary": "Community representative raising Ward 04 drainage overflow complaints.",
 			}
 		"bhalerao":
-			var txt := "[Temporary Script] Morning, junior officer. Our crew is working fast to finish Ward 04 before the rains. Unless you have engineering proof, don't slow us down."
+			var txt := "[Temporary Script] Morning, junior officer. Our crew is working fast to finish Ward 04 before the rains. Unless you have engineering proof, do not slow us down."
 			var audio := "res://assets/phase4b/voices/bhalerao_greet.wav"
 			if _confronted_bhalerao:
 				txt = "[Temporary Script] Look, File #409 was cleared because the Council wanted fast results. Talk to Nair if you want to argue specifications."
-				audio = "res://assets/phase4b/voices/bhalerao_confront.wav"
+				audio = ""
 			return {
 				"display_name": "Contractor Bhalerao",
 				"role": "Civil Contractor",
@@ -124,7 +124,7 @@ func _npc_greeting_for_state(npc_id: String, _first_time: bool) -> Dictionary:
 			return {
 				"display_name": "Arjun Rane",
 				"role": "Political Rival",
-				"text": "[Temporary Script] People in Old Market remember who fixed the drains—and who rushed File #409 through accounts before the monsoon.",
+				"text": "[Temporary Script] People in Old Market remember who fixed the drains, and who rushed File #409 through accounts before the monsoon.",
 				"audio_path": "res://assets/phase4b/voices/arjun_greet.wav",
 				"summary": "Local political figure monitoring Council accountability in Ward 04.",
 			}
@@ -132,7 +132,7 @@ func _npc_greeting_for_state(npc_id: String, _first_time: bool) -> Dictionary:
 			return {
 				"display_name": "Chaiwala",
 				"role": "Tea Stall Vendor",
-				"text": "[Temporary Script] Cutting chai, sahab? Fatima-ji was just talking to shopkeepers near the Sabzi Mandi noticeboard—north up the street on this side.",
+				"text": "[Temporary Script] Cutting chai, sahab? Fatima-ji was just talking to shopkeepers near the Sabzi Mandi noticeboard.",
 				"audio_path": "res://assets/phase4b/voices/chaiwala_greet.wav",
 				"summary": "Tea stall owner near the south end of Old Market.",
 				"discover_location": {"id": "VegetableMarket", "label": "Ganesh Sabzi Mandi", "note": "Chaiwala pointed toward the market & noticeboard north on the east side."},
@@ -165,7 +165,7 @@ func _npc_greeting_for_state(npc_id: String, _first_time: bool) -> Dictionary:
 			return {
 				"display_name": "Municipal Clerk",
 				"role": "Municipal Staff",
-				"text": "[Temporary Script] The Ward 04 records room is inside to your left, and Chief Engineer Nair's office is on the right.",
+				"text": "[Temporary Script] The Ward 04 records room is right to your left, and Chief Engineer Nair's office is on the right.",
 				"audio_path": "res://assets/phase4b/voices/clerk_greet.wav",
 				"summary": "Front-desk clerk at the Municipal Office.",
 				"discover_location": {"id": "MunicipalInterior", "label": "Municipal Records & Offices", "note": "Records Room (left) and Engineer's Office (right) inside the Municipal doorway."},
@@ -189,7 +189,7 @@ func _npc_greeting_for_state(npc_id: String, _first_time: bool) -> Dictionary:
 			return {
 				"display_name": "Jal Kendra Resident",
 				"role": "Local Resident",
-				"text": "[Temporary Script] The public tap at Jal Kendra barely trickles in the morning, and the pipe near the base keeps leaking into the courtyard.",
+				"text": "[Temporary Script] The public tap at Jal Kendra barely trickles in the morning, and the pipe near the base keeps leaking.",
 				"audio_path": "res://assets/phase4b/voices/water_res_greet.wav",
 				"summary": "Resident waiting for water at Jal Kendra.",
 				"discover_location": {"id": "PublicWaterSupply", "label": "Jal Kendra Water Supply", "note": "Observed leaking pipe base and uneven water availability at Jal Kendra."},
@@ -198,7 +198,7 @@ func _npc_greeting_for_state(npc_id: String, _first_time: bool) -> Dictionary:
 			return {
 				"display_name": "Cycle Mechanic",
 				"role": "Workshop Mechanic",
-				"text": "[Temporary Script] Welcome to Karigar Galli, sahab. Follow this lane north past Neem Chowk and you'll reach the big culvert yard.",
+				"text": "[Temporary Script] Welcome to Karigar Galli, sahab. If you follow this lane north past Neem Chowk, you will reach the big culvert yard.",
 				"audio_path": "res://assets/phase4b/voices/mechanic_greet.wav",
 				"summary": "Mechanic at Janata Cycle & Scooter Repair in Karigar Galli.",
 				"discover_location": {"id": "KarigarGalliWorkshop", "label": "Karigar Galli & Neem Chowk", "note": "Mechanic noted the west lane connects past Neem Chowk to the Culvert Yard."},
@@ -295,9 +295,9 @@ func present_evidence_to_npc(npc_id: String, evidence_id: String) -> Dictionary:
 	var audio := ""
 	match npc_id:
 		"bhalerao":
-			_confronted_bhalerao = true
 			if evidence_id == "municipal_drainage_blueprint" or evidence_id == "construction_material_sample":
-				reply = "[Temporary Script] Wait—you pulled CMC/W4/1995-B and measured the site pipes? Fine. The 450 mm stock was back-ordered, so I used what was in the yard. File #409 already cleared my first two tranches!"
+				_confronted_bhalerao = true
+				reply = "[Temporary Script] Wait, you pulled the blueprint and measured the site pipes? Fine. The 450 mm stock was delayed, so I used what was in the yard."
 				audio = "res://assets/phase4b/voices/bhalerao_confront.wav"
 				_record_finding("Confronted Bhalerao: admitted substituting narrower 300 mm pipes due to supply/schedule.")
 			elif evidence_id == "blocked_drain_rubble":
@@ -410,7 +410,7 @@ func get_mission_snapshot() -> Dictionary:
 	}
 
 func submit_final_decision(decision_id: String) -> Dictionary:
-	if _final_decision != "" or not DECISIONS.has(decision_id):
+	if not is_decision_ready() or not DECISIONS.has(decision_id):
 		return {}
 	_final_decision = decision_id
 	var d: Dictionary = DECISIONS[decision_id]

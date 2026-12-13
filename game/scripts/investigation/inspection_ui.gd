@@ -5,7 +5,19 @@ extends CenterContainer
 signal collect_requested(evidence_id: String)
 signal inspection_closed
 
+const PIPE_GAUGE := preload("res://scripts/investigation/pipe_gauge.gd")
+const PIPE_FIXTURE := preload("res://scripts/investigation/pipe_gauge_fixture.gd")
+
 var _evidence_id := ""
+var _gauge: VBoxContainer
+var _reading_recorded := false
+var _inspection_note := ""
+var _recorded_description := ""
+var _document: Texture2D
+var _detail_view := false
+var _dragging := false
+var _document_center := Vector2(.5,.5)
+var _zoom_btn: Button
 var _mode_lbl: Label
 var _title_lbl: Label
 var _loc_lbl: Label
@@ -63,6 +75,7 @@ func _init() -> void:
 	_tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	vbox.add_child(_tex_rect)
+	_tex_rect.gui_input.connect(_on_document_input)
 
 	_desc_lbl = Label.new()
 	_desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -77,10 +90,20 @@ func _init() -> void:
 	_compare_lbl.add_theme_color_override("font_color", Color(0.96, 0.80, 0.45))
 	vbox.add_child(_compare_lbl)
 
+	_gauge = PIPE_GAUGE.new()
+	_gauge.hide()
+	_gauge.recorded.connect(_on_measurement_recorded)
+	vbox.add_child(_gauge)
+
 	var btn_row := HBoxContainer.new()
 	btn_row.add_theme_constant_override("separation", 12)
 	btn_row.alignment = BoxContainer.ALIGNMENT_END
 	vbox.add_child(btn_row)
+
+	_zoom_btn = Button.new()
+	_zoom_btn.text = "Read close"
+	_zoom_btn.pressed.connect(_toggle_document_zoom)
+	btn_row.add_child(_zoom_btn)
 
 	_collect_btn = Button.new()
 	_collect_btn.text = "Collect Evidence"
@@ -105,35 +128,105 @@ func open_inspection(entry: Dictionary, mode: String, already_collected: bool, c
 	else:
 		_compare_lbl.hide()
 
+	_document = null
+	_detail_view = false
+	_dragging = false
+	_document_center = Vector2(.5,.5)
+	_zoom_btn.text = "Read close"
 	var tex_path := String(entry.get("texture_path", ""))
 	if tex_path != "" and ResourceLoader.exists(tex_path):
-		_tex_rect.texture = load(tex_path)
+		_tex_rect.texture = load(tex_path) as Texture2D
+		if mode == "document":
+			_document = _tex_rect.texture
 		_tex_rect.show()
 	else:
 		_tex_rect.hide()
 
+	_zoom_btn.visible = _document != null
+	_recorded_description = _desc_lbl.text
+	_inspection_note = comparison_note
+	var field_measurement := _evidence_id == PIPE_FIXTURE.EVIDENCE_ID and not already_collected
+	_reading_recorded = not field_measurement
+	_gauge.visible = field_measurement
+	if field_measurement:
+		_desc_lbl.text = "Set the field caliper against the pipe rim."
+		_tex_rect.hide()
+		_compare_lbl.hide()
+
 	_update_collect_button(already_collected)
 	show()
-	_close_btn.grab_focus()
+	if field_measurement:
+		_gauge.reset()
+	else:
+		_close_btn.grab_focus()
+
+func _toggle_document_zoom() -> void:
+	if not _document:
+		return
+	_detail_view = not _detail_view
+	_dragging = false
+	_zoom_btn.text = "Full sheet" if _detail_view else "Read close"
+	_tex_rect.tooltip_text = "Drag to inspect another part of the document" if _detail_view else ""
+	_refresh_document()
+
+func _on_document_input(event: InputEvent) -> void:
+	if not _detail_view:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		_dragging = event.pressed
+		_tex_rect.accept_event()
+	elif event is InputEventMouseMotion and _dragging:
+		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			_dragging = false
+			return
+		_document_center -= event.relative / _tex_rect.size * .50
+		_document_center = _document_center.clamp(Vector2(.25,.25), Vector2(.75,.75))
+		_refresh_document()
+		_tex_rect.accept_event()
+
+func _refresh_document() -> void:
+	if not _detail_view:
+		_tex_rect.texture = _document
+		return
+	var pixels := _document.get_size()
+	var cropped := AtlasTexture.new()
+	cropped.atlas = _document
+	cropped.region = Rect2((_document_center - Vector2(.25,.25)) * pixels, pixels * .5)
+	cropped.filter_clip = true
+	_tex_rect.texture = cropped
+
+func _on_measurement_recorded() -> void:
+	_reading_recorded = true
+	_gauge.hide()
+	_desc_lbl.text = _recorded_description
+	_compare_lbl.text = _inspection_note
+	_compare_lbl.visible = not _inspection_note.is_empty()
+	_update_collect_button(false)
+	_collect_btn.grab_focus()
 
 func _update_collect_button(collected: bool) -> void:
 	if _evidence_id == "":
 		_collect_btn.hide()
 		return
 	_collect_btn.show()
-	_collect_btn.disabled = collected
+	_collect_btn.disabled = collected or not _reading_recorded
 	_collect_btn.text = "Evidence Collected" if collected else "Collect Evidence"
 
 func _on_collect() -> void:
-	if _evidence_id == "":
+	if _evidence_id == "" or not _reading_recorded or _collect_btn.disabled:
 		return
-	_update_collect_button(true)
 	collect_requested.emit(_evidence_id)
+
+func acknowledge_collection() -> void:
+	_update_collect_button(true)
 
 func close() -> void:
 	if not visible:
 		return
 	_evidence_id = ""
+	_document = null
+	_tex_rect.texture = null
+	_dragging = false
 	hide()
 	inspection_closed.emit()
 

@@ -198,10 +198,18 @@ func append_reply(speaker: String, text: String, req_seq: int = -1) -> void:
 	_body_lbl.text += "\n\n%s: %s" % [speaker, text]
 
 func _set_input_busy(busy: bool) -> void:
+	_present_btn.disabled = busy or _ev_ids.is_empty()
+	_ev_select.disabled = busy or _ev_ids.is_empty()
 	_send_btn.disabled = busy
 	_question_input.editable = not busy
 	if busy:
 		set_status("THINKING...")
+
+func begin_reply() -> int:
+	_awaiting_response = true
+	_request_seq += 1
+	_set_input_busy(true)
+	return _request_seq
 
 func _on_present_evidence() -> void:
 	if _npc_id == "" or _ev_ids.is_empty() or _awaiting_response:

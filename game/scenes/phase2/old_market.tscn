@@ -31,11 +31,11 @@ ssil_enabled = true
 ssil_intensity = 0.65
 glow_enabled = true
 glow_intensity = 0.25
-glow_bloom = 0.06
+glow_bloom = 0.025
 fog_enabled = true
 fog_light_color = Color(0.93, 0.85, 0.71, 1)
 fog_light_energy = 0.75
-fog_density = 0.0038
+fog_density = 0.0024
 fog_sky_affect = 0.35
 
 [node name="OldMarket" type="Node3D"]
@@ -47,10 +47,10 @@ environment = SubResource("Env")
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.669131, -0.436278, 0.601602, 0, 0.809017, 0.587785, -0.743145, -0.392905, 0.541338, 0, 22, 0)
 light_color = Color(1, 0.91, 0.76, 1)
-light_energy = 1.85
+light_energy = 1.60
 shadow_enabled = true
 shadow_bias = 0.03
-shadow_normal_bias = 1.2
+shadow_normal_bias = 0.88
 directional_shadow_max_distance = 140.0
 
 [node name="District" type="Node3D" parent="."]

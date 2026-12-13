@@ -109,7 +109,6 @@ func _ready() -> void:
 	_build_surrounding_city_backdrop()
 	_build_signboards()
 	_build_spatial_audio()
-	_build_reflection_probe()
 	_build_inspectables()
 	_build_mission_markers()
 	EXPANSION.build_all(self)
@@ -166,9 +165,10 @@ func _build_ground_and_street() -> void:
 	drain_water.position = Vector3(-4.35, 0.12, 0.0)
 	add_child(drain_water)
 
-	# Street boundary barriers (invisible) at Z = -47.5 and Z = +47.5 and side alleys
+	# South street boundary and two edge returns beside the Municipal Office corridor.
 	_add_box_collider(Vector3(0.0, 2.0, -47.5), Vector3(24.0, 4.0, 1.0))
-	_add_box_collider(Vector3(0.0, 2.0, 48.5), Vector3(28.0, 4.0, 1.0))
+	for side in [-1.0, 1.0]:
+		_add_box_collider(Vector3(side * 13.2, 2.0, 48.5), Vector3(2.0, 4.0, 1.0))
 
 func _build_west_buildings() -> void:
 	# Continuous 2-3 storey Indian street frontage on West side (X = -8.4), facing East (+X)
@@ -522,13 +522,6 @@ func _build_spatial_audio() -> void:
 		p.autoplay = true
 		add_child(p)
 
-func _build_reflection_probe() -> void:
-	var probe := ReflectionProbe.new()
-	probe.name = "StreetReflectionProbe"
-	probe.position = Vector3(0.0, 6.0, 0.0)
-	probe.size = Vector3(45.0, 24.0, 110.0)
-	probe.intensity = 0.55
-	add_child(probe)
 
 func _add_interactable(pos: Vector3, config: Dictionary) -> StaticBody3D:
 	var item := StaticBody3D.new()
@@ -567,16 +560,10 @@ func _build_inspectables() -> void:
 	var pipe_mat := StandardMaterial3D.new()
 	pipe_mat.albedo_color = Color(0.56, 0.54, 0.50)
 	pipe_mat.roughness = 0.88
-	for off_y in [0.42, 0.66]:
+	for off_y in [0.42, 0.73]:
 		var pipe := MeshInstance3D.new()
-		var cm := CylinderMesh.new()
-		cm.top_radius = 0.13
-		cm.bottom_radius = 0.13
-		cm.height = 1.6
-		cm.material = pipe_mat
-		pipe.mesh = cm
+		pipe.mesh = _field_pipe_mesh(pipe_mat)
 		pipe.position = Vector3(-7.4, off_y, 22.8)
-		pipe.rotation_degrees.x = 90.0
 		add_child(pipe)
 	_add_interactable(Vector3(-7.4, 0.55, 22.8), {
 		"interactable_id": "inspect_construction_materials",
@@ -620,6 +607,31 @@ func _build_inspectables() -> void:
 		"evidence_id": "historical_approval_record",
 		"collider_size": Vector3(0.42, 0.25, 0.36),
 	})
+
+func _field_pipe_mesh(material: Material) -> ArrayMesh:
+	var gauge_fixture := preload("res://scripts/investigation/pipe_gauge_fixture.gd")
+	var outer: float = gauge_fixture.SITE_DIAMETER_MM / 2000.0
+	var inner := outer * 0.76
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	surface.set_material(material)
+	for segment in range(32):
+		var a := TAU * float(segment) / 32.0
+		var b := TAU * float(segment + 1) / 32.0
+		var u := Vector3(cos(a), sin(a), 0.0)
+		var v := Vector3(cos(b), sin(b), 0.0)
+		var n := Vector3(0.0, 0.0, -0.8)
+		var f := Vector3(0.0, 0.0, 0.8)
+		_pipe_quad(surface, u * outer + n, u * outer + f, v * outer + f, v * outer + n)
+		_pipe_quad(surface, v * inner + n, v * inner + f, u * inner + f, u * inner + n)
+		_pipe_quad(surface, u * outer + f, u * inner + f, v * inner + f, v * outer + f)
+		_pipe_quad(surface, v * outer + n, v * inner + n, u * inner + n, u * outer + n)
+	surface.generate_normals()
+	return surface.commit()
+
+func _pipe_quad(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> void:
+	for point in [a, b, c, a, c, d]:
+		surface.add_vertex(point)
 
 func _box_prop(pos: Vector3, size: Vector3, mat: Material) -> void:
 	var m := BoxMesh.new()

@@ -37,8 +37,8 @@ var metal_dark_mat: StandardMaterial3D
 var _plaster_variants: Dictionary = {}
 
 func _init() -> void:
-	asphalt_mat = _make_pbr(ASPHALT_DIFF, ASPHALT_NOR, ASPHALT_ROUGH, Color(0.75, 0.75, 0.76), 0.35, 0.92, 0.35)
-	concrete_mat = _make_pbr(CONCRETE_DIFF, CONCRETE_NOR, CONCRETE_ROUGH, Color(0.88, 0.85, 0.80), 0.45, 0.90, 0.30)
+	asphalt_mat = _make_pbr(ASPHALT_DIFF, ASPHALT_NOR, ASPHALT_ROUGH, Color(0.75, 0.75, 0.76), 0.35, 0.97, 0.19)
+	concrete_mat = _make_pbr(CONCRETE_DIFF, CONCRETE_NOR, CONCRETE_ROUGH, Color(0.88, 0.85, 0.80), 0.45, 0.98, 0.18)
 	plaster_warm_mat = _make_pbr(PLASTER_WARM_DIFF, PLASTER_WARM_NOR, PLASTER_WARM_ROUGH, Color(0.95, 0.90, 0.80), 0.4, 0.92, 0.25)
 	plaster_ochre_mat = _make_pbr(PLASTER_WARM_DIFF, PLASTER_WARM_NOR, PLASTER_WARM_ROUGH, Color(0.94, 0.78, 0.52), 0.4, 0.92, 0.25)
 	plaster_teal_mat = _make_pbr(PLASTER_WEATH_DIFF, PLASTER_WEATH_NOR, PLASTER_WEATH_ROUGH, Color(0.76, 0.86, 0.84), 0.4, 0.90, 0.28)
@@ -67,6 +67,7 @@ func _make_pbr(diff: Texture2D, nor: Texture2D, rough: Texture2D, tint: Color, u
 	m.normal_texture = nor
 	m.normal_scale = nor_scale
 	m.roughness_texture = rough
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	m.roughness = rough_scale
 	m.uv1_triplanar = true
 	m.uv1_world_triplanar = true

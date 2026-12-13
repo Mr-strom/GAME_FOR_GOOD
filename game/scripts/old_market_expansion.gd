@@ -169,6 +169,30 @@ static func _build_area_c_municipal_interior(d: Node3D) -> void:
 	if ResourceLoader.exists("res://assets/phase4/ward04_map.png"):
 		d._mount_sign(load("res://assets/phase4/ward04_map.png"), Vector3(0.0, 2.45, 61.65), Vector3(0, 180, 0), Vector2(2.8, 2.1))
 
+	# Wooden chair rails, framed wayfinding and a service counter give the hall depth.
+	for x in [-1.1, 0.0, 1.1]:
+		for z in [53.5, 55.55]:
+			_wall_box(d, Vector3(x,.47,z), Vector3(.39,.08,.36), d.mats.wood_mat, false)
+			for leg_x in [-.14,.14]:
+				for leg_z in [-.13,.13]:
+					_wall_box(d, Vector3(x+leg_x,.36,z+leg_z), Vector3(.045,.24,.045), d.mats.wood_mat, false)
+			_wall_box(d, Vector3(x,.68,z+signf(z-54.5)*.16), Vector3(.35,.35,.052), d.mats.wood_mat, false)
+	_wall_box(d, Vector3(-5.4,.81,47.5), Vector3(2.1,1.08,.53), d.mats.wood_mat)
+	_wall_box(d, Vector3(-5.4,1.37,47.5), Vector3(2.28,.07,.62), d.mats.concrete_mat, false)
+	for x in [-8.0, 8.0]:
+		_wall_box(d, Vector3(x,1.12,44.05), Vector3(6.8,.15,.10), d.mats.wood_mat, false)
+		_wall_box(d, Vector3(x,2.78,44.05), Vector3(2.5,.48,.10), d.mats.wood_mat, false)
+		# Brass name lettering on the porch side, above the doorway wings.
+		var room_label := Label3D.new()
+		room_label.text = "RECORDS & REGISTRY" if x < 0.0 else "WARD ENGINEERING"
+		room_label.font_size = 40
+		room_label.pixel_size = .005
+		room_label.outline_size = 0
+		room_label.modulate = Color(.79,.69,.47)
+		room_label.rotation_degrees.y = 180
+		room_label.position = Vector3(x,2.78,43.98)
+		d.add_child(room_label)
+
 	# Warm interior lighting
 	for lp in [Vector3(0.0, 3.6, 48.0), Vector3(-8.0, 3.6, 56.0), Vector3(8.0, 3.6, 56.0), Vector3(0.0, 3.6, 56.0)]:
 		var l := OmniLight3D.new()

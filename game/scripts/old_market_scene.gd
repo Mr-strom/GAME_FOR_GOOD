@@ -184,20 +184,26 @@ func _on_npc_triggered(npc: CharacterBody3D) -> void:
 	voice_player.play_from_response(npc.npc_id, npc, resp)
 
 func _on_question_submitted(npc_id: String, text: String, req_seq: int) -> void:
+	voice_player.stop_voice()
+	conversation_ui.set_status("THINKING...")
 	var resp: Dictionary = await backend_adapter.submit_player_dialogue(npc_id, text)
 	if not conversation_ui.is_active_for(npc_id, req_seq):
 		return
 	var npc: CharacterBody3D = npc_manager.get_npc(npc_id)
 	var speaker: String = npc.display_name if npc else npc_id
-	conversation_ui.append_reply(speaker, String(resp.get("text", "")), req_seq)
+	conversation_ui.append_reply(speaker, String(resp.get("text", "No reply received. You can try again.")), req_seq)
 	if not voice_player.play_from_response(npc_id, npc, resp):
 		conversation_ui.set_status("LISTENING")
 
 func _on_evidence_presented(npc_id: String, evidence_id: String) -> void:
-	var resp: Dictionary = backend_adapter.present_evidence_to_npc(npc_id, evidence_id)
+	voice_player.stop_voice()
+	var request_seq: int = conversation_ui.begin_reply()
+	var resp: Dictionary = await backend_adapter.present_evidence_to_npc(npc_id, evidence_id)
+	if not conversation_ui.is_active_for(npc_id, request_seq):
+		return
 	var npc: CharacterBody3D = npc_manager.get_npc(npc_id)
 	var speaker: String = npc.display_name if npc else npc_id
-	conversation_ui.append_reply(speaker, String(resp.get("text", "")))
+	conversation_ui.append_reply(speaker, String(resp.get("text", "No reply received. You can try again.")), request_seq)
 	if not voice_player.play_from_response(npc_id, npc, resp):
 		conversation_ui.set_status("LISTENING")
 
@@ -213,12 +219,15 @@ func _on_voice_started(npc_id: String) -> void:
 		conversation_ui.set_status("SPEAKING")
 	var npc: CharacterBody3D = npc_manager.get_npc(npc_id)
 	if npc:
+		npc.set_voice_active(true)
 		npc.apply_action({"type": "talk"}, player)
 
 func _on_voice_finished(npc_id: String) -> void:
+	var npc: CharacterBody3D = npc_manager.get_npc(npc_id)
+	if npc:
+		npc.set_voice_active(false)
 	if conversation_ui.visible:
 		conversation_ui.set_status("LISTENING")
-		var npc: CharacterBody3D = npc_manager.get_npc(npc_id)
 		if npc:
 			npc.apply_action({"type": "listen"}, player)
 
@@ -247,6 +256,7 @@ func _on_collect_evidence(evidence_id: String) -> void:
 		return
 	if backend_adapter.report_evidence_discovered(evidence_id, entry):
 		journal_state.add_evidence(entry)
+		inspection_ui.acknowledge_collection()
 		_show_toast("Evidence Collected: %s" % String(entry.get("title", evidence_id)))
 
 func _on_location_discovered(location_id: String, label: String, hint_note: String) -> void:

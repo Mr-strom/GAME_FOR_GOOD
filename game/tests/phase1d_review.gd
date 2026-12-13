@@ -11,6 +11,9 @@ var recorded := false
 func _initialize() -> void:
 	if "--after" in OS.get_cmdline_user_args():
 		folder = "res://../docs/phase_1d/after/"
+	if "--current" in OS.get_cmdline_user_args():
+		folder = "res://.godot/overhaul_intro/"
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
 	run.call_deferred()
 
 func _process(delta: float) -> bool:
@@ -166,7 +169,13 @@ func run() -> void:
 	await views("1996")
 	await door()
 	await stage(6)
-	await capture("boundary")
+	if "--current" in OS.get_cmdline_user_args():
+		var market := phase.get_node_or_null("OldMarket")
+		assert(market != null and market.player.controls_enabled)
+		await wait(1.2)
+		await capture("market_arrival")
+	else:
+		await capture("boundary")
 	await record(1.0)
 	var seconds: float = measurements.reduce(func(total, value): return total + value, 0.0)
 	measurements.sort()

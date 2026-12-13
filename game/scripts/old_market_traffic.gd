@@ -1,5 +1,7 @@
 extends Node3D
 
+const BODY_COLORS := [Color(0.18, 0.27, 0.25), Color(0.21, 0.31, 0.19), Color(0.28, 0.23, 0.16)]
+
 ## Lightweight Phase 2B traffic loop for Old Market.
 ## Drives enclosed autorickshaws (with seated drivers) along the Indian left-hand lanes,
 ## with smooth turns, obstacle yielding, and positional 2-stroke engine audio.
@@ -36,13 +38,13 @@ func _spawn_rickshaw(idx: int, spec: Dictionary, loop: PackedVector3Array) -> vo
 	root.position = spec["pos"]
 
 	var body := RICKSHAW_GLB.instantiate() as Node3D
-	# Rotate so the rickshaw's front faces +Z in local space
-	body.rotation_degrees.y = 180.0
+	# The source single front wheel is at +Z, matching forward motion.
 	root.add_child(body)
+	_dress_body(body, BODY_COLORS[idx])
 
 	# Seated driver inside the cab
 	var driver := DRIVER_GLB.instantiate() as Node3D
-	driver.position = Vector3(0.0, 0.35, 0.25)
+	driver.position = Vector3(0.0, 0.38, 0.26)
 	driver.scale = Vector3.ONE * 0.85
 	var ap := driver.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if ap and ap.has_animation("Driving"):
@@ -78,6 +80,41 @@ func _spawn_rickshaw(idx: int, spec: Dictionary, loop: PackedVector3Array) -> vo
 		"speed": float(spec["speed"]),
 		"wheels": wheels,
 	})
+
+func _dress_body(body: Node3D, paint: Color) -> void:
+	for mesh in body.find_children("*", "MeshInstance3D", true, false):
+		var source := mesh.mesh.surface_get_material(0) as StandardMaterial3D
+		if not source:
+			continue
+		var material := source.duplicate() as StandardMaterial3D
+		match source.resource_name.to_lower():
+			"teal":
+				material.albedo_color = paint
+				material.roughness = 0.44
+				material.metallic = 0.28
+			"saffron":
+				material.albedo_color = Color(0.72, 0.55, 0.18)
+				material.roughness = 0.88
+			"steel":
+				material.albedo_color = Color(0.30, 0.32, 0.30)
+				material.metallic = 0.54
+				material.roughness = 0.54
+		mesh.set_surface_override_material(0, material)
+	_marker_light(body, Vector3(0.03, 0.83, 0.98), Vector3(.18,.12,.045), Color(.78,.72,.58))
+	for x in [-0.44, 0.44]:
+		_marker_light(body, Vector3(x, .67, -.99), Vector3(.12,.08,.04), Color(.46,.053,.034))
+
+func _marker_light(parent: Node3D, location: Vector3, size: Vector3, color: Color) -> void:
+	var marker := MeshInstance3D.new()
+	var lens := BoxMesh.new()
+	lens.size = size
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = .27
+	lens.material = material
+	marker.mesh = lens
+	marker.position = location
+	parent.add_child(marker)
 
 func _physics_process(delta: float) -> void:
 	for v in _vehicles:
@@ -118,4 +155,4 @@ func _physics_process(delta: float) -> void:
 			node.position += dir * spd * delta
 			node.rotation.y = lerp_angle(node.rotation.y, atan2(dir.x, dir.z), 4.5 * delta)
 			for w: Node3D in v["wheels"]:
-				w.rotation.x += spd * delta * 2.5
+				w.rotation.x += spd * delta * 3.33

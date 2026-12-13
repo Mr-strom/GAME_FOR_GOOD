@@ -111,7 +111,20 @@ func _test_old_market_real_input() -> bool:
 			var ic := market.get_node("InteractionController")
 			print("REG_3C_MISS at ", pos, " locked=", ic.interaction_locked, " ctrl=", player.controls_enabled, " conv=", conv_ui.visible, " target=", ic._current_target, " collider=", ic._ray.get_collider())
 			return false
-		insp_ui._on_collect()
+		if insp_ui._gauge.visible:
+			insp_ui._on_collect()
+			if market.journal_state.has_evidence("construction_material_sample"):
+				return false
+			await _tap_key(KEY_HOME)
+			for _step in range(40):
+				await _tap_key(KEY_RIGHT)
+			await _tap_key(KEY_TAB)
+			await _tap_key(KEY_ENTER)
+			if not insp_ui._reading_recorded:
+				return false
+			await _tap_key(KEY_ENTER)
+		else:
+			insp_ui._on_collect()
 		await _wait_frames(2)
 		await _tap_key(KEY_ESCAPE)
 		return (not insp_ui.visible) and player.controls_enabled

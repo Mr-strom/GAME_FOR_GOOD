@@ -4,6 +4,8 @@ extends CharacterBody3D
 ## Uses Quaternius UAL1_Standard.glb (CC0) with AnimationPlayer blending,
 ## clothing/accessory variations, waypoint walking, and explicit backend action hooks.
 
+const STORY_CLOTHES := preload("res://scripts/story_clothes.gd")
+const STORY_HEAD := preload("res://scripts/story_head.gd")
 const CHARACTER_GLB := preload("res://assets/characters/UAL1_Standard.glb")
 
 @export var npc_id := ""
@@ -34,6 +36,13 @@ var _anim: AnimationPlayer
 var _rng := RandomNumberGenerator.new()
 var _player_ref: Node3D = null
 var _bark_timer := 0.0
+var _story_face: Node3D
+var _eyes: Array[Node3D] = []
+var _lower_lip: Node3D
+var _lip_rest := 0.0
+var _voice_active := false
+var _blink_clock := 2.0
+var _face_clock := 0.0
 
 func setup(config: Dictionary) -> void:
 	npc_id = config.get("npc_id", "npc")
@@ -116,7 +125,37 @@ func _build_visual(config: Dictionary) -> void:
 	if ico:
 		ico.hide()
 
-	_attach_accessories(config)
+	_story_face = STORY_HEAD.attach(_model, npc_id)
+	if not _story_face:
+		_attach_accessories(config)
+		return
+	STORY_CLOTHES.add_to(_model, main_color.darkened(.12), npc_id == "fatima_sheikh")
+	for object_name in ["BlinkEyeL", "BlinkEyeR"]:
+		var eye := _story_face.find_child(object_name, true, false) as Node3D
+		if eye:
+			_eyes.append(eye)
+	_lower_lip = _story_face.find_child("LowerLip", true, false) as Node3D
+	if _lower_lip:
+		_lip_rest = _lower_lip.position.y
+
+func set_voice_active(active: bool) -> void:
+	_voice_active = active
+
+func _update_face(delta: float) -> void:
+	if not _story_face or not _player_ref or global_position.distance_squared_to(_player_ref.global_position) > 100.0:
+		return
+	_face_clock += delta
+	_blink_clock -= delta
+	if _blink_clock < 0.0:
+		_blink_clock = _rng.randf_range(2.8, 5.8)
+	var opening := 1.0
+	if _blink_clock < 0.18:
+		opening = maxf(0.10, absf(_blink_clock - 0.09) / 0.09)
+	for eye in _eyes:
+		eye.scale.y = opening
+	if _lower_lip:
+		var drop := (0.5 + 0.5 * sin(_face_clock * 31.0)) * 0.003 if _voice_active else 0.0
+		_lower_lip.position.y = _lip_rest - drop
 
 func _attach_accessories(config: Dictionary) -> void:
 	var skel := _model.find_child("Skeleton3D", true, false) as Skeleton3D
@@ -176,6 +215,8 @@ func _physics_process(delta: float) -> void:
 	if _anim and _player_ref and is_instance_valid(_player_ref):
 		var d_sq := global_position.distance_squared_to(_player_ref.global_position)
 		_anim.active = d_sq < 1156.0 # 34m active radius
+
+	_update_face(delta)
 
 	if _bark_timer > 0.0:
 		_bark_timer -= delta
