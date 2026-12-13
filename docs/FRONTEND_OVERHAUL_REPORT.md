@@ -47,12 +47,13 @@ Run from the CityOfEchoes directory. Resolve godot to the installed Godot 4.7.2 
 
 | Arguments after the Godot executable | Observed result |
 | --- | --- |
-| --path game --resolution 1280x720 --script tests/phase1d_review.gd -- --current | Equivalent local harness run completed both bedroom doors, actual cinematic endings, CHRONICLE and arrival in Old Market. |
+| --path game --resolution 1280x720 --script tests/phase1d_review.gd -- --current | The local capture harness completed both bedroom doors, actual cinematic endings, CHRONICLE and arrival in Old Market. The committed variant also passed with --skip, including both stage transitions. |
 | --path game --resolution 1280x720 --script tests/phase3c_regression.gd | All five items, three missions, ruling and Phase 1 handoff passed. Supports physical W, E, F8, J/Tab, Esc and keyboard gauge alignment. |
 | --path game --resolution 1280x720 --script tests/phase3b_validate.gd | Normal and alternate evidence order passed. |
 | --path game --resolution 1280x720 --script tests/phase4_world_validate.gd | 26 NPCs playing animations, all eight environment captures created. |
 | --path game --resolution 1920x1080 --script tests/phase4b_validate.gd | All interaction, voice playback, delayed question, error-response and journal checks passed. |
 | --path game --resolution 1280x720 --script tests/frontend_overhaul_validate.gd -- --captures --record | Physical office walk, four attached faces, mouse blueprint zoom, Esc return, ruling guards and 2026 fixtures passed. |
+| --path game --resolution 1280x720 --script tests/frontend_evidence_async.gd | Delayed evidence adapter fixture confirmed duplicate blocked, stale reply ignored after reopen and movement restored on close. |
 
 ### Performance
 
