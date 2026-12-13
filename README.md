@@ -151,3 +151,7 @@ See [licenses/ATTRIBUTIONS.md](licenses/ATTRIBUTIONS.md) and [docs/ASSET_MANIFES
 - **Quaternius Universal Animation Library** (`game/assets/characters/UAL1_Standard.glb`): **CC0 1.0 Universal**.
 - **Project-Authored Assets:** Blender room/furniture models, procedural textures, Godot scripts/scenes, and synthesized SFX.
 - **Unverified / Temporary Media Notice:** The pre-rendered AI-generated cinematic clips and temporary Microsoft Zira Desktop TTS voice tracks have **unverified redistribution terms**; keep this repository **private** until usage rights and competition redistribution requirements are confirmed.
+
+## Cinematic frontend overhaul
+
+Press **F5** for the full game. Use the field caliper at the construction samples and **Read close** on documents in Old Market. Open ward04_2026_preview.tscn and press **F6** for the separate drainage visual demo. See [the frontend overhaul report](docs/FRONTEND_OVERHAUL_REPORT.md).

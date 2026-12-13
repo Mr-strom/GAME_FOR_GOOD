@@ -268,3 +268,7 @@ Any AI coding agent continuing work on **City of Echoes** should:
 8. Make focused, modular changes.
 9. Run Godot Forward+ validation and visually inspect rendered screenshots after changes.
 10. Update `PROJECT_CONTEXT.md`, `CHANGELOG.md`, and `docs/` after significant milestones.
+
+## Latest frontend milestone
+
+Experience Upgrades C + D add original story character heads, torso garments, pipe measurement, document magnification, municipal corridor repair, dialogue and voice handling fixes, and a separate 2026 drainage preview. The 1996 investigation still runs with the Upgrade B standalone mock. See [overhaul report](docs/FRONTEND_OVERHAUL_REPORT.md) and [integration handoff](docs/FRONTEND_OVERHAUL_HANDOFF.md).

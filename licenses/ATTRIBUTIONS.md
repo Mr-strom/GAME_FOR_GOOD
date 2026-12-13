@@ -27,3 +27,7 @@ No new third-party asset license is asserted. A Poly Haven download attempt fail
 ## Experience Upgrade B — Temporary Local TTS Voice Clips (13 December 2026)
 
 Eleven temporary WAV clips (`game/assets/phase4b/voices/*.wav`) were synthesized locally via Windows SAPI (`Microsoft Heera - English (India)`, `Microsoft Ravi - English (India)`, `Microsoft David`) using `production/editing_project/generate_phase4b_voices.ps1`. Like the earlier Microsoft Zira narration, these recordings are **temporary** development assets; no claim of public redistribution permission is made, and they must be cleared or replaced before public release.
+
+## Cinematic frontend overhaul
+
+The four head meshes, woven torso geometry and new scenery details were authored for this project. The head mounts reuse the existing Quaternius CC0 skeleton and body, and the rickshaw still uses the credited CC0 Indian Bazaar asset. No MakeHuman or other new external mesh was redistributed. The temporary Windows voices retain the existing clearance requirement.

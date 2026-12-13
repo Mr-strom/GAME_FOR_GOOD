@@ -4,6 +4,13 @@ Chronological record of milestones for **Who's Gonna Be the Next? — City of Ec
 
 ---
 
+## Experience Upgrades C + D — frontend overhaul
+
+- Added four original story NPC heads, blink and voice-driven mouth cues, continuous torso garments, field caliper, and document zoom with drag.
+- Restored access to the municipal hall, corrected rickshaw orientation, and tuned street/interior presentation.
+- Fixed early and incorrectly unlocked mock rulings, safeguarded delayed evidence replies, and removed the probe responsible for the shutdown texture warnings.
+- Added a separate 2026 drainage-state demo. Existing introductions, missions and adapter interfaces remain in place. See [the report](docs/FRONTEND_OVERHAUL_REPORT.md).
+
 ## Experience Upgrade B — NPC Interaction, Voice & Human Behavior Polish (13 December 2026)
 
 - **Features Added:**

@@ -39,3 +39,7 @@ Following **Stable Foundation V1 (`v0.4.0-stable`)**, development splits into tw
 2. **Optional Side Missions & Community Tasks:** Small neighborhood tasks (e.g., helping a shopkeeper or checking the public tap) that enrich Chandrapur's civic life.
 3. **Selective Map Expansion & Accessible Interiors:** Open 1–2 key interiors (e.g., full Municipal Records Room, Tea Stall interior seating, or a narrow side lane) without turning the prototype into a sprawling open world.
 4. **Character & Material Fidelity Upgrade:** Replace stylized CC0 `UAL1_Standard.glb` meshes with more realistic South Asian 1996 civilian attire, facial expressiveness, and higher-detail street clutter.
+
+## Frontend C + D progress
+
+The 1996 district now includes caliper measurement, document magnification, the repaired office corridor and original story head meshes. A separate walkable 2026 visual demo illustrates drainage conditions. Next integration work is connecting confirmed outcomes, authoritative evidence and live dialogue. Full-body character art, better voices, water/waste interactions and a wider art pass remain candidates. See the [handoff](FRONTEND_OVERHAUL_HANDOFF.md).

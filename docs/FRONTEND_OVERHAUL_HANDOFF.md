@@ -1,0 +1,9 @@
+# Frontend integration handoff
+
+- The contract document and base adapter signatures, stable NPC/evidence/mission/decision/interactable IDs and existing completion payload remain compatible with Upgrade B. The standalone Old Market scene still constructs its mock adapter.
+- The pipe gauge is a presentation step before the existing construction_material_sample pickup. Its 300 mm reading is the existing standalone fixture. The ordinary evidence request and collection payload are unchanged. If live observations need a value, source and validity from the authoritative system, map that explicitly at integration time. There is no new transport or implicit conversion.
+- Document magnification is a client display control. It does not grant evidence.
+- Question and evidence responses are discarded after their conversation token expires. Evidence playback uses the actual returned audio_path or audio_stream. If neither exists, the response can display text only. A rejected pickup does not mark the UI as collected.
+- The standalone 2026 preview exposes apply_confirmed_visual_state(state). It accepts a presentation-only drainage_visual field with backed_up or cleared. It rejects unknown states. Accepted confirmed state disables the demo key overrides for that scene instance. This helper is a local presentation interface, not a proposed server protocol. The backend developer can supply the mapping later.
+- The mock guards premature rulings and a rejected petition. Production logic, financial state, evidence validity, outcome generation and ending selection are the Python integration's responsibilities.
+- The four story character models used by these scenes are visual children of the existing NPC roots. Existing action APIs, collision bodies and NPC movement are the same. The broad world tests position cameras and do not prove all routes are clear.

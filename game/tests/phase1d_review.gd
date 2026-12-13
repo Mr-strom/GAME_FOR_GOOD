@@ -170,7 +170,7 @@ func run() -> void:
 	await door()
 	await stage(6)
 	if "--current" in OS.get_cmdline_user_args():
-		var market := phase.get_node_or_null("OldMarket")
+		var market: Node = phase.get_node_or_null("OldMarket")
 		assert(market != null and market.player.controls_enabled)
 		await wait(1.2)
 		await capture("market_arrival")

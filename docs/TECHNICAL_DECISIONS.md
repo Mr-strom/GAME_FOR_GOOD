@@ -80,3 +80,10 @@ The WASD and E bindings accept any keyboard device. The editor-generated device-
 - **Tiered social interactions**: `npc_manager.gd` classifies all 26 NPCs into `story` (full dialogue, evidence presentation, voice), `community` (rumors & organic `location_discovered` hints without false mission evidence), and `pedestrian` (non-blocking `AmbientBark` without locking movement).
 - **Async dialogue safety**: `conversation_ui.gd` tracks `_awaiting_response` and `_request_seq` so delayed or failed backend responses cannot duplicate submissions or overwrite a closed/switched conversation.
 - **Distant-NPC animation throttling**: `npc_character.gd` disables `_anim.active` beyond `34 m` from the player, raising populated district frame rate to `77.4` avg FPS (`40.0` min FPS) in `phase4b_validate.gd`.
+
+## Cinematic frontend overhaul
+
+- Preserve UAL1 skin bindings and use bone-attached visual heads. Four local meshes replace head triangles for story characters only. Keep face updates local to ten metres.
+- Field caliper and document manipulation reuse InspectionUI. Collection stays on the established adapter path.
+- Keep confirmed 2026 visual state separate from mock demo controls. No ruling-to-state mapping is implemented in Godot.
+- Use the existing conversation sequence guard for evidence requests. Remove the oversized street probe after a rendered A/B test isolated the seven leaked textures.

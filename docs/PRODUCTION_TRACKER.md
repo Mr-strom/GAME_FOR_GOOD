@@ -140,3 +140,7 @@ Implemented on branch `feature/experience-upgrade-b-interaction`:
 - Added `NpcVoicePlayer` (`AudioStreamPlayer3D`) and 11 temporary local Windows TTS `.wav` clips (`Microsoft Heera`, `Microsoft Ravi`, `Microsoft David`) in `game/assets/phase4b/voices/`.
 - Added dynamic contextual suggested questions, Tier 2 organic location discovery (`discovered_locations` in `JournalUI`), Tier 3 non-blocking `AmbientBark` greetings, smooth facing + `"listen"`/`"bark"` reactions, and 34 m distant-NPC animation throttling.
 - **QA**: `phase4b_validate.gd` (`ALL_OK=true`, `exit 0`, 77.4 avg FPS, 5 captures in `docs/phase_4b/`) and `phase3c_regression.gd` (`old_market_input=true phase1_f5=true`, `exit 0`) both passed with zero script errors.
+
+## Experience Upgrade C + D
+
+Original story head models and torso garments, interactive caliper and document magnification, office route and furnishing improvements, voice/async fixes, vehicle presentation, and a standalone 2026 drainage preview are implemented. The cinematic masters and prior review captures remain available. [Evidence and testing](FRONTEND_OVERHAUL_REPORT.md).
