@@ -2,7 +2,7 @@
 
 An AAA-inspired first-person 3D cinematic narrative game prototype set in **Chandrapur**, a fictional Indian city. A municipal historical records archivist uses an experimental AI system, **CHRONICLE**, to trace the city's 2026 urban crises back to decisions made in 1996.
 
-> **Current playtest build** runs from the 2026 bedroom through Old Market and the three-mission Ward 04 investigation to a local ruling. The final quality branch adds a walk-in kirana, hands-on inspection tools, upgraded story characters, and a separate 2026 appearance preview. [Current build and verification](docs/FINAL_GAME_QUALITY_REPORT.md).
+> **Frontend Release Candidate V1** is prepared on feature/final-game-quality as v0.5.0-frontend-rc1. Major frontend feature work is frozen. The complete offline playtest runs from the 2026 bedroom to a 1996 municipal ruling using the mock adapter. The separate 2026 preview shows presentation fixtures. [Backend integration handoff](docs/FRONTEND_OVERHAUL_HANDOFF.md) · [Validation and release status](docs/FINAL_GAME_QUALITY_REPORT.md).
 
 - **[PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)** — Full project vision, storyline, and development journey.
 - **[CHANGELOG.md](CHANGELOG.md)** — Development progress and milestone history.
@@ -19,7 +19,7 @@ An AAA-inspired first-person 3D cinematic narrative game prototype set in **Chan
 
 ---
 
-## Implemented Features (Through Phase 2A)
+## Frontend development milestones
 
 - **Phase 1A — 2026 Bedroom & Controls:** First-person `CharacterBody3D` movement, mouse look, raycast interaction, hinged entrance door, and 6-second wake-up camera handoff.
 - **Phase 1B — Environment & Atmosphere:** Blender-authored furniture (`room_2026_furniture.glb`), PBR plaster/timber/tile surfaces, cool rainy window shader, warm desk practical, and spatial audio (monsoon rain, ceiling fan, CRT hiss, door creak).
@@ -86,6 +86,10 @@ CityOfEchoes/
 git lfs install
 git clone https://github.com/Mr-strom/GAME_FOR_GOOD.git
 cd GAME_FOR_GOOD
+# After the release candidate is published
+git fetch origin --tags
+git switch --create frontend-rc1 v0.5.0-frontend-rc1
+git lfs pull
 ```
 
 **Option A — Godot Editor:**

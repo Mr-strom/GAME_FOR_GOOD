@@ -149,3 +149,10 @@ Original story head models and torso garments, interactive caliper and document 
 ## Final game quality pass
 
 The walk-in kirana, physical field fixtures, story character clothes, moving rickshaw models and standalone 2026 presentation variants are on the final game quality branch. The rendered intro and three-mission ruling regression passed in separate tests. Full manual route, Intel-platform testing and live consequence simulation remain pending. [Current tests and captures](FINAL_GAME_QUALITY_REPORT.md).
+
+## Frontend Release Candidate V1
+
+- Major frontend feature work is frozen on feature/final-game-quality. The local checkpoint v0.5.0-frontend-rc1 preserves Stable Foundation V1 and main.
+- The introduction, Old Market investigation, voice presentation, physical evidence activities, mock ruling and separate 2026 preview define the integration scope.
+- Next milestones are the live Python/OpenVINO bridge, authoritative missions and evidence, simulation consequences, reconstructed 2026 and endings, performance and bug fixes, then Windows packaging and submission.
+- Track public publication, asset clearance and Intel validation separately. See [frontend integration handoff](FRONTEND_OVERHAUL_HANDOFF.md) and [release checks](FINAL_GAME_QUALITY_REPORT.md).

@@ -1,8 +1,14 @@
 # PROJECT CONTEXT — WHO'S GONNA BE THE NEXT? — CITY OF ECHOES
 
-This document is the living source of truth for **City of Echoes**. It is written so that any teammate or future AI coding agent can understand what we are building, why we are building it, what has been achieved through **Phase 2B**, and how to continue development without needing access to prior conversations.
+This document is the living source of truth for **City of Echoes**. It is written so that any teammate or future AI coding agent can understand what we are building, why we are building it, what has been achieved through **Frontend Release Candidate V1**, and where backend integration begins.
 
 ---
+
+## Frontend Release Candidate V1
+
+The candidate on feature/final-game-quality preserves Stable Foundation V1, the expanded Old Market district, the cinematic introduction and three playable Ward 04 missions. It includes character-specific conversation presentation, voice playback, hands-on field tools, municipal records, a local ruling and a standalone 2026 appearance preview.
+
+Major independent frontend feature work is frozen. The remaining development order is live Python/OpenVINO integration, authoritative mission and evidence state, simulation-driven consequences, reconstructed 2026 and endings, bug fixes and performance, then Windows packaging and submission. The mock remains available for offline frontend validation. See the [integration handoff](docs/FRONTEND_OVERHAUL_HANDOFF.md) and [release validation](docs/FINAL_GAME_QUALITY_REPORT.md).
 
 ## A. Project Identity
 

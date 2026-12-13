@@ -4,6 +4,12 @@ Chronological record of milestones for **Who's Gonna Be the Next? — City of Ec
 
 ---
 
+## Frontend Release Candidate V1 (v0.5.0-frontend-rc1)
+
+- Freezes major frontend work on feature/final-game-quality. The candidate descends from Stable Foundation V1 and includes Old Market, story NPC presentation, both cinematics, physical investigation and the road-to-pavement collision fixes.
+- Documents adapter call sites, stable identifiers, the standalone 2026 preview and the remaining backend mappings.
+- Records resource integrity, media rights items and the consolidated playtest in the [quality report](docs/FINAL_GAME_QUALITY_REPORT.md).
+
 ## Experience Upgrades C + D — frontend overhaul
 
 - Added four original story NPC heads, blink and voice-driven mouth cues, continuous torso garments, field caliper, and document zoom with drag.

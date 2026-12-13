@@ -100,7 +100,7 @@ func run() -> void:
 	await create_timer(.62).timeout
 	await tap(KEY_E)
 	await collect("historical_approval_record")
-	if not await walk_path([Vector2(.2,37.05),Vector2(-2.90,34.50),Vector2(-3.87,21.65)]):
+	if not await walk_path([Vector2(.2,37.05),Vector2(-2.90,34.50),Vector2(-2.85,26.50),Vector2(-3.87,21.65)]):
 		finish()
 		return
 	var contractor: CharacterBody3D = market.npc_manager.get_npc("bhalerao")
