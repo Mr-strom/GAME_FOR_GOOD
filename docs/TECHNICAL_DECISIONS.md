@@ -87,3 +87,8 @@ The WASD and E bindings accept any keyboard device. The editor-generated device-
 - Field caliper and document manipulation reuse InspectionUI. Collection stays on the established adapter path.
 - Keep confirmed 2026 visual state separate from mock demo controls. No ruling-to-state mapping is implemented in Godot.
 - Use the existing conversation sequence guard for evidence requests. Remove the oversized street probe after a rendered A/B test isolated the seven leaked textures.
+
+
+## Final game quality pass
+
+Physical fixture state belongs to Ward04Tools. Only the existing interaction and collection path sends evidence to the adapter. A local valve preview affects only scenery and sound. The separate 2026 presentation scene accepts explicit confirmed appearance values and locks demo controls once applied. Character meshes keep the existing UAL1 skin and animation setup. Cinematics and Phase 1 transitions retain the previously validated resources and wiring.

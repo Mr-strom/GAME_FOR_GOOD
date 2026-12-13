@@ -182,3 +182,8 @@ Chronological record of milestones for **Who's Gonna Be the Next? — City of Ec
 - **Features Added:**
   - Initial 2026 bedroom shell (`4.2 × 4.5 × 2.85 m`), `CharacterBody3D` first-person movement (`1.9 m/s`), mouse look, 6-second wake-up camera tween, and hinged entrance door emitting `opening_cinematic_requested`.
 - **Testing Results:** Forward+ runtime verified on Radeon RX 6700S (movement, bed collision, door prompts, fade-to-black signal).
+
+
+## Final game quality pass
+
+Added a walk-in kirana, physical Ward 04 engineering and records fixtures, Blender-built rickshaws, new story-character meshes and a separate two-state 2026 appearance demo. Fixed a movement blocker at the roadside curb. [Verification and captures](docs/FINAL_GAME_QUALITY_REPORT.md).

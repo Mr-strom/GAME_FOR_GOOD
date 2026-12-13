@@ -2,7 +2,7 @@
 
 An AAA-inspired first-person 3D cinematic narrative game prototype set in **Chandrapur**, a fictional Indian city. A municipal historical records archivist uses an experimental AI system, **CHRONICLE**, to trace the city's 2026 urban crises back to decisions made in 1996.
 
-> **Project Status:** **Stable Foundation V1 (`v0.4.0-stable`)** — Playable prototype through **Phase 3C** (approved Phase 1D 2026 → 1996 introduction, living 1996 Old Market district, physical inspection, investigation journal, 3 interconnected missions, and final Ward 04 ruling using a replaceable mock backend). Live Python/Intel OpenVINO AI, voice audio, deterministic 2026 simulation, and experience upgrades are **planned** for the next parallel tracks.
+> **Current playtest build** runs from the 2026 bedroom through Old Market and the three-mission Ward 04 investigation to a local ruling. The final quality branch adds a walk-in kirana, hands-on inspection tools, upgraded story characters, and a separate 2026 appearance preview. [Current build and verification](docs/FINAL_GAME_QUALITY_REPORT.md).
 
 - **[PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)** — Full project vision, storyline, and development journey.
 - **[CHANGELOG.md](CHANGELOG.md)** — Development progress and milestone history.

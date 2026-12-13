@@ -144,3 +144,8 @@ Implemented on branch `feature/experience-upgrade-b-interaction`:
 ## Experience Upgrade C + D
 
 Original story head models and torso garments, interactive caliper and document magnification, office route and furnishing improvements, voice/async fixes, vehicle presentation, and a standalone 2026 drainage preview are implemented. The cinematic masters and prior review captures remain available. [Evidence and testing](FRONTEND_OVERHAUL_REPORT.md).
+
+
+## Final game quality pass
+
+The walk-in kirana, physical field fixtures, story character clothes, moving rickshaw models and standalone 2026 presentation variants are on the final game quality branch. The rendered intro and three-mission ruling regression passed in separate tests. Full manual route, Intel-platform testing and live consequence simulation remain pending. [Current tests and captures](FINAL_GAME_QUALITY_REPORT.md).

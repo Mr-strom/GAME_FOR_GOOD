@@ -31,3 +31,8 @@ Eleven temporary WAV clips (`game/assets/phase4b/voices/*.wav`) were synthesized
 ## Cinematic frontend overhaul
 
 The four head meshes, woven torso geometry and new scenery details were authored for this project. The head mounts reuse the existing Quaternius CC0 skeleton and body, and the rickshaw still uses the credited CC0 Indian Bazaar asset. No MakeHuman or other new external mesh was redistributed. The temporary Windows voices retain the existing clearance requirement.
+
+
+## Final game quality pass
+
+The ten new GLBs and project-generated foley use the generators in production/editing_project. The geometry incorporates previously credited CC0 Poly Haven texture inputs where indicated by the build script. The new story bodies use the previously credited CC0 Quaternius rig. The teak colour map was created for this project with ImageGen. Confirm applicable generation terms before distributing the map. Existing cinematic provenance and temporary Windows voice clearance requirements continue to apply.

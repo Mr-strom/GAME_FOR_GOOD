@@ -109,3 +109,15 @@ No external scan, professional voice, clean authorized Gemini export or new stoc
 | Story clothes, pipe rims, gauge drawing, office furnishings, vehicle lenses and 2026 water visuals | Original geometry and drawing code | Runtime presentation |
 | auto_rickshaw.glb, Old Market architecture and PBR textures | Existing CC0 Indian Bazaar and Poly Haven assets recorded above | Refinished surfaces and reused geometry |
 | phase4b/voices/*.wav | Existing temporary Windows TTS | Voice for associated scripted mock lines |
+
+
+## Final game quality assets
+
+| Asset | Source | Intended use and status |
+| --- | --- | --- |
+| kirana_shop.glb, kirana_door.glb, records_cabinet.glb, records_drawer.glb | Project Blender generator using recorded CC0 texture inputs and project teak | Imported, shop interior and evidence cabinet |
+| drain_grate.glb, valve_handwheel.glb, inspection_spanner.glb, caliper_beam.glb, caliper_slide.glb | Project Blender generator | Imported and wired to physical interactions |
+| chandrapur_rickshaw.glb | Project Blender generator | Imported, three moving vehicles |
+| teak_albedo.jpg | Original ImageGen colour map generated for the project | Used in authored GLBs, verify applicable generation terms before distribution |
+| drawer_roll.wav, latch.wav, metal_lift.wav, step_stone.wav, step_wood.wav | Project Python synthesis using no third-party samples | Imported spatial fixture and movement cues |
+| ward04_story_body.gd geometry | Original skinned geometry using the recorded CC0 Quaternius rig | Four story character meshes, uses existing temporary voice assets |

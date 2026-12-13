@@ -35,3 +35,13 @@
 - [ ] Replace temporary speech and verify media distribution terms.
 - [ ] Acquire higher-fidelity scanned/custom hero assets for further realism.
 - [ ] Conduct headphone listening and subjective manual movement review.
+
+
+## Current branch recheck
+
+- [x] Rendered both wake-ups and opened both doors on the continuous Phase 1 scene.
+- [x] Started both cinematics, used both held skips, and selected REBUILD CHANDRAPUR with the mouse.
+- [x] Reached the playable Old Market after the 1996 door.
+- [x] Full-duration playback ended naturally for both cinematics on the latest branch.
+- [ ] Manual audio review.
+- [ ] Demonstration-platform Intel validation.

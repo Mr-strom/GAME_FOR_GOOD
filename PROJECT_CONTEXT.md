@@ -65,7 +65,7 @@ When someone launches the game today (`phase1.tscn` via **F5**), the playable ex
 10. While exploring, the player sees **20 animated NPCs** (pedestrians walking loops, vendors at the tea stall and vegetable market, construction workers, and named story characters), **3 moving autorickshaws** with seated drivers in left-hand lanes, Marathi/English 1996 shop signboards, rising tea-stall steam, rotating shop fans, swaying trees, circling birds, and localized spatial street audio.
 11. Approaching named characters or vendors shows `[E] Talk to <Name>` and plays **temporary scripted greeting lines** (e.g., Fatima Sheikh pointing out choked Ward 04 drains).
 
-**Where the playable experience currently ends:** The player can freely walk and explore Old Market, inspect all prepared mission locations, and trigger temporary scripted NPC greetings. Actual evidence collection, mission progression, OpenVINO dialogue, and returning to 2026 are not yet implemented.
+**Where the current playtest ends.** The player follows three linked Ward 04 missions, collects five evidence items, and submits a municipal ruling. Story NPC responses and progression run locally through the Godot mock adapter. A separate 2026 appearance preview can be launched from the editor. Live OpenVINO responses and consequence-driven return to 2026 remain pending. [Current build and verification](docs/FINAL_GAME_QUALITY_REPORT.md).
 
 ---
 
