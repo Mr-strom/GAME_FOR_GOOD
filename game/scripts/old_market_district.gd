@@ -135,6 +135,19 @@ func _add_box_collider(pos: Vector3, size: Vector3, rot_y_deg: float = 0.0) -> v
 	cs.rotation_degrees.y = rot_y_deg
 	_colliders.add_child(cs)
 
+func _add_ground_slope(low: Vector3, high: Vector3, half_width: Vector3) -> void:
+	var points := PackedVector3Array()
+	for edge in [-half_width, half_width]:
+		points.append(low + edge)
+		points.append(high + edge)
+		points.append(Vector3(low.x, low.y - 0.05, low.z) + edge)
+		points.append(Vector3(high.x, low.y - 0.05, high.z) + edge)
+	var shape := ConvexPolygonShape3D.new()
+	shape.points = points
+	var collision := CollisionShape3D.new()
+	collision.shape = shape
+	_colliders.add_child(collision)
+
 func _build_ground_and_street() -> void:
 	# Main 96m street from Z = -46 to +46 (step 4m)
 	for z_idx in range(-12, 12):
@@ -152,20 +165,9 @@ func _build_ground_and_street() -> void:
 	_add_box_collider(Vector3(-5.5, 0.135, 0.0), Vector3(2.8, 0.27, 102.0))
 	_add_box_collider(Vector3(5.5, 0.135, 0.0), Vector3(2.8, 0.27, 102.0))
 
-	# Sloped collision joins the road and pavement across the visible curb.
+	# Sloped collision joins the road and pavement across the visible curbs.
 	for side in [-1.0, 1.0]:
-		var points := PackedVector3Array()
-		for z in [-49.0, 49.0]:
-			points.append(Vector3(side * 3.70, 0.08, z))
-			points.append(Vector3(side * 3.70, 0.13, z))
-			points.append(Vector3(side * 4.10, 0.27, z))
-			points.append(Vector3(side * 4.10, 0.08, z))
-		var curb := ConvexPolygonShape3D.new()
-		curb.points = points
-		var collision := CollisionShape3D.new()
-		collision.name = "WestCurbSlope" if side < 0.0 else "EastCurbSlope"
-		collision.shape = curb
-		_colliders.add_child(collision)
+		_add_ground_slope(Vector3(side * 3.70, 0.13, 0.0), Vector3(side * 4.10, 0.27, 0.0), Vector3(0.0, 0.0, 49.0))
 
 	# Subtle water ribbon inside the West open roadside drainage channel
 	var drain_mesh := BoxMesh.new()
@@ -398,6 +400,7 @@ func _build_municipal_office() -> void:
 		for z in [36.0, 40.0, 44.0]:
 			_spawn("stone_paving", Vector3(x, 0.0, z), 0.0, Vector3.ONE, Color.WHITE, "pavement")
 	_add_box_collider(Vector3(0.0, 0.135, 40.0), Vector3(16.0, 0.27, 12.0))
+	_add_ground_slope(Vector3(0.0, 0.13, 33.6), Vector3(0.0, 0.27, 34.0), Vector3(4.1, 0.0, 0.0))
 
 	var civic_cream := Color(0.96, 0.92, 0.82)
 	# Ground floor arched colonnade & grand porch facing South (+90 deg rotation); doorway opens into Area C interior

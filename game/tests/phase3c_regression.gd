@@ -52,16 +52,23 @@ func _test_old_market_real_input() -> bool:
 	var walked := p0.distance_to(player.global_position)
 	print("REG_3C: Real W movement dist=", snappedf(walked, 0.01))
 
-	# Cross the west curb on the way from the road to the construction sample.
-	_place_view(player, cam, Vector3(-3.06, 0.14, 22.75), Vector3(-5.8, 1.83, 22.75))
-	await physics_frame
-	_send_key(KEY_W, true)
-	for _i in range(85):
+	# Walk from the road onto the construction-side pavement and municipal plaza.
+	var curbs_crossed := true
+	for crossing in [
+		[Vector3(-3.06, 0.14, 22.75), Vector3(-5.8, 1.83, 22.75)],
+		[Vector3(-2.83, 0.14, 32.90), Vector3(-2.83, 1.83, 36.0)],
+	]:
+		_place_view(player, cam, crossing[0], crossing[1])
 		await physics_frame
-	_send_key(KEY_W, false)
-	await _wait_frames(3)
-	var curb_climbed := player.global_position.x < -4.7 and player.global_position.y > 0.24
-	print("REG_3C: West curb crossed=", curb_climbed, " position=", player.global_position)
+		_send_key(KEY_W, true)
+		for _i in range(85):
+			await physics_frame
+		_send_key(KEY_W, false)
+		await _wait_frames(3)
+		var landed := player.global_position
+		var crossed: bool = landed.y > 0.24 and landed.distance_to(crossing[0]) > 1.6
+		curbs_crossed = curbs_crossed and crossed
+		print("REG_3C: Curb crossed=", crossed, " position=", landed)
 
 	# 2. Test F8 quality toggle via real key event
 	var b0 := bool(root.get_meta("balanced", false))
@@ -185,7 +192,7 @@ func _test_old_market_real_input() -> bool:
 	root.remove_child(market)
 	market.queue_free()
 	await _wait_frames(4)
-	return walked > 0.3 and curb_climbed and f8_ok and echo_ignored and j_opened and j_closed and tab_opened and esc_closed and wall_blocked and conv_opened and no_conflict and conv_closed and got_notice and got_drain and got_mat and got_bp and got_rec and snap["completed_missions"].size() == 3 and dec_opened and dec_closed and snap["final_decision"] == "halt_and_audit"
+	return walked > 0.3 and curbs_crossed and f8_ok and echo_ignored and j_opened and j_closed and tab_opened and esc_closed and wall_blocked and conv_opened and no_conflict and conv_closed and got_notice and got_drain and got_mat and got_bp and got_rec and snap["completed_missions"].size() == 3 and dec_opened and dec_closed and snap["final_decision"] == "halt_and_audit"
 
 func _test_full_phase1_to_old_market() -> bool:
 	var p1 := (load("res://scenes/phase1/phase1.tscn") as PackedScene).instantiate()
