@@ -51,7 +51,7 @@ func run() -> void:
 	await tap(KEY_ESCAPE)
 	await use("inspect_community_noticeboard",Vector3(6.05,1.65,-2.5))
 	await collect("community_drainage_complaint")
-	if not await walk_path([Vector2(3.32,2.5),Vector2(-3.03,3.2),Vector2(-3.12,10.6)]):
+	if not await walk_path([Vector2(3.32,2.5),Vector2(-1.80,5.55),Vector2(-3.10,5.55),Vector2(-3.12,10.6)]):
 		finish()
 		return
 	await use("inspect_blocked_drain",Vector3(-4.5,.35,10.6))

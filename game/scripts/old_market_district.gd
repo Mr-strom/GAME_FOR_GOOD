@@ -152,9 +152,20 @@ func _build_ground_and_street() -> void:
 	_add_box_collider(Vector3(-5.5, 0.135, 0.0), Vector3(2.8, 0.27, 102.0))
 	_add_box_collider(Vector3(5.5, 0.135, 0.0), Vector3(2.8, 0.27, 102.0))
 
-	# Gentle curb step-up strips so CharacterBody3D glides between road and pavement
-	for side_x in [-4.05, 4.05]:
-		_add_box_collider(Vector3(side_x, 0.10, 0.0), Vector3(0.35, 0.18, 98.0))
+	# Sloped collision joins the road and pavement across the visible curb.
+	for side in [-1.0, 1.0]:
+		var points := PackedVector3Array()
+		for z in [-49.0, 49.0]:
+			points.append(Vector3(side * 3.70, 0.08, z))
+			points.append(Vector3(side * 3.70, 0.13, z))
+			points.append(Vector3(side * 4.10, 0.27, z))
+			points.append(Vector3(side * 4.10, 0.08, z))
+		var curb := ConvexPolygonShape3D.new()
+		curb.points = points
+		var collision := CollisionShape3D.new()
+		collision.name = "WestCurbSlope" if side < 0.0 else "EastCurbSlope"
+		collision.shape = curb
+		_colliders.add_child(collision)
 
 	# Subtle water ribbon inside the West open roadside drainage channel
 	var drain_mesh := BoxMesh.new()
