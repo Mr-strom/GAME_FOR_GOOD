@@ -51,6 +51,8 @@ var _discrepancy_found := false
 var _confronted_bhalerao := false
 var _decision_ready := false
 var _final_decision := ""
+var simulate_delay_sec := 0.0
+var simulate_error := false
 
 func _ready() -> void:
 	_emit_mission_snapshot()
@@ -61,12 +63,16 @@ func request_npc_interaction(npc_id: String) -> Dictionary:
 
 	var info := _npc_greeting_for_state(npc_id, first_time)
 	_evaluate_progression()
+	if info.has("discover_location"):
+		var dl: Dictionary = info["discover_location"]
+		location_discovered.emit(String(dl["id"]), String(dl["label"]), String(dl["note"]))
 	var resp := {
 		"npc_id": npc_id,
 		"display_name": info["display_name"],
 		"role": info["role"],
 		"text": info["text"],
 		"summary": info["summary"],
+		"audio_path": info.get("audio_path", ""),
 		"action": {"type": "talk"},
 		"is_temporary": true,
 	}
@@ -76,33 +82,42 @@ func request_npc_interaction(npc_id: String) -> Dictionary:
 func _npc_greeting_for_state(npc_id: String, _first_time: bool) -> Dictionary:
 	match npc_id:
 		"fatima_sheikh":
-			var txt := "[Temporary Script] Officer, thank goodness someone from the Council is finally here. Every light rain floods the west curb. We pinned the residents' petition on the noticeboard right behind me."
+			var txt := "[Temporary Script] Officer, thank goodness someone from the Council is finally here. Every light rain floods the west curb. Check the residents' petition on the noticeboard right behind me."
+			var audio := "res://assets/phase4b/voices/fatima_greet.wav"
 			if _discovered.has("blocked_drain_rubble"):
 				txt = "[Temporary Script] So you saw the rubble in the west drain yourself! That debris came straight from Bhalerao's work site."
+				audio = "res://assets/phase4b/voices/fatima_drain.wav"
 			return {
 				"display_name": "Fatima Sheikh",
 				"role": "Community Representative",
 				"text": txt,
+				"audio_path": audio,
 				"summary": "Community representative raising Ward 04 drainage overflow complaints.",
 			}
 		"bhalerao":
-			var txt := "[Temporary Script] Morning, junior officer. Our crew is working fast to finish Ward 04 before the rains. Unless you have engineering proof, don't slow down municipal contractors."
+			var txt := "[Temporary Script] Morning, junior officer. Our crew is working fast to finish Ward 04 before the rains. Unless you have engineering proof, don't slow us down."
+			var audio := "res://assets/phase4b/voices/bhalerao_greet.wav"
 			if _confronted_bhalerao:
 				txt = "[Temporary Script] Look, File #409 was cleared because the Council wanted fast results. Talk to Nair if you want to argue specifications."
+				audio = "res://assets/phase4b/voices/bhalerao_confront.wav"
 			return {
 				"display_name": "Contractor Bhalerao",
 				"role": "Civil Contractor",
 				"text": txt,
+				"audio_path": audio,
 				"summary": "Contractor executing the Ward 04 Old Market culvert and paving work.",
 			}
 		"chief_engineer_nair":
 			var txt := "[Temporary Script] Welcome to the Municipal Office. I approved the 1995 Ward 04 drainage blueprint—450 mm reinforced concrete culverts. The blueprint and File #409 are on my desk."
+			var audio := "res://assets/phase4b/voices/nair_greet.wav"
 			if _decision_ready and _final_decision == "":
 				txt = "[Temporary Script] You have gathered the field evidence and confronted Bhalerao. Submit your formal Ward 04 ruling whenever you are ready."
+				audio = "res://assets/phase4b/voices/nair_decision.wav"
 			return {
 				"display_name": "Chief Engineer Nair",
 				"role": "Municipal Engineer",
 				"text": txt,
+				"audio_path": audio,
 				"summary": "Senior municipal engineer responsible for Ward 04 technical standards.",
 			}
 		"arjun_rane":
@@ -110,21 +125,83 @@ func _npc_greeting_for_state(npc_id: String, _first_time: bool) -> Dictionary:
 				"display_name": "Arjun Rane",
 				"role": "Political Rival",
 				"text": "[Temporary Script] People in Old Market remember who fixed the drains—and who rushed File #409 through accounts before the monsoon.",
+				"audio_path": "res://assets/phase4b/voices/arjun_greet.wav",
 				"summary": "Local political figure monitoring Council accountability in Ward 04.",
 			}
 		"worker_tea_vendor":
 			return {
 				"display_name": "Chaiwala",
 				"role": "Tea Stall Vendor",
-				"text": "[Temporary Script] Cutting chai, sahab? Fatima-ji was just talking to shopkeepers by the Sabzi Mandi noticeboard.",
+				"text": "[Temporary Script] Cutting chai, sahab? Fatima-ji was just talking to shopkeepers near the Sabzi Mandi noticeboard—north up the street on this side.",
+				"audio_path": "res://assets/phase4b/voices/chaiwala_greet.wav",
 				"summary": "Tea stall owner near the south end of Old Market.",
+				"discover_location": {"id": "VegetableMarket", "label": "Ganesh Sabzi Mandi", "note": "Chaiwala pointed toward the market & noticeboard north on the east side."},
 			}
-		"worker_veg_vendor_1":
+		"worker_tea_customer":
+			return {
+				"display_name": "Morning Regular",
+				"role": "Resident",
+				"text": "[Temporary Script] If you walk through the lane right behind this tea stall, you'll reach Shanti Nagar courtyard. Folks there have been worried about water supply.",
+				"summary": "Regular customer at Maharashtra Tea Stall.",
+				"discover_location": {"id": "ShantiNagarResidential", "label": "Shanti Nagar Courtyard", "note": "Alley behind the tea stall leads to Shanti Nagar residential courtyard."},
+			}
+		"worker_veg_vendor_1", "worker_veg_vendor_2":
 			return {
 				"display_name": "Sabzi Vendor",
 				"role": "Market Vendor",
-				"text": "[Temporary Script] Stagnant water backs up from that west drain every week. Check the petition on the noticeboard.",
-				"summary": "Vegetable vendor at Ganesh Sabzi Mandi.",
+				"text": "[Temporary Script] Stagnant water backs up from that west drain every week. Check the petition on the noticeboard, or walk east behind our stalls to Jal Kendra.",
+				"summary": "Vendor at Ganesh Sabzi Mandi.",
+				"discover_location": {"id": "PublicWaterSupply", "label": "Jal Kendra Water Supply", "note": "East lane behind Sabzi Mandi leads to the public water tap."},
+			}
+		"worker_construction_1":
+			return {
+				"display_name": "Mason",
+				"role": "Construction Worker",
+				"text": "[Temporary Script] We're stacking pipes and mortar for the culvert run. Follow the yard west if you want to see the main trench and 450 mm culvert rings.",
+				"summary": "Mason working at the Ward 04 construction site.",
+				"discover_location": {"id": "InfrastructureYard", "label": "West Culvert Yard", "note": "Main drainage trench and culvert rings lie west of the construction gate."},
+			}
+		"worker_municipal_clerk":
+			return {
+				"display_name": "Municipal Clerk",
+				"role": "Municipal Staff",
+				"text": "[Temporary Script] The Ward 04 records room is inside to your left, and Chief Engineer Nair's office is on the right.",
+				"audio_path": "res://assets/phase4b/voices/clerk_greet.wav",
+				"summary": "Front-desk clerk at the Municipal Office.",
+				"discover_location": {"id": "MunicipalInterior", "label": "Municipal Records & Offices", "note": "Records Room (left) and Engineer's Office (right) inside the Municipal doorway."},
+			}
+		"worker_records_clerk":
+			return {
+				"display_name": "Records Clerk",
+				"role": "Municipal Archivist",
+				"text": "[Temporary Script] Most 1995–96 Ward 04 files are logged in these cabinets, though File #409 was pulled out to the porch desk earlier.",
+				"summary": "Archivist inside the Municipal Records Room.",
+			}
+		"res_shanti_1", "res_shanti_2":
+			return {
+				"display_name": "Shanti Nagar Resident",
+				"role": "Local Resident",
+				"text": "[Temporary Script] Morning, officer. Our courtyard stays dry, but the public water tap north at Jal Kendra barely trickles after 8 a.m.",
+				"summary": "Resident of Shanti Nagar courtyard.",
+				"discover_location": {"id": "PublicWaterSupply", "label": "Jal Kendra Water Supply", "note": "Shanti Nagar residents report low morning pressure at Jal Kendra."},
+			}
+		"water_resident_1", "water_resident_2":
+			return {
+				"display_name": "Jal Kendra Resident",
+				"role": "Local Resident",
+				"text": "[Temporary Script] The public tap at Jal Kendra barely trickles in the morning, and the pipe near the base keeps leaking into the courtyard.",
+				"audio_path": "res://assets/phase4b/voices/water_res_greet.wav",
+				"summary": "Resident waiting for water at Jal Kendra.",
+				"discover_location": {"id": "PublicWaterSupply", "label": "Jal Kendra Water Supply", "note": "Observed leaking pipe base and uneven water availability at Jal Kendra."},
+			}
+		"worker_mechanic":
+			return {
+				"display_name": "Cycle Mechanic",
+				"role": "Workshop Mechanic",
+				"text": "[Temporary Script] Welcome to Karigar Galli, sahab. Follow this lane north past Neem Chowk and you'll reach the big culvert yard.",
+				"audio_path": "res://assets/phase4b/voices/mechanic_greet.wav",
+				"summary": "Mechanic at Janata Cycle & Scooter Repair in Karigar Galli.",
+				"discover_location": {"id": "KarigarGalliWorkshop", "label": "Karigar Galli & Neem Chowk", "note": "Mechanic noted the west lane connects past Neem Chowk to the Culvert Yard."},
 			}
 		_:
 			return {
@@ -137,17 +214,47 @@ func _npc_greeting_for_state(npc_id: String, _first_time: bool) -> Dictionary:
 func get_suggested_questions(npc_id: String) -> Array[String]:
 	match npc_id:
 		"fatima_sheikh":
-			return ["Where is the worst flooding?", "Who is responsible for the rubble?"]
+			var qs: Array[String] = ["What problems have residents been facing?", "How long has the drainage issue existed?"]
+			if _discovered.has("blocked_drain_rubble"):
+				qs.append("Has anyone reported this rubble to the Municipal Office?")
+			return qs
 		"bhalerao":
-			return ["Why are 300 mm pipes stacked on site?", "Who cleared your payments?"]
+			var qs: Array[String] = ["Why were smaller drainage pipes installed?", "Were these material changes approved?"]
+			if _discovered.has("historical_approval_record"):
+				qs.append("How was File #409 cleared without inspection?")
+			return qs
 		"chief_engineer_nair":
-			return ["What does Blueprint CMC/W4/1995-B require?", "Why was File #409 cleared without sign-off?"]
+			var qs: Array[String] = ["Does construction match the approved plan?", "Who authorized File #409?"]
+			if _discovered.has("construction_material_sample") and _discovered.has("municipal_drainage_blueprint"):
+				qs.append("Explain the 300 mm vs 450 mm pipe discrepancy.")
+			return qs
 		"arjun_rane":
 			return ["What happens if the Council delays?", "Do you know about File #409?"]
+		"worker_tea_vendor":
+			return ["Where can I find Fatima Sheikh?", "What are people talking about today?"]
+		"res_shanti_1", "res_shanti_2", "water_resident_1", "water_resident_2":
+			return ["How is the water supply in this neighbourhood?", "Where does the water line run?"]
+		"worker_municipal_clerk", "worker_records_clerk":
+			return ["Where are Ward 04 records stored?", "Where is Chief Engineer Nair?"]
 		_:
 			return ["What have you noticed in Old Market today?"]
 
+func get_pedestrian_bark(npc_id: String) -> Dictionary:
+	var barks := [
+		"Good morning, officer! Busy day at Sabzi Mandi.",
+		"The Municipal Office is straight at the north end of this road.",
+		"Watch your step near the west drain—it's been backed up since Tuesday.",
+		"Chaiwala's ginger tea is the best way to start a shift in Ward 04.",
+		"If you head east behind the tea stall, Shanti Nagar is much quieter.",
+	]
+	var idx := absi(hash(npc_id)) % barks.size()
+	return {"npc_id": npc_id, "text": barks[idx], "is_temporary": true}
+
 func submit_player_dialogue(npc_id: String, player_text: String) -> Dictionary:
+	if simulate_delay_sec > 0.0:
+		await get_tree().create_timer(simulate_delay_sec).timeout
+	if simulate_error:
+		return {"npc_id": npc_id, "error": true, "text": "[Connection Timeout] Backend unavailable. Please try again.", "is_temporary": true}
 	var clean := player_text.strip_edges()
 	var lower := clean.to_lower()
 	var reply := ""
@@ -185,11 +292,13 @@ func present_evidence_to_npc(npc_id: String, evidence_id: String) -> Dictionary:
 
 	_presented_pairs["%s:%s" % [npc_id, evidence_id]] = true
 	var reply := ""
+	var audio := ""
 	match npc_id:
 		"bhalerao":
 			_confronted_bhalerao = true
 			if evidence_id == "municipal_drainage_blueprint" or evidence_id == "construction_material_sample":
 				reply = "[Temporary Script] Wait—you pulled CMC/W4/1995-B and measured the site pipes? Fine. The 450 mm stock was back-ordered, so I used what was in the yard. File #409 already cleared my first two tranches!"
+				audio = "res://assets/phase4b/voices/bhalerao_confront.wav"
 				_record_finding("Confronted Bhalerao: admitted substituting narrower 300 mm pipes due to supply/schedule.")
 			elif evidence_id == "blocked_drain_rubble":
 				reply = "[Temporary Script] A few labourers dumped excess mortar by the curb. We can sweep it before inspection—no need to file a formal complaint."
@@ -215,7 +324,7 @@ func present_evidence_to_npc(npc_id: String, evidence_id: String) -> Dictionary:
 			reply = "[Temporary Script] I'm not sure what to make of that document, sahab."
 
 	_evaluate_progression()
-	var resp := {"npc_id": npc_id, "evidence_id": evidence_id, "text": reply, "action": {"type": "talk"}, "is_temporary": true}
+	var resp := {"npc_id": npc_id, "evidence_id": evidence_id, "text": reply, "audio_path": audio, "action": {"type": "talk"}, "is_temporary": true}
 	dialogue_response_received.emit(npc_id, resp)
 	return resp
 

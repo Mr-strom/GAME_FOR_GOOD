@@ -4,10 +4,31 @@ Chronological record of milestones for **Who's Gonna Be the Next? — City of Ec
 
 ---
 
+## Experience Upgrade B — NPC Interaction, Voice & Human Behavior Polish (13 December 2026)
+
+- **Features Added:**
+  - **3-Tier NPC Interaction Architecture** (`npc_manager.gd`, `interaction_controller.gd`, `npc_character.gd`):
+    - **Tier 1 (`story`)**: `fatima_sheikh`, `bhalerao`, `chief_engineer_nair`, `arjun_rane` — full cinematic dialogue, evidence presentation, dynamic contextual suggestions, and spatial voice playback.
+    - **Tier 2 (`community`)**: Chaiwala, residents, clerk, mechanic, and vendors — contextual local rumors and organic Ward 04 location discovery (`location_discovered` → `journal_state.discovered_locations`) without granting false mission evidence.
+    - **Tier 3 (`pedestrian`)**: 10 strolling citizens — lightweight non-blocking `AmbientBark` greetings (`[E] Greet Citizen`) and brief turns without locking player controls.
+  - **Cinematic Conversation Ribbon & Async Safety** (`conversation_ui.gd`, `old_market_scene.gd`):
+    - Bottom-third unobtrusive framing (`0.58..0.96`) keeping the speaking NPC visible, with `SPEAKING` / `LISTENING` / `THINKING...` status, fade-in, duplicate-submit guard (`_awaiting_response`), and late-response sequence cancellation (`_request_seq`).
+  - **Spatial 3D Voice Playback** (`npc_voice_player.gd`, `game/assets/phase4b/voices/*.wav`):
+    - Added `NpcVoicePlayer` (`AudioStreamPlayer3D`) supporting `audio_path` and runtime `audio_stream` buffers, plus 11 temporary local Windows TTS clips (`Microsoft Heera`, `Microsoft Ravi`, `Microsoft David`).
+  - **Human Behavior & Performance Polish** (`npc_character.gd`):
+    - Smooth yaw facing (`5.5` rad/s), `"listen"` / `"bark"` animation states, and 34 m distance-based `_anim.active` throttling.
+- **Testing Results:**
+  - `game/tests/phase4b_validate.gd` passed (`ALL_OK=true`, `exit 0`, zero script errors): verified story voice + `Esc` stop, evidence presentation to Bhalerao, Tier 2 location discovery without false evidence, Tier 3 non-blocking bark, delayed/error resilience + duplicate-submit lock + late-response cancellation, Journal view, **77.4 avg FPS** (`40.0` min FPS) at 1280×720 High preset, and 5 screenshots in `docs/phase_4b/`.
+  - `game/tests/phase3c_regression.gd` passed (`old_market_input=true phase1_f5=true`, `exit 0`, zero script errors).
+- **Known Limitations:**
+  - Dialogue responses and the 11 Windows TTS `.wav` clips remain temporary local placeholders until the Python/OpenVINO backend and cleared voice recordings are integrated.
+
+---
+
 ## Experience Upgrade A — World Expansion & Level Design (12 December 2026)
 
 - **Features Added:**
-  - Expanded Old Market from a ~96 m single street into an interconnected ~155 m × 100 m semi-open-world neighbourhood (`game/scripts/old_market_expansion.gd`):
+  - Expanded Old Market from a ~96 m single street into an interconnected 84 m × 108 m (`X = -38..+46`, `Z = -46..+62`) semi-open-world neighbourhood (`game/scripts/old_market_expansion.gd`):
     - **Area A (Shanti Nagar Residential Courtyard)** with 2-storey apartments, external stairs, charpoys, laundry/bunting lines, and strolling residents.
     - **Area B (Public Water Supply / Jal Kendra)** with elevated tank, public tap, storage drums, water pots, and wet drainage puddle.
     - **Area C (Municipal Office Ground-Floor Interior)** with Public Reception, Records Room, Chief Engineer's Office/Meeting Table, and wall-mounted Ward 04 Map.

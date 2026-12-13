@@ -1,8 +1,8 @@
 extends Node3D
 
-## Playable Phase 3B Old Market (1996 Chandrapur) entry controller.
-## Connects district, NPCs, traffic, raycast interaction, conversation/evidence presentation,
-## document comparison, investigation journal, and final Ward 04 ruling UI.
+## Playable Experience Upgrade B Old Market (1996 Chandrapur) controller.
+## Connects expanded district, 3-tier NPCs, spatial voice playback, traffic,
+## raycast interaction, conversation/evidence presentation, journal, and ruling UI.
 
 const NPC_MANAGER := preload("res://scripts/npc_manager.gd")
 const TRAFFIC_MANAGER := preload("res://scripts/old_market_traffic.gd")
@@ -14,6 +14,7 @@ const CONVERSATION_UI := preload("res://scripts/investigation/conversation_ui.gd
 const INSPECTION_UI := preload("res://scripts/investigation/inspection_ui.gd")
 const JOURNAL_UI := preload("res://scripts/investigation/journal_ui.gd")
 const DECISION_UI := preload("res://scripts/investigation/decision_ui.gd")
+const VOICE_PLAYER := preload("res://scripts/investigation/npc_voice_player.gd")
 
 @onready var player = $Player
 @onready var district = $District
@@ -30,16 +31,20 @@ var env_anim: Node3D
 var backend_adapter: Node
 var journal_state
 var interaction_ctrl: Node
+var voice_player: AudioStreamPlayer3D
 
 var conversation_ui: Control
 var inspection_ui: Control
 var journal_ui: Control
 var decision_ui: Control
 var toast_label: Label
+var bark_label: Label
 var _toast_tween: Tween
+var _bark_tween: Tween
 var _last_completed_count := 0
 
 func _ready() -> void:
+	player.add_to_group("player")
 	var quality := Node3D.new()
 	quality.name = "Quality"
 	quality.set_script(preload("res://scripts/room_quality.gd"))
@@ -67,10 +72,18 @@ func _ready() -> void:
 	backend_adapter.set_script(MOCK_BACKEND)
 	add_child(backend_adapter)
 
+	voice_player = AudioStreamPlayer3D.new()
+	voice_player.name = "NpcVoicePlayer"
+	voice_player.set_script(VOICE_PLAYER)
+	add_child(voice_player)
+	voice_player.voice_started.connect(_on_voice_started)
+	voice_player.voice_finished.connect(_on_voice_finished)
+
 	journal_state = JOURNAL_STATE.new()
 	journal_state.apply_mission_snapshot(backend_adapter.get_mission_snapshot())
 	backend_adapter.objective_updated.connect(_on_objective_updated)
 	backend_adapter.mission_updated.connect(_on_mission_updated)
+	backend_adapter.location_discovered.connect(_on_location_discovered)
 
 	interaction_ctrl = Node.new()
 	interaction_ctrl.name = "InteractionController"
@@ -137,7 +150,26 @@ func _build_investigation_uis() -> void:
 	toast_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
 	hud.add_child(toast_label)
 
+	bark_label = Label.new()
+	bark_label.name = "AmbientBark"
+	bark_label.visible = false
+	bark_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	bark_label.offset_top = -175
+	bark_label.offset_bottom = -132
+	bark_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	bark_label.add_theme_font_size_override("font_size", 16)
+	bark_label.add_theme_color_override("font_color", Color(0.96, 0.94, 0.84))
+	bark_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.85))
+	hud.add_child(bark_label)
+
 func _on_npc_triggered(npc: CharacterBody3D) -> void:
+	# Tier 3 pedestrians: lightweight non-blocking greeting + brief turn without locking player controls
+	if npc.interaction_tier == "pedestrian":
+		npc.apply_action({"type": "bark"}, player)
+		var bark: Dictionary = backend_adapter.get_pedestrian_bark(npc.npc_id)
+		_show_bark("Citizen: \"%s\"" % String(bark.get("text", "Good morning, officer.")))
+		return
+
 	_enter_modal()
 	npc_manager.request_interaction(npc.npc_id, player)
 	var resp: Dictionary = backend_adapter.request_npc_interaction(npc.npc_id)
@@ -146,26 +178,49 @@ func _on_npc_triggered(npc: CharacterBody3D) -> void:
 	var text := String(resp.get("text", npc.greeting_line))
 	var suggestions: Array[String] = backend_adapter.get_suggested_questions(npc.npc_id)
 	var show_ruling: bool = (npc.npc_id == "chief_engineer_nair" and backend_adapter.is_decision_ready())
-	journal_state.register_character(npc.npc_id, speaker, role_lbl, String(resp.get("summary", "")))
-	conversation_ui.open_conversation(npc.npc_id, speaker, role_lbl, text, suggestions, journal_state.collected_evidence, show_ruling)
+	if npc.interaction_tier == "story":
+		journal_state.register_character(npc.npc_id, speaker, role_lbl, String(resp.get("summary", "")))
+	conversation_ui.open_conversation(npc.npc_id, speaker, role_lbl, text, suggestions, journal_state.collected_evidence, show_ruling, npc.interaction_tier)
+	voice_player.play_from_response(npc.npc_id, npc, resp)
 
-func _on_question_submitted(npc_id: String, text: String) -> void:
-	var resp: Dictionary = backend_adapter.submit_player_dialogue(npc_id, text)
+func _on_question_submitted(npc_id: String, text: String, req_seq: int) -> void:
+	var resp: Dictionary = await backend_adapter.submit_player_dialogue(npc_id, text)
+	if not conversation_ui.is_active_for(npc_id, req_seq):
+		return
 	var npc: CharacterBody3D = npc_manager.get_npc(npc_id)
 	var speaker: String = npc.display_name if npc else npc_id
-	conversation_ui.append_reply(speaker, String(resp.get("text", "")))
+	conversation_ui.append_reply(speaker, String(resp.get("text", "")), req_seq)
+	if not voice_player.play_from_response(npc_id, npc, resp):
+		conversation_ui.set_status("LISTENING")
 
 func _on_evidence_presented(npc_id: String, evidence_id: String) -> void:
 	var resp: Dictionary = backend_adapter.present_evidence_to_npc(npc_id, evidence_id)
 	var npc: CharacterBody3D = npc_manager.get_npc(npc_id)
 	var speaker: String = npc.display_name if npc else npc_id
 	conversation_ui.append_reply(speaker, String(resp.get("text", "")))
+	if not voice_player.play_from_response(npc_id, npc, resp):
+		conversation_ui.set_status("LISTENING")
 
 func _on_conversation_closed(npc_id: String) -> void:
+	voice_player.stop_voice()
 	if npc_id != "":
 		npc_manager.end_interaction(npc_id)
 		backend_adapter.end_npc_interaction(npc_id)
 	_on_modal_closed()
+
+func _on_voice_started(npc_id: String) -> void:
+	if conversation_ui.visible:
+		conversation_ui.set_status("SPEAKING")
+	var npc: CharacterBody3D = npc_manager.get_npc(npc_id)
+	if npc:
+		npc.apply_action({"type": "talk"}, player)
+
+func _on_voice_finished(npc_id: String) -> void:
+	if conversation_ui.visible:
+		conversation_ui.set_status("LISTENING")
+		var npc: CharacterBody3D = npc_manager.get_npc(npc_id)
+		if npc:
+			npc.apply_action({"type": "listen"}, player)
 
 func _on_interactable_triggered(item: StaticBody3D) -> void:
 	var eid := String(item.evidence_id)
@@ -193,6 +248,10 @@ func _on_collect_evidence(evidence_id: String) -> void:
 	if backend_adapter.report_evidence_discovered(evidence_id, entry):
 		journal_state.add_evidence(entry)
 		_show_toast("Evidence Collected: %s" % String(entry.get("title", evidence_id)))
+
+func _on_location_discovered(location_id: String, label: String, hint_note: String) -> void:
+	if journal_state.register_location(location_id, label, hint_note):
+		_show_toast("Location Noted: %s" % label)
 
 func _on_objective_updated(_text: String) -> void:
 	_refresh_objective_hud()
@@ -228,7 +287,19 @@ func _show_toast(msg: String) -> void:
 	_toast_tween.tween_interval(2.6)
 	_toast_tween.tween_property(toast_label, "modulate:a", 0.0, 0.8)
 
+func _show_bark(msg: String) -> void:
+	bark_label.text = msg
+	bark_label.modulate.a = 1.0
+	bark_label.show()
+	if _bark_tween and _bark_tween.is_valid():
+		_bark_tween.kill()
+	_bark_tween = create_tween()
+	_bark_tween.tween_interval(2.8)
+	_bark_tween.tween_property(bark_label, "modulate:a", 0.0, 0.6)
+
 func _enter_modal() -> void:
+	if bark_label:
+		bark_label.hide()
 	player.set_controls(false)
 	interaction_ctrl.set_locked(true)
 

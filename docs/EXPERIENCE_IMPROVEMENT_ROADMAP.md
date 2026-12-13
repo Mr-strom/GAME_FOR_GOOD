@@ -15,12 +15,12 @@ Following **Stable Foundation V1 (`v0.4.0-stable`)**, development splits into tw
 - Local HTTP/WebSocket bridge matching `docs/BACKEND_INTEGRATION_CONTRACT.md`
 
 ### 2. Game Experience Track (Godot 4.7.2 & Blender)
-- Natural NPC conversation flow, voice playback, and improved dialogue UI
-- Background citizen micro-interactions
+- Natural NPC conversation flow, voice playback, and improved dialogue UI *(Experience Upgrade B prototype implemented: 3-tier NPCs, bottom-third dialogue ribbon, dynamic suggestions, temporary local TTS WAVs, organic location discovery)*
+- Background citizen micro-interactions *(Experience Upgrade B prototype implemented: Tier 3 non-blocking barks + Tier 2 community rumors)*
 - Richer physical gameplay and mission activities
-- Selective district expansion and accessible interiors
+- Selective district expansion and accessible interiors *(Experience Upgrade A implemented: 84 m × 108 m Ward 04 district with Shanti Nagar, Jal Kendra, Municipal Office interior, Culvert Yard, Karigar Galli)*
 - Higher-fidelity character models, animations, materials, and street audio
-- Improved player navigation, signage, and guidance
+- Improved player navigation, signage, and guidance *(Ward 04 Map & organic location discovery implemented)*
 
 ---
 

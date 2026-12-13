@@ -93,3 +93,10 @@ No external scan, professional voice, clean authorized Gemini export or new stoc
 | `game/assets/phase4/ward04_map.png` | Project-authored coordinate-accurate 1996 Ward 04 map (`generate_world_map.py`) | In-game `JournalUI` map & Municipal Office wall map |
 | `docs/world_design/expanded_old_market_map.png` | Project-authored top-down design map | World design documentation |
 | `docs/world_design/screenshots/*.png` (8 captures) | Actual Forward+ gameplay captures | Experience Upgrade A validation |
+
+## Experience Upgrade B — Temporary NPC voice clips & captures
+
+| Asset | Source and terms | Usage and status |
+| --- | --- | --- |
+| `game/assets/phase4b/voices/*.wav` (11 clips) | Windows SAPI TTS (`Microsoft Heera - English (India)`, `Microsoft Ravi - English (India)`, `Microsoft David`), generated via `production/editing_project/generate_phase4b_voices.ps1`; redistribution terms require verification | **Temporary** spatial 3D NPC greetings & key replies until live OpenVINO / cleared voice recordings |
+| `docs/phase_4b/*.png` (5 captures) | Actual Forward+ gameplay captures | Experience Upgrade B interaction, voice & journal validation |

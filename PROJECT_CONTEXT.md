@@ -106,8 +106,15 @@ When someone launches the game today (`phase1.tscn` via **F5**), the playable ex
 - **Supports Game:** Provides the physical stage and markers for all Phase 3–4 missions.
 - **Incomplete at Stage:** Static street with no people, moving traffic, signage, or street audio.
 
-### Experience Upgrade A — Expanded Semi-Open-World Chandrapur *(Current Feature Branch)*
-- **Why:** Transform the linear 96 m street into a loopable, explorable ~155 m × 100 m 1996 Indian neighbourhood supporting future side missions and deeper storytelling.
+### Experience Upgrade B — NPC Interaction, Voice & Human Behavior Polish *(Current Feature Branch)*
+- **Why:** Make Chandrapur's 26 inhabitants feel like believable human beings with distinct social roles, spoken voices, natural conversation framing, and non-blocking street life—without replacing or duplicating the planned Python/OpenVINO backend.
+- **What Changed:** Added 3-tier NPC classification (`story`, `community`, `pedestrian`) in `npc_manager.gd` and `interaction_controller.gd`; redesigned `conversation_ui.gd` as an unobtrusive bottom-third cinematic ribbon with `SPEAKING` / `LISTENING` / `THINKING...` status, duplicate-request guard, and late-response cancellation; added `NpcVoicePlayer` (`AudioStreamPlayer3D`) with 11 temporary local Windows TTS `.wav` clips (`Microsoft Heera`, `Microsoft Ravi`, `Microsoft David`); added dynamic contextual suggested questions, Tier 2 organic location discovery (`discovered_locations` in `investigation_journal_state.gd`), Tier 3 non-blocking pedestrian barks, smooth NPC facing + `"listen"`/`"bark"` reactions, and 34 m distant-NPC animation throttling.
+- **Player Experience:** Story NPCs speak aloud in 3D space while remaining visible above the dialogue ribbon; community vendors/residents share local rumors and note Ward 04 landmarks in the Journal without granting false mission evidence; ordinary pedestrians greet the player on the move without locking controls.
+- **Supports Game:** Keeps all interaction, voice playback (`audio_path` / `audio_stream`), and `location_discovered` hooks backend-ready via `docs/BACKEND_INTEGRATION_CONTRACT.md`.
+- **Incomplete:** Live Python/OpenVINO dialogue generation, persistent NPC memory, cleared/recorded voice acting, and deterministic 2026 city simulation.
+
+### Experience Upgrade A — Expanded Semi-Open-World Chandrapur
+- **Why:** Transform the linear 96 m street into a loopable, explorable 84 m × 108 m (`X = -38..+46`, `Z = -46..+62`) 1996 Indian neighbourhood supporting future side missions and deeper storytelling.
 - **What Changed:** Added `old_market_expansion.gd` with Shanti Nagar Residential Courtyard (Area A), Jal Kendra Public Water Supply (Area B), accessible Municipal Office interior (Area C), Expanded Culvert Yard (Area D), Karigar Galli & Cycle Workshop + Neem Chowk (Area E), 6 ambient NPCs (26 total), 6 new `MissionMarkers`, and an in-game `Ward 04 Map` in `JournalUI`.
 - **Player Experience:** Explore interconnected alleys, courtyards, a cycle workshop, a public water station, and the Municipal Office interior while all existing Phase 1–3C missions remain intact.
 - **Supports Game:** Prepares physical locations for future side missions (*Every Drop Matters*, *A Road Divided*, *The Missing File*, *Promises on Paper*, *The People's Voice*).
@@ -202,10 +209,12 @@ When someone launches the game today (`phase1.tscn` via **F5**), the playable ex
   - Phase 2B living city: 20 animated NPCs, 4 story characters, 3 moving autorickshaws, 7 Marathi/English 1996 signs, environmental animations, and 5 spatial audio loops
 - **Implemented with Known Limitations (Stable Foundation V1 — Phase 1 through Phase 3C):**
   - Phase 1A–1D introduction, Phase 2A–2B living Old Market, Phase 3A–3B investigation mechanics & 3 missions, and Phase 3C runtime input stabilization are all implemented and verified.
+  - Experience Upgrade A expanded Old Market (`84 m × 108 m`, `X = -38..+46`, `Z = -46..+62`) with Shanti Nagar, Jal Kendra, Municipal Office interior, Culvert Yard, Karigar Galli, and `Ward 04 Map`.
+  - Experience Upgrade B added 3-tier NPC interactions (`story`, `community`, `pedestrian`), bottom-third cinematic `ConversationUI`, spatial `NpcVoicePlayer` with 11 temporary local Windows TTS `.wav` clips (`Heera`, `Ravi`, `David`), dynamic contextual suggestions, organic location discovery, non-blocking pedestrian barks, and 34 m distant-NPC animation throttling.
   - Mission progression and NPC dialogue currently use temporary local mock logic (`mock_backend_adapter.gd`) rather than live AI; the backend adapter is ready for independent Python/OpenVINO integration, and the permanent Python backend will own authoritative narrative and simulation state.
-  - Stylized CC0 `UAL1_Standard.glb` character proportions rather than bespoke realistic South Asian character meshes or voice audio.
+  - Stylized CC0 `UAL1_Standard.glb` character proportions rather than bespoke realistic South Asian character meshes.
   - Deterministic waypoint loops for background pedestrians rather than dynamic crowd avoidance.
-  - Pre-rendered AI cinematics and temporary Microsoft Zira TTS remain unverified for public redistribution.
+  - Pre-rendered AI cinematics and temporary Windows TTS recordings (`Microsoft Zira`, `Heera`, `Ravi`, `David`) remain unverified for public redistribution.
 
 ### Project Owner Playtesting Feedback (Future Development Requirements)
 The project owner has approved the current city and environment as **Stable Foundation V1** and recorded the following requirements for the next development track (not yet implemented; detailed in `docs/EXPERIENCE_IMPROVEMENT_ROADMAP.md`):
@@ -223,9 +232,9 @@ The project owner has approved the current city and environment as **Stable Foun
   - Return to 2026 and final endings
   - Intel-platform hardware validation
 
-**Measured Phase 2B Performance:**
-- Hardware: **AMD Radeon RX 6700S** (Vulkan 1.4.315, Forward+), **1280×720**, **High preset** (4× MSAA, SSIL, SSAO)
-- Result: **97.3 avg FPS** (`[106.0, 106.0, 93.0, 93.0, 93.0, 93.0]`) while walking through the populated Old Market district (`phase2b_validate.gd`).
+**Measured Experience Upgrade B Performance:**
+- Hardware: **AMD Radeon RX 6700S** (Vulkan 1.4.315, Forward+), **1280×720**, **High preset**
+- Result: **77.4 avg FPS** (`40.0` min FPS) while moving through the populated Old Market + expanded district with 26 NPCs and 34 m animation throttling (`phase4b_validate.gd`).
 
 ---
 
@@ -253,7 +262,7 @@ Any AI coding agent continuing work on **City of Echoes** should:
 2. Read `story/PHASE_1_STORY.md` and `docs/PRODUCTION_TRACKER.md`.
 3. Inspect the actual Godot scenes and scripts in `game/`.
 4. Read the latest entry in `CHANGELOG.md`.
-5. Confirm the current milestone target (**Phase 3A** is next).
+5. Confirm the current milestone target (**Phase 4A Python/OpenVINO backend integration** or further **Phase 4 polish**).
 6. Preserve previously approved features (especially Phase 1D and Phase 2A/2B) unless a specific bug fix is required.
 7. Use the established `npc_manager.gd` integration contract and `MissionMarkers` / `IntegrationPoints`.
 8. Make focused, modular changes.

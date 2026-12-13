@@ -128,7 +128,15 @@ Integrated Phases 1A–3C onto `main` as the shared baseline for parallel Backen
 
 ## Experience Upgrade A — World expansion & level design
 
-Expanded Old Market on branch `feature/experience-upgrade-a-world` (~155 m × 100 m interconnected footprint) in `old_market_expansion.gd`:
+Expanded Old Market on branch `feature/experience-upgrade-a-world` (84 m × 108 m walkable footprint, `X = -38..+46, Z = -46..+62`) in `old_market_expansion.gd`:
 - Added Shanti Nagar Residential Courtyard, Public Water Supply (Jal Kendra), accessible Municipal Office interior (Reception, Records, Engineer's Office), Expanded Culvert Yard, and Karigar Galli + Cycle Workshop + Neem Chowk.
 - Added 6 ambient NPCs (26/26 animating), 6 new `MissionMarkers`, `Ward 04 Map` in `JournalUI`, and `docs/world_design/WORLD_DESIGN.md` + `expanded_old_market_map.png`.
 - **QA**: `phase4_world_validate.gd` (`exit 0`, 35.3 avg FPS High preset, 8 captures) and `phase3c_regression.gd` (`exit 0`) both passed with zero script errors.
+
+## Experience Upgrade B — NPC interaction, voice & human behavior polish
+
+Implemented on branch `feature/experience-upgrade-b-interaction`:
+- Added 3 NPC interaction tiers (`story`, `community`, `pedestrian`), bottom-third cinematic `ConversationUI` with `SPEAKING`/`LISTENING`/`THINKING...` status, duplicate-submit guard, and late-response cancellation.
+- Added `NpcVoicePlayer` (`AudioStreamPlayer3D`) and 11 temporary local Windows TTS `.wav` clips (`Microsoft Heera`, `Microsoft Ravi`, `Microsoft David`) in `game/assets/phase4b/voices/`.
+- Added dynamic contextual suggested questions, Tier 2 organic location discovery (`discovered_locations` in `JournalUI`), Tier 3 non-blocking `AmbientBark` greetings, smooth facing + `"listen"`/`"bark"` reactions, and 34 m distant-NPC animation throttling.
+- **QA**: `phase4b_validate.gd` (`ALL_OK=true`, `exit 0`, 77.4 avg FPS, 5 captures in `docs/phase_4b/`) and `phase3c_regression.gd` (`old_market_input=true phase1_f5=true`, `exit 0`) both passed with zero script errors.

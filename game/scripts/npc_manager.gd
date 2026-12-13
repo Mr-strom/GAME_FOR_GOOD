@@ -66,6 +66,7 @@ func _spawn_story_npcs() -> void:
 		"npc_id": "fatima_sheikh",
 		"display_name": "Fatima Sheikh",
 		"role": "community_representative",
+		"interaction_tier": "story",
 		"pos": Vector3(5.0, 0.28, -1.2),
 		"rot_y": -115.0,
 		"shirt_color": Color(0.18, 0.48, 0.46),
@@ -78,6 +79,7 @@ func _spawn_story_npcs() -> void:
 		"npc_id": "bhalerao",
 		"display_name": "Contractor Bhalerao",
 		"role": "contractor",
+		"interaction_tier": "story",
 		"pos": Vector3(-5.8, 0.28, 21.5),
 		"rot_y": 82.0,
 		"shirt_color": Color(0.92, 0.90, 0.85),
@@ -90,6 +92,7 @@ func _spawn_story_npcs() -> void:
 		"npc_id": "chief_engineer_nair",
 		"display_name": "Chief Engineer Nair",
 		"role": "municipal_engineer",
+		"interaction_tier": "story",
 		"pos": Vector3(-1.4, 0.28, 39.2),
 		"rot_y": 175.0,
 		"shirt_color": Color(0.78, 0.82, 0.86),
@@ -103,6 +106,7 @@ func _spawn_story_npcs() -> void:
 		"npc_id": "arjun_rane",
 		"display_name": "Arjun Rane",
 		"role": "political_rival",
+		"interaction_tier": "story",
 		"pos": Vector3(4.5, 0.28, 33.8),
 		"rot_y": -145.0,
 		"shirt_color": Color(0.95, 0.93, 0.88),
@@ -119,6 +123,7 @@ func _spawn_working_npcs() -> void:
 		"npc_id": "worker_tea_vendor",
 		"display_name": "Chaiwala",
 		"role": "tea_vendor",
+		"interaction_tier": "community",
 		"pos": Vector3(6.0, 0.28, -26.0),
 		"rot_y": -90.0,
 		"shirt_color": Color(0.82, 0.65, 0.42),
@@ -132,6 +137,7 @@ func _spawn_working_npcs() -> void:
 		"npc_id": "worker_tea_customer",
 		"display_name": "Morning Regular",
 		"role": "resident",
+		"interaction_tier": "community",
 		"pos": Vector3(5.3, 0.22, -24.8),
 		"rot_y": 15.0,
 		"shirt_color": Color(0.45, 0.56, 0.66),
@@ -143,6 +149,7 @@ func _spawn_working_npcs() -> void:
 		"npc_id": "worker_veg_vendor_1",
 		"display_name": "Sabzi Vendor",
 		"role": "vegetable_vendor",
+		"interaction_tier": "community",
 		"pos": Vector3(7.4, 0.28, 1.2),
 		"rot_y": -95.0,
 		"shirt_color": Color(0.76, 0.44, 0.34),
@@ -156,6 +163,7 @@ func _spawn_working_npcs() -> void:
 		"npc_id": "worker_veg_vendor_2",
 		"display_name": "Spice Merchant",
 		"role": "spice_vendor",
+		"interaction_tier": "community",
 		"pos": Vector3(7.5, 0.28, 9.8),
 		"rot_y": -85.0,
 		"shirt_color": Color(0.84, 0.72, 0.38),
@@ -168,6 +176,7 @@ func _spawn_working_npcs() -> void:
 		"npc_id": "worker_construction_1",
 		"display_name": "Mason",
 		"role": "construction_worker",
+		"interaction_tier": "community",
 		"pos": Vector3(-8.8, 0.28, 22.0),
 		"rot_y": 75.0,
 		"shirt_color": Color(0.68, 0.62, 0.54),
@@ -181,6 +190,7 @@ func _spawn_working_npcs() -> void:
 		"npc_id": "worker_municipal_clerk",
 		"display_name": "Municipal Clerk",
 		"role": "municipal_employee",
+		"interaction_tier": "community",
 		"pos": Vector3(1.6, 0.28, 40.4),
 		"rot_y": 180.0,
 		"shirt_color": Color(0.86, 0.86, 0.82),
@@ -257,32 +267,38 @@ func _spawn_expansion_npcs() -> void:
 		Vector3(24.0, 0.28, -12.0),
 	])
 	_spawn_one({
-		"npc_id": "res_shanti_1", "display_name": "Resident", "role": "resident",
+		"npc_id": "res_shanti_1", "display_name": "Shanti Nagar Resident", "role": "resident",
+		"interaction_tier": "community",
 		"pos": Vector3(22.0, 0.28, -26.0), "shirt_color": Color(0.68, 0.50, 0.42),
 		"walk_speed": 1.32, "stationary": false, "waypoints": courtyard_loop,
 	})
 	_spawn_one({
-		"npc_id": "res_shanti_2", "display_name": "Resident", "role": "resident",
+		"npc_id": "res_shanti_2", "display_name": "Courtyard Resident", "role": "resident",
+		"interaction_tier": "community",
 		"pos": Vector3(31.5, 0.28, -29.5), "rot_y": 170.0, "shirt_color": Color(0.45, 0.60, 0.56),
 		"stationary": true, "default_state": "idle",
 	})
 	_spawn_one({
-		"npc_id": "water_resident_1", "display_name": "Resident", "role": "resident",
+		"npc_id": "water_resident_1", "display_name": "Jal Kendra Resident", "role": "resident",
+		"interaction_tier": "community",
 		"pos": Vector3(26.5, 0.28, 19.0), "rot_y": 90.0, "shirt_color": Color(0.76, 0.64, 0.44),
 		"stationary": true, "default_state": "work", "work_anim": "Interact",
 	})
 	_spawn_one({
-		"npc_id": "water_resident_2", "display_name": "Resident", "role": "resident",
+		"npc_id": "water_resident_2", "display_name": "Water Queue Resident", "role": "resident",
+		"interaction_tier": "community",
 		"pos": Vector3(26.8, 0.28, 21.5), "rot_y": 110.0, "shirt_color": Color(0.54, 0.46, 0.64),
 		"stationary": true, "default_state": "idle",
 	})
 	_spawn_one({
-		"npc_id": "worker_mechanic", "display_name": "Mechanic", "role": "mechanic",
+		"npc_id": "worker_mechanic", "display_name": "Cycle Mechanic", "role": "mechanic",
+		"interaction_tier": "community",
 		"pos": Vector3(-16.0, 0.28, -21.5), "rot_y": -90.0, "shirt_color": Color(0.36, 0.46, 0.58),
 		"stationary": true, "default_state": "work", "work_anim": "Fixing_Kneeling",
 	})
 	_spawn_one({
 		"npc_id": "worker_records_clerk", "display_name": "Records Clerk", "role": "municipal_employee",
+		"interaction_tier": "community",
 		"pos": Vector3(-7.2, 0.28, 54.8), "rot_y": 0.0, "shirt_color": Color(0.84, 0.84, 0.80),
 		"formal_walk": true, "stationary": true, "default_state": "work", "work_anim": "Interact",
 	})

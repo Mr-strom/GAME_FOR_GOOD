@@ -10,6 +10,7 @@ var current_objective := "Speak to Fatima Sheikh near the vegetable market and e
 var completed_objectives: Array[String] = []
 var collected_evidence: Dictionary = {} # evidence_id -> Dictionary
 var known_characters: Dictionary = {}   # npc_id -> Dictionary
+var discovered_locations: Dictionary = {} # location_id -> Dictionary
 var notes: Array[String] = []
 var discrepancy_found := false
 
@@ -63,6 +64,18 @@ func register_character(npc_id: String, display_name: String, role_label: String
 	}
 	if is_new:
 		journal_changed.emit()
+
+func register_location(location_id: String, label: String, hint_note: String) -> bool:
+	if location_id == "" or discovered_locations.has(location_id):
+		return false
+	discovered_locations[location_id] = {
+		"location_id": location_id,
+		"label": label,
+		"hint": hint_note,
+	}
+	add_note("[Location] %s — %s" % [label, hint_note])
+	journal_changed.emit()
+	return true
 
 func add_note(text: String) -> void:
 	if text == "" or notes.has(text):

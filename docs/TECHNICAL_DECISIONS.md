@@ -72,5 +72,11 @@ The WASD and E bindings accept any keyboard device. The editor-generated device-
 
 ## Experience Upgrade A — Expanded world architecture
 
-- **Modular expansion (`old_market_expansion.gd`)**: Keeps the core Old Market spine and all Phase 3A–3C evidence/NPC coordinates intact while opening West/East alleys (`Z = -32..-28`), Sabzi Mandi → Water Supply (`Z = +12..+16`), and the Municipal Office central doorway (`Z = +44.3`) into a ~155 m × 100 m loopable neighbourhood.
+- **Modular expansion (`old_market_expansion.gd`)**: Keeps the core Old Market spine and all Phase 3A–3C evidence/NPC coordinates intact while opening West/East alleys (`Z = -32..-28`), Sabzi Mandi → Water Supply (`Z = +12..+16`), and the Municipal Office central doorway (`Z = +44.3`) into an 84 m × 108 m (`X = -38..+46`, `Z = -46..+62`) loopable neighbourhood.
 - **Clutter culling**: Small street props (`stools`, `pots`, `crates`, `plants`, `sacks`) use `visibility_range_end = 70.0` to preserve outdoor frame rate (`35.3` avg FPS at 1280×720 High preset on integrated/laptop AMD Radeon Graphics in `phase4_world_validate.gd`).
+
+## Experience Upgrade B — 3-tier NPCs, spatial voice & async safety
+
+- **Tiered social interactions**: `npc_manager.gd` classifies all 26 NPCs into `story` (full dialogue, evidence presentation, voice), `community` (rumors & organic `location_discovered` hints without false mission evidence), and `pedestrian` (non-blocking `AmbientBark` without locking movement).
+- **Async dialogue safety**: `conversation_ui.gd` tracks `_awaiting_response` and `_request_seq` so delayed or failed backend responses cannot duplicate submissions or overwrite a closed/switched conversation.
+- **Distant-NPC animation throttling**: `npc_character.gd` disables `_anim.active` beyond `34 m` from the player, raising populated district frame rate to `77.4` avg FPS (`40.0` min FPS) in `phase4b_validate.gd`.

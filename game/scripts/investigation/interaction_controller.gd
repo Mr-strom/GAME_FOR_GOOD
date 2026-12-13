@@ -48,9 +48,14 @@ func _physics_process(_delta: float) -> void:
 	var dist := _cam.global_position.distance_to(_ray.get_collision_point())
 
 	if hit is CharacterBody3D and hit.is_in_group("npcs"):
-		if hit.greeting_line != "" and dist <= 2.6:
+		if dist <= 2.6:
 			_current_target = hit
-			prompt_label.text = "[E] Talk to %s" % hit.display_name
+			var verb := "Talk to"
+			if hit.interaction_tier == "community":
+				verb = "Speak with"
+			elif hit.interaction_tier == "pedestrian":
+				verb = "Greet"
+			prompt_label.text = "[E] %s %s" % [verb, hit.display_name]
 			prompt_label.show()
 			return
 	elif hit is StaticBody3D and hit.is_in_group("interactables"):

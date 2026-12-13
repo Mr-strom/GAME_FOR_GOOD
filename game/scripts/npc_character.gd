@@ -9,6 +9,7 @@ const CHARACTER_GLB := preload("res://assets/characters/UAL1_Standard.glb")
 @export var npc_id := ""
 @export var display_name := ""
 @export var role := "resident"
+@export var interaction_tier := "pedestrian" # story | community | pedestrian
 @export var walk_speed := 1.45
 @export var formal_walk := false
 
@@ -31,11 +32,14 @@ var _face_target: Node3D = null
 var _model: Node3D
 var _anim: AnimationPlayer
 var _rng := RandomNumberGenerator.new()
+var _player_ref: Node3D = null
+var _bark_timer := 0.0
 
 func setup(config: Dictionary) -> void:
 	npc_id = config.get("npc_id", "npc")
 	display_name = config.get("display_name", "Resident")
 	role = config.get("role", "resident")
+	interaction_tier = config.get("interaction_tier", "pedestrian")
 	walk_speed = float(config.get("walk_speed", 1.45))
 	formal_walk = bool(config.get("formal_walk", false))
 	stationary = bool(config.get("stationary", true))
@@ -166,6 +170,18 @@ func _attach_accessories(config: Dictionary) -> void:
 			head_attach.add_child(helm)
 
 func _physics_process(delta: float) -> void:
+	# Distance-based animation throttling for performance across 26+ NPCs
+	if not _player_ref:
+		_player_ref = get_tree().get_first_node_in_group("player") as Node3D
+	if _anim and _player_ref and is_instance_valid(_player_ref):
+		var d_sq := global_position.distance_squared_to(_player_ref.global_position)
+		_anim.active = d_sq < 1156.0 # 34m active radius
+
+	if _bark_timer > 0.0:
+		_bark_timer -= delta
+		if _bark_timer <= 0.0:
+			apply_action({"type": "return_idle"})
+
 	if not is_on_floor():
 		velocity.y -= 9.8 * delta
 
@@ -173,7 +189,7 @@ func _physics_process(delta: float) -> void:
 		var to_p := _face_target.global_position - global_position
 		to_p.y = 0.0
 		if to_p.length_squared() > 0.01:
-			rotation.y = lerp_angle(rotation.y, atan2(to_p.x, to_p.z), 7.0 * delta)
+			rotation.y = lerp_angle(rotation.y, atan2(to_p.x, to_p.z), 5.5 * delta)
 
 	if _has_override_target:
 		_move_toward_point(_override_target, delta, true)
@@ -239,6 +255,8 @@ func _play_state(new_state: String) -> void:
 			speed = clampf(walk_speed / 1.45, 0.75, 1.3)
 		"talk":
 			anim_name = "Idle_Talking"
+		"listen":
+			anim_name = "Idle"
 		"work":
 			anim_name = work_anim if _anim.has_animation(work_anim) else "Interact"
 		"sit":
@@ -257,9 +275,18 @@ func apply_action(action: Dictionary, player_node: Node3D = null) -> void:
 	match kind:
 		"face_player":
 			_face_target = player_node
+		"listen":
+			_face_target = player_node
+			_pause_timer = 999.0
+			_play_state("listen")
 		"talk":
 			_face_target = player_node
 			_pause_timer = 999.0
+			_play_state("talk")
+		"bark":
+			_face_target = player_node
+			_pause_timer = 2.4
+			_bark_timer = 2.4
 			_play_state("talk")
 		"walk_to":
 			if action.has("target") and action["target"] is Vector3:

@@ -1,6 +1,6 @@
 # World Design — Expanded Old Market District (Ward 04, 1996)
 
-- **Footprint:** ~155 m (North–South, `Z = -46..+62`) × ~100 m (East–West, `X = -38..+46`)
+- **Footprint:** 108 m (North–South, `Z = -46..+62`) × 84 m (East–West, `X = -38..+46`) walkable district
 - **Top-Down Map:** `docs/world_design/expanded_old_market_map.png` (also viewable in-game via `Journal [J]` → `Ward 04 Map`)
 
 ---

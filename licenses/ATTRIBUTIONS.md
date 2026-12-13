@@ -23,3 +23,7 @@ No new third-party asset license is asserted. A Poly Haven download attempt fail
 | Poly Haven 1K PBR Texture Sets (`asphalt_02`, `beige_wall_001`, `blue_plaster_weathered`, `concrete_floor_02`, `brick_wall_001`) | https://polyhaven.com/ | CC0 1.0 Universal | No | Stored in `game/assets/old_market/textures/` and applied via triplanar `StandardMaterial3D` in `old_market_materials.gd`. |
 | OpenCity (reference only) | https://github.com/webgl-games/opencity | MIT (code) / CC0 (assets) | Yes if code/assets reused | Cloned into `third_party/opencity/` for architectural study of traffic/pedestrian/city systems; not directly shipped in `game/`. |
 | Quaternius Universal Animation Library (`UAL1_Standard.glb`) | Quaternius (via OpenCity `assets/characters/`, `LICENSE-Quaternius-UAL.txt`) | CC0 1.0 Universal | No (credit appreciated) | Copied to `game/assets/characters/UAL1_Standard.glb`; used for all Phase 2B NPCs, pedestrians, workers, and drivers. |
+
+## Experience Upgrade B — Temporary Local TTS Voice Clips (13 December 2026)
+
+Eleven temporary WAV clips (`game/assets/phase4b/voices/*.wav`) were synthesized locally via Windows SAPI (`Microsoft Heera - English (India)`, `Microsoft Ravi - English (India)`, `Microsoft David`) using `production/editing_project/generate_phase4b_voices.ps1`. Like the earlier Microsoft Zira narration, these recordings are **temporary** development assets; no claim of public redistribution permission is made, and they must be cleared or replaced before public release.

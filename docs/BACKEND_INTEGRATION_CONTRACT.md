@@ -68,10 +68,15 @@ This document defines the boundary between the **Godot 4.7.2 frontend** and the 
   - `end_npc_interaction(npc_id: String) -> void`
   - `request_evidence_inspection(evidence_id: String) -> Dictionary`
   - `report_evidence_discovered(evidence_id: String, payload: Dictionary = {}) -> bool`
+  - `get_pedestrian_bark(npc_id: String) -> Dictionary` *(Tier 3 non-blocking citizen greetings)*
+  - `get_suggested_questions(npc_id: String) -> Array[String]` *(dynamic context-aware prompt chips)*
   - `get_current_objective() -> String`
   - `get_mission_snapshot() -> Dictionary`
   - `is_decision_ready() -> bool`
   - `submit_final_decision(decision_id: String) -> Dictionary`
+- **New Signal (`backend_adapter.gd`)**:
+  - `location_discovered(location_id: String, label: String, hint_note: String)` *(emitted when Tier 2 community NPCs mention a Ward 04 landmark without granting mission evidence)*
+- **NPC Interaction Tiers**: `"story"` (Tier 1: full dialogue, evidence presentation, voice), `"community"` (Tier 2: local rumors & organic location discovery), `"pedestrian"` (Tier 3: non-blocking `AmbientBark`).
 
 ### Phase 3B Mission & Decision Identifiers
 - **Missions (`mission_id`)**: `mission_1_voices_of_old_market`, `mission_2_beneath_the_surface`, `mission_3_price_of_progress` (`available` | `active` | `completed`).
@@ -108,9 +113,12 @@ This document defines the boundary between the **Godot 4.7.2 frontend** and the 
   "role": "Community Representative",
   "text": "Check the west roadside drain channel across from the market.",
   "action": { "type": "talk" },
+  "audio_path": "res://assets/phase4b/voices/fatima_drain.wav",
+  "voice_pitch": 1.0,
   "is_temporary": false
 }
 ```
+*(Optional `audio_stream`: runtime `AudioStreamWAV` buffer supported by `NpcVoicePlayer` when streaming synthesized audio from the Python backend.)*
 
 **Evidence Discovery Event:**
 ```json
