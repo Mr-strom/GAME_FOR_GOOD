@@ -115,7 +115,7 @@ func _init() -> void:
 	_close_btn.pressed.connect(close)
 	btn_row.add_child(_close_btn)
 
-func open_inspection(entry: Dictionary, mode: String, already_collected: bool, comparison_note: String = "") -> void:
+func open_inspection(entry: Dictionary, mode: String, already_collected: bool, comparison_note: String = "", measured_in_world: bool = false) -> void:
 	_evidence_id = String(entry.get("evidence_id", ""))
 	_title_lbl.text = String(entry.get("title", "Object"))
 	_mode_lbl.text = "DOCUMENT EXAMINATION" if mode == "document" else "IN-WORLD INSPECTION"
@@ -145,7 +145,7 @@ func open_inspection(entry: Dictionary, mode: String, already_collected: bool, c
 	_zoom_btn.visible = _document != null
 	_recorded_description = _desc_lbl.text
 	_inspection_note = comparison_note
-	var field_measurement := _evidence_id == PIPE_FIXTURE.EVIDENCE_ID and not already_collected
+	var field_measurement := _evidence_id == PIPE_FIXTURE.EVIDENCE_ID and not already_collected and not measured_in_world
 	_reading_recorded = not field_measurement
 	_gauge.visible = field_measurement
 	if field_measurement:

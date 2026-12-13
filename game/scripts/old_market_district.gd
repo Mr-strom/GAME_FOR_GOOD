@@ -3,6 +3,7 @@ extends Node3D
 ## Builds the compact ~96m Old Market (1996 Chandrapur) district from modular CC0 assets,
 ## upgrades surfaces with Poly Haven CC0 PBR materials, and creates collision & mission markers.
 
+const KIRANA_SHOP := preload("res://assets/final_quality/kirana_shop.glb")
 const MAT_LIB := preload("res://scripts/old_market_materials.gd")
 const INTERACTABLE := preload("res://scripts/investigation/interactable.gd")
 const EXPANSION := preload("res://scripts/old_market_expansion.gd")
@@ -198,6 +199,8 @@ func _build_west_buildings() -> void:
 		if t == "residence":
 			_spawn("doorway", Vector3(-7.4, 0.25, z), 90.0, Vector3.ONE, tint)
 			_spawn("wall_run", Vector3(-8.2, 0.25, z), 90.0, Vector3(1.0, 1.25, 1.0), tint)
+		elif is_equal_approx(z, -18.0):
+			_build_walk_in_kirana()
 		elif t == "corner_block":
 			_spawn("corner_block", Vector3(-9.2, 0.25, z), 0.0, Vector3.ONE, tint)
 		else:
@@ -214,8 +217,31 @@ func _build_west_buildings() -> void:
 
 	# West building line colliders (leaving open South-West Alley Z=-32..-28 and Infra Yard Z=15..29)
 	_add_box_collider(Vector3(-8.6, 4.0, -39.25), Vector3(3.8, 8.0, 13.5))
-	_add_box_collider(Vector3(-8.6, 4.0, -6.25), Vector3(3.8, 8.0, 42.5))
+	_add_box_collider(Vector3(-8.6, 4.0, -23.65), Vector3(3.8, 8.0, 7.7))
+	_add_box_collider(Vector3(-8.6, 4.0, -.65), Vector3(3.8, 8.0, 31.3))
 	_add_box_collider(Vector3(-8.6, 4.0, 31.0), Vector3(3.8, 8.0, 4.5))
+
+func _build_walk_in_kirana() -> void:
+	var shop := KIRANA_SHOP.instantiate() as Node3D
+	shop.name = "WalkInKirana"
+	shop.position = Vector3(-6.74,.27,-18.0)
+	shop.rotation_degrees.y = 90
+	add_child(shop)
+	# Solid walls and furniture, plus a continuous floor with a clear entrance.
+	_add_box_collider(Vector3(-8.72, .135, -18.0), Vector3(4.32,.27,3.85))
+	_add_box_collider(Vector3(-10.74, 1.70, -18.0), Vector3(.23,2.9,3.80))
+	for z in [-19.85,-16.15]:
+		_add_box_collider(Vector3(-8.71,1.70,z), Vector3(4.11,2.9,.25))
+	for z in [-19.16,-16.84]:
+		_add_box_collider(Vector3(-6.775,1.62,z), Vector3(.24,2.75,1.02))
+	_add_box_collider(Vector3(-9.12, 1.34, -16.49), Vector3(2.66,2.15,.49))
+	_add_box_collider(Vector3(-9.28,.75,-19.20), Vector3(1.88,1.0,.89))
+	var lamp := OmniLight3D.new()
+	lamp.position = Vector3(-8.32,2.84,-17.8)
+	lamp.light_color = Color(.97,.83,.59)
+	lamp.light_energy = 1.02
+	lamp.omni_range = 4.2
+	add_child(lamp)
 
 func _build_east_buildings() -> void:
 	# East side buildings (X = +8.4), facing West (-X), rotated 180 deg
@@ -283,12 +309,12 @@ func _build_tea_stall() -> void:
 func _build_general_stores() -> void:
 	# Props along the General Store stretch (Z = -20 to -10)
 	_spawn("awning", Vector3(-6.1, 0.27, -18.0), 0.0)
-	_spawn("trunks", Vector3(-6.2, 0.27, -16.5), 10.0)
+	_spawn("trunks", Vector3(-6.1, 0.27, -15.84), 10.0)
 	_spawn("scale", Vector3(-6.0, 0.27, -19.2), 0.0)
 	_spawn("cloth_stall", Vector3(6.2, 0.27, -18.0), 180.0)
 	_spawn("sweet_counter", Vector3(6.2, 0.27, -14.2), 180.0)
 	_spawn("bunting", Vector3(0.0, 5.2, -16.0), 0.0, Vector3(2.2, 1.0, 1.0))
-	_add_box_collider(Vector3(-6.1, 0.8, -17.5), Vector3(1.0, 1.6, 3.5))
+	_add_box_collider(Vector3(-6.1, 0.6, -15.84), Vector3(.92, 1.2, .82))
 	_add_box_collider(Vector3(6.2, 1.0, -16.0), Vector3(1.2, 2.0, 5.0))
 
 func _build_vegetable_market() -> void:
@@ -391,7 +417,7 @@ func _build_municipal_office() -> void:
 	porch_light.light_energy = 1.4
 	porch_light.omni_range = 6.5
 	add_child(porch_light)
-	_box_prop(Vector3(0.0, 0.68, 43.2), Vector3(1.4, 0.78, 0.7), mats.wood_mat)
+	_box_prop(Vector3(-.42, 0.68, 43.2), Vector3(.91, 0.78, 0.7), mats.wood_mat)
 
 	_add_box_collider(Vector3(-6.2, 1.5, 36.2), Vector3(4.5, 3.0, 0.6))
 	_add_box_collider(Vector3(6.2, 1.5, 36.2), Vector3(4.5, 3.0, 0.6))
@@ -499,7 +525,7 @@ func _build_signboards() -> void:
 	_mount_sign(SIGN_MARKET, Vector3(6.65, 3.45, 5.0), Vector3(0, -90, 0), Vector2(3.8, 1.15))
 	_mount_sign(SIGN_NOTICE, Vector3(6.05, 1.70, -2.5), Vector3(0, -90, 0), Vector2(1.6, 0.52))
 	# West side signs (facing East = +90 deg around Y)
-	_mount_sign(SIGN_KIRANA, Vector3(-6.55, 3.40, -18.0), Vector3(0, 90, 0), Vector2(3.5, 1.08))
+	_mount_sign(SIGN_KIRANA, Vector3(-6.54, 2.91, -18.0), Vector3(0, 90, 0), Vector2(3.34, .42))
 	_mount_sign(SIGN_PCO, Vector3(-6.55, 3.40, -10.0), Vector3(0, 90, 0), Vector2(3.2, 1.0))
 
 func _build_spatial_audio() -> void:
@@ -593,19 +619,15 @@ func _build_inspectables() -> void:
 	})
 
 	# 5. Municipal Approval Record (Municipal Office records desk)
-	var rec_mat := StandardMaterial3D.new()
-	rec_mat.albedo_color = Color(0.76, 0.68, 0.50)
-	rec_mat.roughness = 0.82
-	_box_prop(Vector3(0.35, 1.09, 43.2), Vector3(0.36, 0.03, 0.28), rec_mat)
-	_add_interactable(Vector3(0.35, 1.12, 43.2), {
+	_add_interactable(Vector3(0.46, 1.13, 42.94), {
 		"interactable_id": "inspect_historical_record",
 		"prompt_action": "Examine",
-		"display_title": "municipal approval file",
+		"display_title": "File 409 drawer",
 		"interaction_type": "document",
 		"inspection_mode": "document",
 		"interaction_distance": 2.5,
 		"evidence_id": "historical_approval_record",
-		"collider_size": Vector3(0.42, 0.25, 0.36),
+		"collider_size": Vector3(.68, .39, .65),
 	})
 
 func _field_pipe_mesh(material: Material) -> ArrayMesh:

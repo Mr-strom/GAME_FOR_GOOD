@@ -4,7 +4,7 @@ extends CharacterBody3D
 ## Uses Quaternius UAL1_Standard.glb (CC0) with AnimationPlayer blending,
 ## clothing/accessory variations, waypoint walking, and explicit backend action hooks.
 
-const STORY_CLOTHES := preload("res://scripts/story_clothes.gd")
+const WARD_STORY_BODY := preload("res://scripts/ward04_story_body.gd")
 const STORY_HEAD := preload("res://scripts/story_head.gd")
 const CHARACTER_GLB := preload("res://assets/characters/UAL1_Standard.glb")
 
@@ -129,7 +129,7 @@ func _build_visual(config: Dictionary) -> void:
 	if not _story_face:
 		_attach_accessories(config)
 		return
-	STORY_CLOTHES.add_to(_model, main_color.darkened(.12), npc_id == "fatima_sheikh")
+	WARD_STORY_BODY.cover(_model, npc_id, main_color)
 	for object_name in ["BlinkEyeL", "BlinkEyeR"]:
 		var eye := _story_face.find_child(object_name, true, false) as Node3D
 		if eye:

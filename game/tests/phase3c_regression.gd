@@ -106,25 +106,28 @@ func _test_old_market_real_input() -> bool:
 		_place_view(player, cam, pos, look)
 		await physics_frame
 		await physics_frame
+		var aimed = market.interaction_ctrl._current_target
+		var evidence_id := String(aimed.get("evidence_id")) if aimed else ""
 		await _tap_key(KEY_E)
+		if market.ward_tools.active():
+			await _tap_key(KEY_E) # Misaligned measurement must not open evidence.
+			if insp_ui.visible:
+				return false
+			for _step in range(40):
+				await _tap_key(KEY_LEFT)
+			await _tap_key(KEY_E)
+		elif evidence_id in ["blocked_drain_rubble", "historical_approval_record"] and not insp_ui.visible:
+			if market.journal_state.has_evidence(evidence_id):
+				return false
+			await create_timer(.58).timeout
+			await _tap_key(KEY_E)
 		if not insp_ui.visible:
 			var ic := market.get_node("InteractionController")
-			print("REG_3C_MISS at ", pos, " locked=", ic.interaction_locked, " ctrl=", player.controls_enabled, " conv=", conv_ui.visible, " target=", ic._current_target, " collider=", ic._ray.get_collider())
+			print("REG_3C_MISS at ", pos, " target=", ic._current_target, " collider=", ic._ray.get_collider())
 			return false
-		if insp_ui._gauge.visible:
-			insp_ui._on_collect()
-			if market.journal_state.has_evidence("construction_material_sample"):
-				return false
-			await _tap_key(KEY_HOME)
-			for _step in range(40):
-				await _tap_key(KEY_RIGHT)
-			await _tap_key(KEY_TAB)
-			await _tap_key(KEY_ENTER)
-			if not insp_ui._reading_recorded:
-				return false
-			await _tap_key(KEY_ENTER)
-		else:
-			insp_ui._on_collect()
+		insp_ui._on_collect()
+		if not market.journal_state.has_evidence(evidence_id):
+			return false
 		await _wait_frames(2)
 		await _tap_key(KEY_ESCAPE)
 		return (not insp_ui.visible) and player.controls_enabled
@@ -140,9 +143,11 @@ func _test_old_market_real_input() -> bool:
 	_place_view(player, cam, nair.global_position + Vector3(0.0, 0.0, -1.6), nair.global_position + Vector3(0.0, 1.35, 0.0))
 	await _wait_frames(4)
 	await _tap_key(KEY_E)
+	var nair_open := bool(conv_ui.visible and conv_ui._npc_id == "chief_engineer_nair")
+	print("REG_3C Nair=", nair_open, " target=", market.interaction_ctrl._current_target)
 	await _tap_key(KEY_ESCAPE)
 
-	var got_rec: bool = await inspect_and_collect.call(Vector3(0.35, 0.30, 41.8), Vector3(0.35, 1.12, 43.2))
+	var got_rec: bool = await inspect_and_collect.call(Vector3(0.35, 0.30, 41.8), Vector3(0.46, 1.13, 42.94))
 
 	# Bhalerao via real E + present blueprint + Esc
 	var bhalerao := npc_mgr.get_npc("bhalerao") as CharacterBody3D
@@ -150,6 +155,7 @@ func _test_old_market_real_input() -> bool:
 	_place_view(player, cam, bhalerao.global_position + Vector3(1.8, 0.0, 0.2), bhalerao.global_position + Vector3(0.0, 1.35, 0.0))
 	await _wait_frames(4)
 	await _tap_key(KEY_E)
+	print("REG_3C Bhalerao=", conv_ui.visible, " id=",conv_ui._npc_id," target=",market.interaction_ctrl._current_target)
 	conv_ui.evidence_presented.emit("bhalerao", "municipal_drainage_blueprint")
 	await _wait_frames(3)
 	await _tap_key(KEY_ESCAPE)

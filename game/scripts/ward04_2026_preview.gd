@@ -3,6 +3,21 @@ extends Node3D
 ## This scene owns scenery only and never derives an outcome from a ruling.
 
 const DRAIN_STATES := ["backed_up", "cleared"]
+const OPTIONAL_STATES := {
+	"road_visual": ["patched", "resurfaced"],
+	"waste_visual": ["overflowing", "collected"],
+	"water_visual": ["leaking", "maintained"],
+	"maintenance_visual": ["deferred", "serviced"],
+}
+const STRESS := {
+	"drainage_visual": "backed_up", "road_visual": "patched", "waste_visual": "overflowing",
+	"water_visual": "leaking", "maintenance_visual": "deferred",
+}
+const SERVICE := {
+	"drainage_visual": "cleared", "road_visual": "resurfaced", "waste_visual": "collected",
+	"water_visual": "maintained", "maintenance_visual": "serviced",
+}
+var _visual_nodes: Dictionary = {}
 var _demo_mode := true
 @onready var environment_node: WorldEnvironment = $WorldEnvironment
 @onready var sun: DirectionalLight3D = $Sun
@@ -47,6 +62,7 @@ func _ready() -> void:
 		_surface(cleared, Vector3(-4.33, .22, z), Vector3(.38, .06, 3.85), Color(.27, .31, .30), .82)
 		for offset in [-1.2, -.4, .4, 1.2]:
 			_surface(cleared, Vector3(-4.33, .255, z + offset), Vector3(.32, .012, .055), Color(.10,.13,.12), .75)
+	_build_optional_visuals()
 	_apply_fixture("backed_up")
 
 ## Accepted data describes presentation only. Future mappings can call this entry point.
@@ -54,13 +70,21 @@ func apply_confirmed_visual_state(state: Dictionary) -> bool:
 	var drainage := String(state.get("drainage_visual", ""))
 	if drainage not in DRAIN_STATES:
 		return false
+	for variant in OPTIONAL_STATES:
+		if state.has(variant) and String(state[variant]) not in OPTIONAL_STATES[variant]:
+			return false
 	_demo_mode = false
 	_show_drainage(drainage)
+	for variant in OPTIONAL_STATES:
+		_show_variant(variant, String(state.get(variant, "")))
 	caption.text = "CHANDRAPUR 2026    /    OLD MARKET"
 	return true
 
 func _apply_fixture(drainage: String) -> void:
 	_show_drainage(drainage)
+	var fixture: Dictionary = STRESS if drainage == "backed_up" else SERVICE
+	for variant in OPTIONAL_STATES:
+		_show_variant(variant, fixture[variant])
 	var label := "Backed-up drain" if drainage == "backed_up" else "Cleared channel"
 	caption.text = "CHANDRAPUR 2026  /  VISUAL DEMO  •  %s    [1] Backed-up   [2] Cleared" % label
 
@@ -88,7 +112,53 @@ func _surface(parent: Node3D, location: Vector3, size: Vector3, color: Color, ro
 	parent.add_child(node)
 
 
-func _puddle(location: Vector3, radius: Vector2) -> void:
+func _show_variant(key: String, active: String) -> void:
+	var states: Dictionary = _visual_nodes[key]
+	for option in states:
+		states[option].visible = (option == active)
+
+func _build_optional_visuals() -> void:
+	for key in OPTIONAL_STATES:
+		var variants := {}
+		for option in OPTIONAL_STATES[key]:
+			var variant := Node3D.new()
+			variant.name = option
+			add_child(variant)
+			variants[option] = variant
+		_visual_nodes[key] = variants
+	# Fixed set dressing layers. No values are inferred across categories.
+	for n in range(5):
+		var z := 4.0 + n * 2.5
+		_surface(_visual_nodes.road_visual.patched, Vector3(-1.72,.141,z), Vector3(.73,.009,.64), Color(.13,.16,.15), .86)
+		_surface(_visual_nodes.road_visual.resurfaced, Vector3(-.18,.139,z), Vector3(.095,.008,.82), Color(.72,.73,.66), .89)
+	for n in range(5):
+		var pos := Vector3(-4.37 - .22 * (n%2),.34,7.1+n*.18)
+		_model_prop(_visual_nodes.waste_visual.overflowing,"jute_sack_stack",pos,Vector3.ONE*.30,n*.58)
+	_model_prop(_visual_nodes.waste_visual.collected,"street_bin",Vector3(-5.10,.27,7.8),Vector3.ONE,0)
+	_puddle(Vector3(-5.92,.28,9.39), Vector2(.65,1.00), _visual_nodes.water_visual.leaking)
+	for n in range(3):
+		_surface(_visual_nodes.water_visual.maintained,Vector3(-5.95,.36,9.54+n*.06),Vector3(.73,.14,.035),Color(.39,.42,.40),.75)
+	_model_prop(_visual_nodes.maintenance_visual.deferred,"jute_sack_stack",Vector3(-5.69,.27,6.05),Vector3.ONE*.8,1.10)
+	_model_prop(_visual_nodes.maintenance_visual.serviced,"potted_plants",Vector3(-5.84,.27,6.05),Vector3.ONE*.72,.3)
+	var panel := Label3D.new()
+	panel.text = "CMC · WARD 04 / CHANNEL 03"
+	panel.pixel_size = .0028
+	panel.font_size = 44
+	panel.outline_size = 8
+	panel.position = Vector3(-3.37,1.05,14.8)
+	panel.modulate = Color(.76,.80,.72)
+	panel.rotation_degrees.y = 180
+	_visual_nodes.maintenance_visual.serviced.add_child(panel)
+
+func _model_prop(parent: Node3D, key: String, point: Vector3, measure: Vector3, yaw: float) -> void:
+	var asset := load("res://assets/old_market/models/" + key + ".glb") as PackedScene
+	var prop := asset.instantiate() as Node3D
+	prop.position = point
+	prop.scale = measure
+	prop.rotation.y = yaw
+	parent.add_child(prop)
+
+func _puddle(location: Vector3, radius: Vector2, layer: Node3D = null) -> void:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in range(28):
@@ -107,4 +177,4 @@ func _puddle(location: Vector3, radius: Vector2) -> void:
 	water.cull_mode = BaseMaterial3D.CULL_DISABLED
 	puddle.material_override = water
 	puddle.position = location
-	backed_up.add_child(puddle)
+	(layer if layer else backed_up).add_child(puddle)

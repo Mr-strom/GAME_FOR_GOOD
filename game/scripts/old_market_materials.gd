@@ -35,10 +35,11 @@ var wood_mat: StandardMaterial3D
 var metal_dark_mat: StandardMaterial3D
 
 var _plaster_variants: Dictionary = {}
+var _paint_variants: Dictionary = {}
 
 func _init() -> void:
-	asphalt_mat = _make_pbr(ASPHALT_DIFF, ASPHALT_NOR, ASPHALT_ROUGH, Color(0.75, 0.75, 0.76), 0.35, 0.97, 0.19)
-	concrete_mat = _make_pbr(CONCRETE_DIFF, CONCRETE_NOR, CONCRETE_ROUGH, Color(0.88, 0.85, 0.80), 0.45, 0.98, 0.18)
+	asphalt_mat = _make_pbr(ASPHALT_DIFF, ASPHALT_NOR, ASPHALT_ROUGH, Color(0.75, 0.75, 0.76), 0.45, 0.98, 0.15)
+	concrete_mat = _make_pbr(CONCRETE_DIFF, CONCRETE_NOR, CONCRETE_ROUGH, Color(0.88, 0.85, 0.80), 0.56, 0.99, 0.15)
 	plaster_warm_mat = _make_pbr(PLASTER_WARM_DIFF, PLASTER_WARM_NOR, PLASTER_WARM_ROUGH, Color(0.95, 0.90, 0.80), 0.4, 0.92, 0.25)
 	plaster_ochre_mat = _make_pbr(PLASTER_WARM_DIFF, PLASTER_WARM_NOR, PLASTER_WARM_ROUGH, Color(0.94, 0.78, 0.52), 0.4, 0.92, 0.25)
 	plaster_teal_mat = _make_pbr(PLASTER_WEATH_DIFF, PLASTER_WEATH_NOR, PLASTER_WEATH_ROUGH, Color(0.76, 0.86, 0.84), 0.4, 0.90, 0.28)
@@ -108,3 +109,13 @@ func upgrade_module(root: Node, plaster_tint: Color = Color(0.95, 0.90, 0.80), k
 					dup.metallic = 0.6
 					dup.roughness = 0.42
 					mi.set_surface_override_material(s, dup)
+			elif mname in ["teal", "saffron", "crimson"] and mat is StandardMaterial3D:
+				var key: String = mat.albedo_color.to_html(false)
+				if not _paint_variants.has(key):
+					var paint := mat.duplicate() as StandardMaterial3D
+					var c: Color = paint.albedo_color
+					var value := c.get_luminance()
+					paint.albedo_color = c.lerp(Color(value,value,value),.34).darkened(.09)
+					paint.roughness = .88
+					_paint_variants[key] = paint
+				mi.set_surface_override_material(s, _paint_variants[key])

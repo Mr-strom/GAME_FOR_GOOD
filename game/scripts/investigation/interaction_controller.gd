@@ -73,9 +73,12 @@ func _clear_prompt() -> void:
 		prompt_label.hide()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if interaction_locked or not _current_target:
+	if interaction_locked:
 		return
 	if event.is_action_pressed("interact") and not event.is_echo():
+		_physics_process(0.0)
+		if not is_instance_valid(_current_target):
+			return
 		if _current_target is CharacterBody3D and _current_target.is_in_group("npcs"):
 			get_viewport().set_input_as_handled()
 			npc_triggered.emit(_current_target)

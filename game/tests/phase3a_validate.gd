@@ -58,6 +58,8 @@ func _run() -> void:
 	print("VALIDATE_3A: Drain prompt=", prompt.text, " visible=", prompt.visible)
 	var drain_item := market.get_node("District/inspect_blocked_drain") as StaticBody3D
 	ictrl.interactable_triggered.emit(drain_item)
+	await create_timer(.58).timeout
+	ictrl.interactable_triggered.emit(drain_item)
 	await _wait_frames(4)
 	await _capture("02_drain_inspection.png")
 	insp_ui._on_collect()

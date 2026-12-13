@@ -4,6 +4,7 @@ extends Node3D
 ## Connects expanded district, 3-tier NPCs, spatial voice playback, traffic,
 ## raycast interaction, conversation/evidence presentation, journal, and ruling UI.
 
+const WARD_TOOLS := preload("res://scripts/ward04_tools.gd")
 const NPC_MANAGER := preload("res://scripts/npc_manager.gd")
 const TRAFFIC_MANAGER := preload("res://scripts/old_market_traffic.gd")
 const ENV_ANIM := preload("res://scripts/old_market_env_anim.gd")
@@ -32,6 +33,7 @@ var backend_adapter: Node
 var journal_state
 var interaction_ctrl: Node
 var voice_player: AudioStreamPlayer3D
+var ward_tools: Node3D
 
 var conversation_ui: Control
 var inspection_ui: Control
@@ -42,6 +44,9 @@ var bark_label: Label
 var _toast_tween: Tween
 var _bark_tween: Tween
 var _last_completed_count := 0
+var _conversation_lens: Tween
+var _conversation_rest := Vector2.ZERO
+var _conversation_framed := false
 
 func _ready() -> void:
 	player.add_to_group("player")
@@ -94,6 +99,11 @@ func _ready() -> void:
 	interaction_ctrl.interactable_triggered.connect(_on_interactable_triggered)
 
 	_build_investigation_uis()
+	ward_tools = WARD_TOOLS.new()
+	ward_tools.name = "WardTools"
+	add_child(ward_tools)
+	ward_tools.setup(self)
+	ward_tools.inspection_confirmed.connect(_on_interactable_triggered)
 	_refresh_objective_hud()
 
 	controls_label.text = "WASD Move   •   Mouse Look   •   E Interact   •   J / Tab Journal   •   Esc Cursor   •   F8 Quality"
@@ -171,6 +181,7 @@ func _on_npc_triggered(npc: CharacterBody3D) -> void:
 		return
 
 	_enter_modal()
+	_frame_speaker(npc)
 	npc_manager.request_interaction(npc.npc_id, player)
 	var resp: Dictionary = backend_adapter.request_npc_interaction(npc.npc_id)
 	var speaker := String(resp.get("display_name", npc.display_name))
@@ -207,7 +218,25 @@ func _on_evidence_presented(npc_id: String, evidence_id: String) -> void:
 	if not voice_player.play_from_response(npc_id, npc, resp):
 		conversation_ui.set_status("LISTENING")
 
+func _frame_speaker(npc: CharacterBody3D) -> void:
+	if npc.interaction_tier != "story":
+		return
+	var camera: Camera3D = player.camera
+	var to_head := npc.global_position + Vector3(0.0,1.61,0.0) - camera.global_position
+	var pitch := atan2(to_head.y, Vector2(to_head.x,to_head.z).length())
+	_conversation_rest = Vector2(camera.rotation.x, camera.fov)
+	_conversation_framed = true
+	_conversation_lens = create_tween().set_parallel()
+	_conversation_lens.tween_property(camera, "rotation:x", pitch, .22).set_trans(Tween.TRANS_SINE)
+	_conversation_lens.tween_property(camera, "fov", maxf(62.0,camera.fov-10.0), .22).set_trans(Tween.TRANS_SINE)
+
 func _on_conversation_closed(npc_id: String) -> void:
+	if _conversation_framed:
+		if _conversation_lens:
+			_conversation_lens.kill()
+		player.camera.rotation.x = _conversation_rest.x
+		player.camera.fov = _conversation_rest.y
+		_conversation_framed = false
 	voice_player.stop_voice()
 	if npc_id != "":
 		npc_manager.end_interaction(npc_id)
@@ -232,6 +261,8 @@ func _on_voice_finished(npc_id: String) -> void:
 			npc.apply_action({"type": "listen"}, player)
 
 func _on_interactable_triggered(item: StaticBody3D) -> void:
+	if ward_tools.use(item):
+		return
 	var eid := String(item.evidence_id)
 	var entry: Dictionary = backend_adapter.request_evidence_inspection(eid)
 	if entry.is_empty():
@@ -246,7 +277,7 @@ func _on_interactable_triggered(item: StaticBody3D) -> void:
 		if journal_state.has_evidence("construction_material_sample"):
 			comp_note = "COMPARISON FACT: Blueprint mandates 450 mm culverts—contradicts the ~300 mm pipes observed at Bhalerao's site."
 	_enter_modal()
-	inspection_ui.open_inspection(entry, item.inspection_mode, journal_state.has_evidence(eid), comp_note)
+	inspection_ui.open_inspection(entry, item.inspection_mode, journal_state.has_evidence(eid), comp_note, ward_tools.pipe_measured())
 
 func _on_collect_evidence(evidence_id: String) -> void:
 	if journal_state.has_evidence(evidence_id):
@@ -318,6 +349,8 @@ func _on_modal_closed() -> void:
 	player.set_controls(true)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if ward_tools and ward_tools.active():
+		return
 	if event is InputEventKey and event.pressed and not event.is_echo():
 		if event.physical_keycode == KEY_J or event.physical_keycode == KEY_TAB:
 			if conversation_ui.visible or inspection_ui.visible or decision_ui.visible:

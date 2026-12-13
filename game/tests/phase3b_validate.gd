@@ -54,6 +54,8 @@ func _test_normal_path() -> bool:
 	# Mission 2: Blocked Drain -> Construction Materials -> Blueprint (comparison)
 	var drain := market.get_node("District/inspect_blocked_drain") as StaticBody3D
 	ictrl.interactable_triggered.emit(drain)
+	await create_timer(.58).timeout
+	ictrl.interactable_triggered.emit(drain)
 	await _wait_frames(2)
 	insp_ui._on_collect()
 	insp_ui.close()
@@ -66,8 +68,17 @@ func _test_normal_path() -> bool:
 	ictrl.interactable_triggered.emit(mat_item)
 	await _wait_frames(3)
 	await _capture("01_construction_inspection.png")
-	insp_ui._gauge._slider.value = insp_ui.PIPE_FIXTURE.SITE_DIAMETER_MM
-	insp_ui._gauge.recorded.emit()
+	for i in range(40):
+		var key := InputEventKey.new()
+		key.physical_keycode = KEY_LEFT
+		key.pressed = true
+		Input.parse_input_event(key)
+		await process_frame
+	var record := InputEventKey.new()
+	record.physical_keycode = KEY_E
+	record.pressed = true
+	Input.parse_input_event(record)
+	await process_frame
 	insp_ui._on_collect()
 	insp_ui.close()
 	await _wait_frames(3)
@@ -92,6 +103,8 @@ func _test_normal_path() -> bool:
 	await _wait_frames(2)
 
 	var rec_item := market.get_node("District/inspect_historical_record") as StaticBody3D
+	ictrl.interactable_triggered.emit(rec_item)
+	await create_timer(.58).timeout
 	ictrl.interactable_triggered.emit(rec_item)
 	await _wait_frames(2)
 	insp_ui._on_collect()
